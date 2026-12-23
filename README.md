@@ -1,6 +1,6 @@
 # EVREN rehber araçları
 
-EVREN forumundaki rehberlerimde geçen sayfalar ve betikler. Rehberdeki kodun aynısı, kopyalamakla uğraşmayın diye dosya olarak burada duruyor.
+EVREN forumundaki rehberlerimde geçen sayfalar ve betikler. Ne işe yaradıkları ve nasıl kullanıldıkları rehberlerde, dosyaların son hali burada.
 
 ## Tarayıcıda açılanlar
 
