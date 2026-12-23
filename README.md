@@ -6,7 +6,7 @@ EVREN forumundaki rehberlerimde geçen sayfalar ve betikler. Ne işe yaradıklar
 
 | Dosya | Ne yapıyor | Kullanmak için | Rehberi |
 |---|---|---|---|
-| `gizle.html` | Metindeki ad, TCKN, IBAN, telefon ve adresleri yer tutucuyla değiştiriyor, modelin cevabını yapıştırınca geri getiriyor | [Aç](https://osimsek86.github.io/evren-rehber-araclari/gizle.html) ya da [indir](https://github.com/osimsek86/evren-rehber-araclari/releases/latest/download/gizle.html) | [Oku](https://evren.ssyz.org.tr/forum/t/01a2a1a7-782c-7230-ba31-ee4067c19296) |
+| `gizle.html` | Metindeki ad, TCKN, IBAN, telefon ve adresleri yer tutucuyla değiştiriyor, modelin cevabını yapıştırınca geri getiriyor | [Aç](https://osimsek86.github.io/evren-rehber-araclari/gizle.html) ya da [indir](https://github.com/osimsek86/evren-rehber-araclari/releases/latest/download/gizle.html) | [Oku](https://evren.ssyz.org.tr/forum/t/01a2a1a7-782c-7230-ba31-ee4067c19296), [izle](https://youtu.be/TDu4UgYrC_U) |
 
 Sayfa açıldıktan sonra yapıştırdığınız metni hiçbir yere göndermiyor, indirip internet bağlantısı olmadan da kullanabilirsiniz. Hiçbir araç bütün bilgileri yakalamaz, göndermeden önce gizlenmiş metni okuyun.
 
