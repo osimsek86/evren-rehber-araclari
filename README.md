@@ -4,13 +4,14 @@
 
 EVREN, Savunma Sanayii Başkanlığı bünyesinde geliştirilen yerli yapay zekâ platformu. Orada denediklerimizi burada topluyoruz. Her rehber için ne yaptığımız, ne işe yaradığı ve ne gördüğümüz [sitede](https://osimsek86.github.io/evren-rehber-araclari/) duruyor, dosyaların son hali bu depoda.
 
-**Kurulum istemeyen sayfa:** [gizle.html](https://osimsek86.github.io/evren-rehber-araclari/gizle.html) metindeki ad, TCKN, IBAN, telefon ve adresi yer tutucuya çeviriyor, modelin cevabını yapıştırınca geri getiriyor. [İndirip](https://github.com/osimsek86/evren-rehber-araclari/releases/latest/download/gizle.html) internetsiz de kullanabilirsiniz, [videosu burada](https://youtu.be/TDu4UgYrC_U), [Hugging Face'te](https://huggingface.co/spaces/adalberts/gondermeden-once-gizle) de açık. Hiçbir araç bütün bilgileri yakalamaz, göndermeden önce gizlenmiş metni okuyun.
+**Kurulum istemeyen sayfalar:** [word-yap.html](https://osimsek86.github.io/evren-rehber-araclari/word-yap.html) ve [excel-yap.html](https://osimsek86.github.io/evren-rehber-araclari/excel-yap.html) sohbetten kopyaladığınız cevabı Word ve Excel dosyasına çeviriyor. [gizle.html](https://osimsek86.github.io/evren-rehber-araclari/gizle.html) metindeki ad, TCKN, IBAN, telefon ve adresi yer tutucuya çeviriyor, modelin cevabını yapıştırınca geri getiriyor. [İndirip](https://github.com/osimsek86/evren-rehber-araclari/releases/latest/download/gizle.html) internetsiz de kullanabilirsiniz, [videosu burada](https://youtu.be/TDu4UgYrC_U), [Hugging Face'te](https://huggingface.co/spaces/adalberts/gondermeden-once-gizle) de açık. Hiçbir araç bütün bilgileri yakalamaz, göndermeden önce gizlenmiş metni okuyun.
 
 ## Dil modelleri ve API
 
 | Rehber | Ne işe yarıyor | Dosya |
 |---|---|---|
 | [Yapay zekâya yapıştırmadan önce kişisel bilgiyi gizleyin](https://osimsek86.github.io/evren-rehber-araclari/rehber/bilgi-gizleme.html) | Model asıl bilgiyi görmüyor. Cevabını sayfaya yapıştırınca bilgiler yerine geliyor. | [`gizle.html`](gizle.html) |
+| [Sohbetten Word ve Excel dosyası almak](https://osimsek86.github.io/evren-rehber-araclari/rehber/word-excel.html) | Cevabı yapıştırıp düğmeye basıyorsunuz, başlıklar, listeler ve tablolar yerine oturmuş dosya iniyor. Metniniz bilgisayarınızda kalıyor. | [`word-yap.html`](word-yap.html) |
 | [EVREN API hataları ve çözümleri](https://osimsek86.github.io/evren-rehber-araclari/rehber/api-hatalari.html) | Yazıyı tabloda buluyorsunuz, çözümü karşısında. Küçük bir betik de bağlantının nerede takıldığını gösteriyor. | [`evren-denetle.ps1`](evren-denetle.ps1) |
 | [Excel'deki yüzlerce satırı yapay zekâdan geçirmek](https://osimsek86.github.io/evren-rehber-araclari/rehber/excel.html) | Her satıra aynı soruyu soruyor, cevapları dosyaya yazıyor. Yarıda kesilirse kaldığı yerden sürüyor. | [`toplu.py`](toplu.py) |
 | [Fatura, fiş ve formdan veri çıkarmak](https://osimsek86.github.io/evren-rehber-araclari/rehber/belgeden-veri.html) | Belgedeki bilgiyi alan alan çıkarıyor, toplamlar tutmazsa elle bakılsın diye işaretliyor. | [`belge_json.py`](belge_json.py) |
