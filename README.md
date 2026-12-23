@@ -1,31 +1,50 @@
-# EVREN rehber araçları
+# EVREN rehberleri ve ücretsiz araçlar
 
-EVREN forumundaki rehberlerimde geçen sayfalar ve betikler. Ne işe yaradıkları ve nasıl kullanıldıkları rehberlerde, dosyaların son hali burada.
+[![Yapay zekâya yapıştırmadan önce kişisel bilgiyi gizleyin](gorsel/bilgi-gizleme.jpg)](https://osimsek86.github.io/evren-rehber-araclari/)
 
-## Tarayıcıda açılanlar
+EVREN, Savunma Sanayii Başkanlığı bünyesinde geliştirilen yerli yapay zekâ platformu. Orada denediklerimizi burada topluyoruz. Her rehber için ne yaptığımız, ne işe yaradığı ve ne gördüğümüz [sitede](https://osimsek86.github.io/evren-rehber-araclari/) duruyor, dosyaların son hali bu depoda.
 
-| Dosya | Ne yapıyor | Kullanmak için | Rehberi |
-|---|---|---|---|
-| `gizle.html` | Metindeki ad, TCKN, IBAN, telefon ve adresleri yer tutucuyla değiştiriyor, modelin cevabını yapıştırınca geri getiriyor | [Aç](https://osimsek86.github.io/evren-rehber-araclari/gizle.html) ya da [indir](https://github.com/osimsek86/evren-rehber-araclari/releases/latest/download/gizle.html) | [Oku](https://evren.ssyz.org.tr/forum/t/01a2a1a7-782c-7230-ba31-ee4067c19296), [izle](https://youtu.be/TDu4UgYrC_U) |
+**Kurulum istemeyen sayfa:** [gizle.html](https://osimsek86.github.io/evren-rehber-araclari/gizle.html) metindeki ad, TCKN, IBAN, telefon ve adresi yer tutucuya çeviriyor, modelin cevabını yapıştırınca geri getiriyor. [İndirip](https://github.com/osimsek86/evren-rehber-araclari/releases/latest/download/gizle.html) internetsiz de kullanabilirsiniz, [videosu burada](https://youtu.be/TDu4UgYrC_U). Hiçbir araç bütün bilgileri yakalamaz, göndermeden önce gizlenmiş metni okuyun.
 
-Sayfa açıldıktan sonra yapıştırdığınız metni hiçbir yere göndermiyor, indirip internet bağlantısı olmadan da kullanabilirsiniz. Hiçbir araç bütün bilgileri yakalamaz, göndermeden önce gizlenmiş metni okuyun.
+## Dil modelleri ve API
 
-## Betikler
-
-| Dosya | Ne yapıyor | Rehberi |
+| Rehber | Ne işe yarıyor | Dosya |
 |---|---|---|
-| [`evren-denetle.ps1`](evren-denetle.ps1) | EVREN API bağlantısının nerede takıldığını dokuz adımda gösteriyor. Kodu kopyalayıp PowerShell penceresine yapıştırın | [Oku](https://evren.ssyz.org.tr/forum/t/01a2a1fe-6baf-7f62-a695-575bbec6df80) |
-| [`ajan.py`](ajan.py) | Araç çağırıyor, model dolunca yedek modele geçiyor | [Oku](https://evren.ssyz.org.tr/forum/t/01a28d39-5bbc-7cc1-afdf-939074da06e1) |
-| [`belge_json.py`](belge_json.py) | Belge görselinden JSON çıkarıyor, toplamları denetliyor | [Oku](https://evren.ssyz.org.tr/forum/t/01a28d39-770e-7e11-a8e1-b482f7f6862b) |
-| [`egri.py`](egri.py) | Aynı setten farklı boyda sürümler hazırlıyor | [Oku](https://evren.ssyz.org.tr/forum/t/01a297aa-d4bd-7370-8b77-d0b63d17343c) |
-| [`kiyas.py`](kiyas.py) | Kendi sorularınızla modelleri karşılaştırıyor | [Oku](https://evren.ssyz.org.tr/forum/t/01a29bc3-7da8-7421-a07d-af4bf5716a80) |
-| [`say.py`](say.py) | Klasördeki fotoğraflarda nesne sayıyor, kutuları çiziyor | [Oku](https://evren.ssyz.org.tr/forum/t/01a29bc3-bdef-78f2-966d-a89ae44c27b8) |
-| [`toplu.py`](toplu.py) | Excel'deki satırları LLM'den geçiriyor, kesilirse kaldığı yerden sürüyor | [Oku](https://evren.ssyz.org.tr/forum/t/01a297aa-9cee-76b1-aea0-9bbcf1fa72cb) |
-| [`uzun-belge/`](uzun-belge) | Uzun belgeye soru soruyor, biri tamamını, öteki en yakın parçaları gönderiyor | [Oku](https://evren.ssyz.org.tr/forum/t/01a29bc3-9f73-71d0-9028-a400b4f63fef) |
-| [`video_sor.py`](video_sor.py) | Videodan kare alıp soru soruyor, cevapları saatiyle listeliyor | [Oku](https://evren.ssyz.org.tr/forum/t/01a29b10-678e-7fd1-a15d-f3e2d427ab77) |
-| [`web-sohbet/`](web-sohbet) | Anahtarı göstermeden LLM'i web sayfasına bağlıyor, üç dosya | [Oku](https://evren.ssyz.org.tr/forum/t/01a297aa-b909-7660-a9f3-d5c304fa0e4d) |
-| [`yanlis_alarm.py`](yanlis_alarm.py) | Modelin boş fotoğraflarda kaç yanlış alarm verdiğini ölçüyor | [Oku](https://evren.ssyz.org.tr/forum/t/01a29a1b-2aeb-74e3-b370-f4224e0e44f6) |
+| [Yapay zekâya yapıştırmadan önce kişisel bilgiyi gizleyin](https://osimsek86.github.io/evren-rehber-araclari/rehber/bilgi-gizleme.html) | Model asıl bilgiyi görmüyor. Cevabını sayfaya yapıştırınca bilgiler yerine geliyor. | [`gizle.html`](gizle.html) |
+| [EVREN API hataları ve çözümleri](https://osimsek86.github.io/evren-rehber-araclari/rehber/api-hatalari.html) | Yazıyı tabloda buluyorsunuz, çözümü karşısında. Küçük bir betik de bağlantının nerede takıldığını gösteriyor. | [`evren-denetle.ps1`](evren-denetle.ps1) |
+| [Excel'deki yüzlerce satırı yapay zekâdan geçirmek](https://osimsek86.github.io/evren-rehber-araclari/rehber/excel.html) | Her satıra aynı soruyu soruyor, cevapları dosyaya yazıyor. Yarıda kesilirse kaldığı yerden sürüyor. | [`toplu.py`](toplu.py) |
+| [Fatura, fiş ve formdan veri çıkarmak](https://osimsek86.github.io/evren-rehber-araclari/rehber/belgeden-veri.html) | Belgedeki bilgiyi alan alan çıkarıyor, toplamlar tutmazsa elle bakılsın diye işaretliyor. | [`belge_json.py`](belge_json.py) |
+| [Kendi işinizden 40 soruyla model seçmek](https://osimsek86.github.io/evren-rehber-araclari/rehber/model-secmek.html) | Genel sıralamalara bakmak yerine kendi işinize uyan modeli bir akşamda bulmanızı sağlıyor. | [`kiyas.py`](kiyas.py) |
+| [Uzun belgeye soru sormak](https://osimsek86.github.io/evren-rehber-araclari/rehber/uzun-belge.html) | Sözleşme ya da kılavuz gibi uzun metinlerde hangi yolun daha doğru ve ucuz olacağını gösteriyor. | [`uzun-belge`](uzun-belge) |
+| [Videoya soru sormak](https://osimsek86.github.io/evren-rehber-araclari/rehber/videoya-soru.html) | Kayıtta hangi ana bakacağınızı gösteriyor. Tutanak yerine geçmiyor. | [`video_sor.py`](video_sor.py) |
+| [Yapay zekâyı web sayfanıza anahtarı göstermeden bağlamak](https://osimsek86.github.io/evren-rehber-araclari/rehber/web-sayfasi.html) | Sitenize soru kutusu koyuyorsunuz. API anahtarınız sunucuda kalıyor, ziyaretçi göremiyor. | [`web-sohbet`](web-sohbet) |
+| [Model dolunca yedeğe geçen küçük bir ajan](https://osimsek86.github.io/evren-rehber-araclari/rehber/arac-cagiran-ajan.html) | Hesap yapan, veri setlerinizi okuyan, model dolunca yedeğe geçen bir yardımcı için başlangıç kodu. | [`ajan.py`](ajan.py) |
 
-API anahtarları ortam değişkeninden okunuyor, hangi değişken olduğu rehberde yazıyor. Anahtarınızı dosyanın içine yazmayın.
+## Görüntü modelleri
+
+| Rehber | Ne işe yarıyor | Dosya |
+|---|---|---|
+| [Sıfırdan ilk proje: fotoğraftan modele](https://osimsek86.github.io/evren-rehber-araclari/rehber/ilk-proje.html) | Kod bilmeden ilk modelini eğitmek isteyenlere adımları ekrandaki düğmeleriyle gösteriyor. |  |
+| [Görüntü Eğitimi'nde ilk model](https://osimsek86.github.io/evren-rehber-araclari/rehber/goruntu-egitimi.html) | Eğitim penceresindeki seçimlerin ne anlama geldiğini, ne kadar bekleyeceğinizi ve kaç kredi gideceğini anlatıyor. |  |
+| [Model eğitmek için kaç fotoğraf yeter](https://osimsek86.github.io/evren-rehber-araclari/rehber/kac-gorsel.html) | Yeni fotoğraf toplamaya değip değmeyeceğini üç küçük eğitimle görmenizi sağlıyor. | [`egri.py`](egri.py) |
+| [Veri artırma ayarları: hangisini seçmeli](https://osimsek86.github.io/evren-rehber-araclari/rehber/veri-artirma.html) | Eğitim penceresindeki Kapalı, Hafif, Orta ve Agresif düğmelerinden hangisini seçeceğinizi gösteriyor. |  |
+| [Hangi YOLO, hangi boyut](https://osimsek86.github.io/evren-rehber-araclari/rehber/yolo-secimi.html) | İlk modelini eğitecek birine hangi YOLO ailesiyle ve hangi boyla başlayacağını söylüyor. |  |
+| [Eğitim sonuçlarını okumak](https://osimsek86.github.io/evren-rehber-araclari/rehber/egitim-sonuclari.html) | Eğitim bitince ekrana gelen mAP50, kesinlik ve duyarlılık sayılarının ne söylediğini örneklerle anlatıyor. |  |
+| [Beyaz duvarı duman sanan model](https://osimsek86.github.io/evren-rehber-araclari/rehber/yanlis-alarm.html) | Kendi modelinizi boş fotoğraflarla sınamanızı ve alarm eşiğini buna göre seçmenizi sağlıyor. | [`yanlis_alarm.py`](yanlis_alarm.py) |
+| [Eğittiğiniz modeli kullanmak](https://osimsek86.github.io/evren-rehber-araclari/rehber/modeli-kullanmak.html) | Eğitim bitince modeli bir fotoğrafta nasıl deneyeceğinizi ve kendi programınıza nasıl bağlayacağınızı gösteriyor. |  |
+| [Drone fotoğrafında koyun saymak](https://osimsek86.github.io/evren-rehber-araclari/rehber/nesne-sayma.html) | Fotoğrafta bir şey saydırmak için model eğitmeye gerek olup olmadığını anlamanızı sağlıyor. | [`say.py`](say.py) |
+| [Tıbbi görüntüyle EVREN'de başlamak](https://osimsek86.github.io/evren-rehber-araclari/rehber/tibbi-goruntu.html) | Hasta verisine dokunmadan nasıl başlanacağını ve DICOM dosyasında nelerin gizlenmesi gerektiğini anlatıyor. |  |
+
+## Veri seti hazırlamak
+
+| Rehber | Ne işe yarıyor | Dosya |
+|---|---|---|
+| [Etiketli veri setini EVREN'e aktarmak](https://osimsek86.github.io/evren-rehber-araclari/rehber/etiketli-veri-aktarma.html) | YOLO, COCO, Pascal VOC ya da sınıf klasörlü setinizi hangi ZIP düzeniyle yükleyeceğinizi, 30 GB sınırına takılınca ne yapacağınızı anlatıyor. |  |
+| [EVREN'de otomatik etiketleme](https://osimsek86.github.io/evren-rehber-araclari/rehber/otomatik-etiketleme.html) | Etiketlemeye hangi yardımcıyla başlayacağınızı ve hangisinin kredi düştüğünü gösteriyor. |  |
+| [Açık veri setini taşırken lisans ve atıf](https://osimsek86.github.io/evren-rehber-araclari/rehber/lisans-ve-atif.html) | Hazır bir seti paylaşmadan önce neye izin olduğunu ve atfın nasıl yazılacağını gösteriyor. Hukuki görüş değil. |  |
+
+Rehberlerin tamamı [EVREN forumunda](https://evren.ssyz.org.tr/forum), okumak için e-Devlet ile giriş yapmanız gerekiyor. API anahtarları ortam değişkeninden okunuyor, hangi değişken olduğu rehberde yazıyor. Anahtarınızı dosyanın içine yazmayın.
+
+[YouTube](https://www.youtube.com/@oguzhansimsek1841) · [X](https://x.com/BogachanUrla) · [Hugging Face](https://huggingface.co/adalberts) · [LinkedIn](https://www.linkedin.com/in/oguzhan-simsek-dev/)
 
 Kişisel çalışma, EVREN'in resmî deposu değil. Lisans MIT.

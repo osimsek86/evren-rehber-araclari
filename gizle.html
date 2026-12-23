@@ -3,6 +3,12 @@
 <meta charset=utf-8>
 <meta name=viewport content=width=device-width>
 <meta http-equiv=Content-Security-Policy content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<meta name=description content="Metindeki ad, TCKN, IBAN, telefon ve adresi yer tutucuya çevirir, modelin cevabını yapıştırınca geri getirir.">
+<meta property=og:title content="Yapay zekâya yapıştırmadan önce kişisel bilgiyi gizleyin">
+<meta property=og:description content="Ücretsiz, kurulum yok, metniniz bilgisayarınızda kalıyor.">
+<meta property=og:url content="https://osimsek86.github.io/evren-rehber-araclari/gizle.html">
+<meta property=og:image content="https://osimsek86.github.io/evren-rehber-araclari/gorsel/bilgi-gizleme.jpg">
+<meta name=twitter:card content=summary_large_image>
 <title>Göndermeden önce gizle</title>
 <style>
 :root{color-scheme:light dark;--z:light-dark(#f3f6fb,#0b1220);--k:light-dark(#fff,#101a2e);--c:light-dark(#c9d4e4,#2a3957);--m:light-dark(#035f94,#5cc8fb)}
@@ -39,6 +45,7 @@ b{padding:1px 5px;border-radius:5px;color:var(--r);background:color-mix(in srgb,
 <pre id=acik oncopy=duzKopya(event)></pre>
 <button class=ana onclick=kopyala(acik)>Kopyala</button><span id=durum></span></section>
 </main>
+<p><a style="color:var(--m)" target=_blank rel=noopener href=https://osimsek86.github.io/evren-rehber-araclari/>Rehberi ve öteki ücretsiz araçlar</a>
 <script>
 const kucuk = s => s.toLocaleLowerCase("tr"), duz = s => s.replace(/[çğıöşüâîû‑–]/g, h => "cgiosuaiu--"["çğıöşüâîû‑–".indexOf(h)]), sade = s => duz(kucuk(s)),
 bol = s => s.split(" "), kume = s => new Set(bol(s + " " + duz(s))),
