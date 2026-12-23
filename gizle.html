@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang=tr translate=no>
+<meta charset=utf-8>
+<meta name=viewport content=width=device-width>
+<meta http-equiv=Content-Security-Policy content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Göndermeden önce gizle</title>
+<style>
+:root{color-scheme:light dark;--z:light-dark(#f3f6fb,#0b1220);--k:light-dark(#fff,#101a2e);--c:light-dark(#c9d4e4,#2a3957);--m:light-dark(#035f94,#5cc8fb)}
+*{box-sizing:border-box;font:inherit}
+body{max-width:1240px;margin:auto;padding:20px;background:var(--z);font:16px/1.6 system-ui}
+h1,h2,button,b{font-weight:600}
+h1,h2{margin:0}
+h1{font-size:26px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px}
+section,textarea,pre,button{padding:12px;color:inherit;background:var(--k);border:1px solid var(--c);border-radius:10px}
+textarea,pre{display:block;width:100%;height:250px;margin:8px 0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--z)}
+button{padding:8px 14px;margin:4px 10px 4px 0}
+button,b{cursor:pointer}
+.ana{color:var(--z);background:var(--m)}
+b{padding:1px 5px;border-radius:5px;color:var(--r);background:color-mix(in srgb,var(--r) 17%,#0000)}
+.g{--r:var(--m)}
+.o{--r:light-dark(#875500,#fbbf24);outline:1.5px dashed}
+.a{--r:light-dark(#046b46,#4ade80)}
+.h{--r:light-dark(#b3123a,#fb8597)}
+</style>
+<h1>Göndermeden önce gizle</h1>
+<p>Bu sayfa internete bağlanmaz, yazdığınız burada kalır. Hiçbir araç hepsini yakalamaz, kopyalamadan önce ikinci kutuyu okuyun.</p>
+<main>
+<section><h2>1. Metni yapıştırın</h2>
+<textarea id=metin autocomplete=off oninput="hepsi=0;ciz()" spellcheck=false></textarea>
+<button onclick=ornek()>Örnek metin</button><label><input type=checkbox id=dogum checked onchange=ciz()> Doğum tarihini de gizle</label></section>
+<section><h2>2. Gizlenmiş hâli</h2>
+<pre id=gizli ondblclick="event.target==gizli&&sec()" oncopy=duzKopya(event)></pre>
+<button class=ana onclick=kopyala(gizli)>Kopyala</button><button onclick="hepsi=1;ciz()">Önerileri gizle</button><button onclick=sec()>Seçtiğimi gizle</button><span id=ozet></span></section>
+<section><h2>3. Modelin cevabını yapıştırın</h2>
+<textarea id=cevap autocomplete=off oninput=ac() spellcheck=false></textarea>
+<button onclick=kaydet()>Eşlemeyi kaydet</button><button onclick=yukle()>Eşlemeyi yükle</button></section>
+<section><h2>4. Bilgiler yerine geldi</h2>
+<pre id=acik oncopy=duzKopya(event)></pre>
+<button class=ana onclick=kopyala(acik)>Kopyala</button><span id=durum></span></section>
+</main>
+<script>
+const kucuk = s => s.toLocaleLowerCase("tr"), duz = s => s.replace(/[çğıöşüâîû‑–]/g, h => "cgiosuaiu--"["çğıöşüâîû‑–".indexOf(h)]), sade = s => duz(kucuk(s)),
+bol = s => s.split(" "), kume = s => new Set(bol(s + " " + duz(s))),
+AD = new Map(), PUAN = {};
+["ali deniz can metin onur mert uğur sinan barış levent ümit özgür recep umut özlem eren yiğit kadir adem emir engin ramazan cihan aydın yavuz zafer derya zeki nur erdem yaşar yılmaz pınar gizem bilal ferhat ercan doğan mesut emin ufuk ege dilek alp berk musa ipek sema", "mehmet ahmet mustafa murat ibrahim emre ömer hasan hüseyin ismail hakan fatih burak cem yusuf muhammed osman zeynep orhan ayşe gökhan bülent serdar serkan kemal kaan halil furkan elif erol esra kerem süleyman yunus muhammet abdullah arda mahmut tolga volkan erkan alper merve enes faruk fatma ebru erhan efe selim serhat erdal ozan cengiz adnan batuhan oğuzhan kenan burcu ayhan emrah yasin berkay salih okan emine caner selçuk sibel fırat oğuz harun yasemin melih ece ihsan arif cemal atilla hatice nihat oktay anıl semih ilker sedat selin büşra cenk bekir ceren haluk koray vedat tuğçe ilhan seda cemil taner aykut irem samet ekrem fuat özge eda ezgi oya"].forEach((l, i) => kume(l).forEach(a => AD.set(a, i + 1)));
+"-7 ler;-6 lar o;-5 dan nin;-4 den ni or;-3 ^ma ^ol e i ip;-2 ^ge is m ma;-1 a da ik p u;1 ^al ^de ak li n y ya z;2 ^ba ^ca ^go ^ka ^me ^sa aya c ra;3 ^ay ^ce ^mu ^se ^tu an ar az kin l lu t;4 ^ak ^gu ^ze ay em er han rk tin;5 ^er ^oz as dag;6 mir;7 ^ab ci;9 glu".split(";").forEach(g => bol(g).forEach((k, i, l) => PUAN[k] = i && +l[0]));
+const puan = f => ["^" + f.slice(0, 2), f.slice(-1), f.slice(-2), f.slice(-3)].reduce((t, k) => t + (PUAN[k] ?? 0), 7.5 - 1.5 * Math.min(f.length, 12)),
+IL = "(?:istanbul|ankara|izmir|bursa)", AY = "(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)",
+ROL = "(ogrenci|ogretmen|musteri)\\w*|(hasta|veli)(si|miz)?|kiraci|kefil|tanik|surucu|alici|satici|yetkili|uye|baskan",
+DEGIL = kume("ben ve de için kadar hem bir ayrıca ancak eğer çok ilk bugün evet yok eski genel acil no adres imza blok site sınıf türk salı cuma pazar güvenlik konu saat yardım ama selam özellikle tamam ev www yaşında ile yarın bana dün"),
+DISI = /^(merhaba|sirket|yonet|uzman|avuk|komsu|tarih|kimlik|vergi|protokol|fatura|aidat|odeme|iade|teslim|rehber|islem$|satin|hizmet|sakin(ler)?|hasar|kayit|merkez|okul|ortaokul|lise|kurul|ltd|kanun|kargo|market|cami|bolum|spor|bashek|ofis|elektrik|bayrami|hekim(?!o)|\w{5,}(?<!ba)[sg][iu]$|\w{2,}[iu]l[ae]n$|yazilim|kase|ilce|ilkokul|kolej|memur|muhtar|lojistik|ilgili|mudur|kurye|tel(efon)?$|iban|tckn|dogum|bilim|tutar|is$|notu?$|toplanti|yili|dahil|kismi|eden|seti|toplam|form|egitim|yer[ie]?$|veri$|sube)/,
+UNVAN = kume("sayın sn bay av dr doktor prof doç uzm öğr tc"),
+HITAP = /^((bey|hanim)(efendi)?i?|amca|teyze|abi|abla|hocam?)([dly]?[ae]|d[ae]n|n?[iu]n)?$/,
+ETIKET = RegExp(`\\b((soy)?(adi?|isim)|${ROL}|eden|imza|not)[^a-z\\n]{0,12}([:=]\\s*|\\t)$`),
+AKRABA = RegExp(`\\b((soy)?ad|ism|es|kiz|oglu?|anne(?=[ms])|baba|teyze|amca|arkadas|hoca|${ROL})(s?i|[iu]?m)? $`),
+EKLER = /^(.{3,}?)(n?[iu]n|y?[iuae]|[dt][ae]n?|y?l[ae])$/,
+tckn = ([a, b, c, d, e, f, g, h, i, j, k], t = +a + +c + +e + +g + +i) => t * 8 % 10 == k && (t * 7 + 40 - b - d - f - h) % 10 == j,
+vkn = s => (10 - [...s].slice(0, 9).reduce((t, h, i, _, a = (+h + 9 - i) % 10) => t + (a && (a * 2 ** (9 - i) % 9 || 9)), 0) % 10) % 10 == s[9],
+luhn = s => [...s].reverse().reduce((t, h, i) => t + (i % 2 ? h * 2 - (h > 4 && 9) : +h), 0) % 10 < 1,
+temizle = s => s.normalize("NFC").replace(/\p{Cf}/gu, "").replace(/\p{Zs}/gu, " "),
+KURAL = [
+["EPOSTA", /[\w.+%-]{1,64} ?@ ?[a-z\d.-]{1,99}\.[a-z]{2,}/g],
+["IBAN", /(?<![a-z\d])((tr|de|at|be)([\s.-]{0,2}[\do]){14,24}|\d([ .-]?\d){23})(?!\d)/g],
+["KART", /(?<!\d|\d[./]\d\d?[./])[1-9]\d{3}([ .-]?\d{4,6}){2,3}(?!\d)/g, (d, r) => r[12] && (luhn(r) ? 2 : /^\d{4}(\D?\d{4}){3}$/.test(d))],
+["VKN", /(?<!\d|90 )[1-9]\d\d ?\d{3} ?\d\d ?\d\d(?!\d)/g, (d, r, sol) => (vkn(r) && d[0] != "5" || /(vkn|vergi|v\. ?[dn])[^\d\n]*$/.test(sol)) && 2],
+["TELEFON", /(?<![a-z\d])(\+|00)(?!90)[1-9]\d{0,2}([ .()/-]{0,2}\d){7,12}(?!\d)/g],
+["TCKN", /(?<!\d)[1-9]([ .-]?\d){10}(?!\d)/g, (d, r, sol) => tckn(r) || /t\.? ?c\b|tckn|kimlik/.test(sol) ? 2 : r == d],
+["TELEFON", /(?<!\d)(((\+|00)? ?90|0)[ .-]?)?\(?0?[2-58]\d\d\)?[ ./-]{0,3}(\d{3}[ .-]?\d\d[ .-]?\d\d|\d\d[ .-]\d\d[ .-]\d{3})(?!\d)/g, (d, r, sol) => /^([+0(5]|90|\d{3}[ .-])/.test(d) || /tel|gsm|cep/.test(sol) ? 2 : 1],
+["PLAKA", /(?<![a-z\d])[0-8]\d[ -]?(?!(ile|bin|inc|tl|kg|gb)[ \d-])([a-z][ -]?\d{4,5}|[a-z]{2}[ -]?\d{3,4}|[a-z]{3}[ -]?\d{2,3})(?![a-z\d])/g, (d, r, sol, ham, sag) => (/[a-z]{3}/.test(d) || /\p{Lu}/u.test(ham) || /plaka|arac/.test(sol + sag)) && 2],
+["DOĞUM", RegExp(`(?<!\\d|\\d[./-])(\\d{1,2} ?([./-] ?\\d{1,2} ?[./-] ?(19|20)?|${AY} (19|20))\\d\\d|(19|20)\\d\\d(-\\d\\d-\\d\\d)?)(?!\\d)`, "g"), (d, r, sol, ham, sag) => /(dogum|\bd\. ?t)[^\d\n]{0,40}$/.test(sol) || /^[^\d\n.]{0,33}dog[ud]/.test(sag) ? 2 : d[5] && d.slice(-4) > 1919 && d.slice(-4) < 2011],
+],
+TIP = "(?:mah(?:allesi)?|mh|cad(?:desi|de)?|cd|sok(?:agi|ak)?|sk|bulvari?|blv|apt|apartmani?|sitesi|koyu)(?![a-z])\\.?",
+DEVAM = RegExp(`[ ,;–/-]{0,3}\\n? {0,2}(?:((?:[a-z\\d.]+\\s){1,4}?)${TIP}|(?:ic kapi )?(?:no|numara|daire|da|d|kat|k|blok|giris)[\\s.:]{0,3}\\d+(?: ?[/-] ?\\d+)?[a-z]?(?![a-z\\d])|[a-z]\\d?[ -]?blok(?![a-z])|\\d{5}(?!\\d)|((?:[a-z]+[ ,/-]{1,3}){0,2}${IL}[a-z]*|[a-z]+ ?/ ?[a-z]+|[a-z]{3,}(?= ?(?:[\\n,.;)'’|–-]|adres|$)))|(\\d{1,4}(?: ?/ ?\\d+)?)(?: numara)?(?![a-z\\d.:]))`, "y");
+function tara(m, { karar, hepsi, dogum, ozel, eski }) {
+ const f = sade(m), akan = m.replace(/(?<=.{50})\n/g, " "), dolu = new Uint8Array(m.length + 1), bulgu = [], insan = [...eski], K = [], aday = [],
+ ekle = (b, s, tur, kesin, kisi) => {
+  if (dolu.subarray(b, s).includes(1)) return;
+  dolu.fill(1, b, s);
+  const deger = akan.slice(b, s), r = deger.replace(/\D/g, ""), kim = kisi?.kim ?? tur + ":" + (r[9] ? r.slice(-10) : sade(deger));
+  bulgu.push({ b, s, tur, kesin, kim, deger, kisi, gizli: karar[kim] ?? (kesin || hepsi) });
+ },
+ once = (b, n) => f.slice(Math.max(0, b - n), b);
+ for (const o of ozel) for (let i = -1; (i = f.indexOf(sade(o), i + 1)) >= 0;) if (!/[a-z\d]/.test((f[i - 1] ?? " ") + (f[i + o.length] ?? " "))) ekle(i, i + o.length, /\d/.test(o) ? "BİLGİ" : "KİŞİ", true);
+ for (const [tur, re, bak] of KURAL) if (dogum || tur != "DOĞUM") for (const x of sade(akan).matchAll(re)) {
+  const d = x[0], b = x.index, s = b + d.length, k = bak ? +bak(d, d.replace(/\D/g, ""), once(b, 45), m.slice(b, s), f.slice(s, s + 40)) : 2;
+  if (k) ekle(b, s, tur, k > 1);
+ }
+ const satir = i => [m.lastIndexOf("\n", i - 1) + 1, (m + "\n").indexOf("\n", i)],
+ ufak = i => /^[^\p{Lu}]{4,}$/u.test(m.slice(...satir(i)).replace(/^.{0,90}?: |(?<=^|[.!?:] )\p{Lu}/gu, ""));
+ let son = 0;
+ for (const x of f.matchAll(RegExp(`(?<![a-z\\d'’])(?:([a-z]\\d?[ -]?blok(?![a-z]))|(daire[ .:]{0,3}\\d+|(?:[a-z]-)?\\d+ (?:numarali|nolu) daire)(?!:?\\d)|${TIP})`, "g"))) {
+  const i = x.index, kk = ufak(i), kisa = x[1] ?? x[2];
+  const w = i < son ? null : kisa ? "" : akan.slice(son, i).match(kk ? /[\p{L}\d.]+ $/u : /((\p{Lu}[\p{L}.]*|\d+\.?) ){1,4}$/u)?.[0];
+  if (w == null) continue;
+  let s = i + x[0].length, n = 1, y;
+  while (DEVAM.lastIndex = s, y = DEVAM.exec(f)) {
+   const p = y[1] ?? y[2], pb = y.index + y[0].indexOf(p);
+   if ((p && !kk && /(^|[ /,-])\p{Ll}/u.test(m.slice(pb, pb + p.length))) || (y[2] && (DEGIL.has(p) || DISI.test(p) || AD.has(p))) || y[3] && !/^ /.test(y[0]) || dolu[DEVAM.lastIndex - 1]) break;
+   s = DEVAM.lastIndex;
+   n++;
+  }
+  if ((x[1] || kk && !kisa) && n < 2) continue;
+  ekle(i - w.length, son = s, "ADRES", n > 1 || !!kisa);
+ }
+ const bil = h => AD.get(h) ?? AD.get(h.replace(/ı/g, "i")) ?? 0;
+ for (const x of m.matchAll(/\p{L}[\p{L}\p{M}]*(['’‘`´]\p{L}+)?/gu)) {
+  const b = x.index, k = x[0].split(/['’‘`´]/)[0], h = kucuk(k), t = { b, s: b + k.length, k, f: duz(h), ek: x[1], bas: /^\p{Lu}/u.test(k), hep: /^\p{Lu}{2,}$/u.test(k) };
+  if (dolu[b]) continue;
+  t.bil = bil(h) || !t.ek && bil(h.slice(0, t.f.match(EKLER)?.[1].length)) > 1 && 2;
+  t.cum = /(^|[\n.!?:…])[^a-z\d\n]*$/.test(once(b, 9));
+  t.eti = !t.bil && /^ ?:/.test(f.slice(t.s, t.s + 2)) && /: .*$/.test(once(b, 60));
+  t.tam = !t.eti && (DEGIL.has(h) || RegExp(`^(${ROL})$`).test(t.f) || (RegExp(`^${AY}$`).test(t.f) && (/\d\W*$/.test(once(b, 9)) || !/^ \p{Lu}/u.test(m.slice(t.s, t.s + 2)))));
+  t.dis = t.eti || t.tam || UNVAN.has(t.f) || AKRABA.test(t.f + " ") || DISI.test(t.f) || !k[1] && (m[t.s] !== "." || /t\. ?c/.test(once(b + 4, 7)));
+  t.p = t.bil ? 9 : k[2] ? puan(t.f) : -2;
+  K.push(t);
+ }
+ const yan = i => K[i] && !K[i].ek && K[i + 1] && /^( {1,2}|\. ?|-)$/.test(akan.slice(K[i].s, K[i + 1].b)) && (m[K[i].s] !== "." || !K[i].k[1] || UNVAN.has(K[i].f)) && K[i + 1],
+ hitap = t => t && HITAP.test(t.f), uygun = t => t.bas && !t.dis && !hitap(t),
+ yazan = [...m.matchAll(/^(\[?\d[\d./]+,? [\d:.]+\]?(?: ?-)? )?([^:\n]{2,40}): (\d?)/gm)].filter((x, i, L) => x[1] || !x[3] && L.filter(y => y[2] == x[2])[1]).map(x => x.index + (x[1] ?? "").length);
+ for (let i = 0; i < K.length; i++) {
+  const t = K[i], [sb, ss] = satir(t.b), sat = m.slice(sb, ss).trim(), ilk = !m.slice(sb, t.b).trim(), kk = ufak(t.b), hucre = m.slice(sb, t.b).split(/[\t;|]/).length - 1,
+  sutun = /\t|;\S|\|/.test(sat) && RegExp(`^([^\t;|\n]*[\t;|]){${hucre}}\\W*(baba |an(ne|a) )?(${ROL}|(soy)?(adi?|isim))\\b`, "m").test(f.slice(0, sb)), genis = /\t|;\S/.test(sat) && (sutun || !/\badi?\b/.test(f.slice(0, ss))),
+  unvan = yan(i - 1) && UNVAN.has(K[i - 1].f), etiket = ETIKET.test(once(t.b, 45)) || sutun && (hucre || sat.split(/[\t;|]/)[2]), yakin = AKRABA.test(once(t.b, 20)),
+  imza = ilk && t.p > -5 && (/(saygi|calisma).*\n\s*$/.test(once(t.b, 60)) || ((kk && sb || sat == t.k) && !m.slice(ss).trim())) && /^[^\d!?]{2,36}[^\d!?.,]$/.test(sat);
+  let j = i, not = 0, d;
+  if (uygun(t)) {
+   while ((d = yan(j)) && j < i + 3 && yazan.includes(t.b)) j++;
+   while ((d = yan(j)) && j < i + 3 && (uygun(d) ? j === i || d.k[1] && d.p > -6 || d.k == "A" || t.bil : !hitap(d) && (d.bas ? d.tam && (K[j].bil || !K[j].cum) : kk && !d.dis && (imza || etiket || t.bil && d.p > -1 && d.k[3])))) j++;
+   d = yan(j);
+   const bil = Math.max(t.bil, K[j].bil);
+   if (!K[j].k[1]) not = t.bil || j > i;
+   else if (unvan || etiket || imza || yakin || yazan.includes(t.b) || hitap(d)) not = 2;
+   else if (d && d.bas && !/^(tel(efon)?|tc|tckn|cep|gsm|dogum|kimlik|dr|av)$/.test(d.f) && d.k[1] && (d.dis || d.p < -4)) not = bil > (j === i) || j > i && (t.hep ? /\d/.test(sat) : t.p + K[i + 1].p > 6);
+   else if (!bil && RegExp(`(^| )${IL}`).test(t.f + " " + K[j].f)) not = 0;
+   else if (j > i) not = bil || t.p + K[j].p > (t.hep && !/[\p{Ll}\d:]/u.test(sat) ? 0 : -12) ? 2 : 1;
+   else if (t.cum && !t.ek && !genis) not = bil || t.p > -4 && /^ ?([^a-z .]|$)/.test(f.slice(t.s));
+   else if (bil || !t.hep || genis) not = bil || t.p > 1 ? 2 : t.p > -4;
+   if (!not) i = j;
+  } else if (!t.bas && !t.dis) {
+   const iz = etiket || (imza || unvan) && kk || (kk && (ilk && /^[^\d:]{3,30}:/.test(sat) || yakin && t.p > -2 || t.p > 0 && /ben $/.test(once(t.b, 4))));
+   while ((d = yan(j)) && j < i + 2 && !d.bas && !d.dis && !hitap(d) && (iz && !yakin || (t.bil || yakin) && d.p > -1 && d.k[3] || t.p > 3 && (d.bil || kk && d.p > 4 && d.k[3]))) j++;
+   if (t.bil > 1 || iz || (hitap(d) && j === i && (t.bil || !/^beyi?n/.test(d.f))) || (j > i && kk && t.bil)) not = 2;
+   else if (kk) not = t.bil || j > i;
+  } else if (sutun && etiket && t.bas) not = 1;
+  if (not) {
+   aday.push({ b: K[i].b, s: K[j].s, p: K.slice(i, j + 1).map(y => y.f), kesin: not > 1 });
+   i = j;
+  }
+ }
+ for (const a of aday.sort((x, y) => y.p.length - x.p.length)) {
+  const L = insan.filter(k => a.p.every(q => k.p.some(b => (q[1] ? b : b[0]) === q)));
+  a.kisi = L.find(x => x.p.length == a.p.length) ?? (L[1] ? 0 : L[0]);
+  if (!a.kisi) insan.push(a.kisi = { p: a.p, ad: akan.slice(a.b, a.s), kim: "KİŞİ:" + a.p.join(" ") });
+  a.kisi.kesin ||= a.kesin || hepsi || karar[a.kisi.kim];
+ }
+ for (const a of aday) ekle(a.b, a.s, "KİŞİ", a.kisi.kesin, a.kisi);
+ for (const t of K) {
+  if (!t.k[2]) continue;
+  const e = !t.ek && t.f.match(EKLER)?.[1], L = insan.filter(k => k.kesin && k.p.some(p => p === t.f || p === e));
+  if (!L[0]) continue;
+  const p = L[0].p.includes(t.f) ? t.f : e, s = t.b + p.length, az = AD.get(p) !== 2;
+  if (t.bas || !az || ufak(t.b)) ekle(t.b, s, "KİŞİ", t.bas || !az, L[1] ? { p: [p], ad: m.slice(t.b, s), kim: "KİŞİ:" + p } : L[0]);
+ }
+ return bulgu.sort((x, y) => x.b - y.b);
+}
+function ekUydur(ad, ek) {
+ const a = kucuk(ad).replace(/[âîû]/g, duz), sesli = /[aeıioöuü]$/.test(a), q = kucuk(ek).match(/^[ny]?([ıiuü]n?|[ae]|[dt][ae]n?|l[ae]r?.*|[dt][ıiuü]r?|m[ıiuü]ş)$/)?.[1];
+ if (!q || !/\p{L}$/u.test(ad)) return ek;
+ let v = /(^| )([kc]em|cel|[bh]il|nih|zuh|mer|şevv)al$/.test(a) ? "e" : a.match(/[aeıioöuü]/g)?.at(-1);
+ return ((sesli ? /^[ıiuü]n/.test(q) ? "n" : /^([aeıiuü]|l[ae]$|m)/.test(q) ? "y" : "" : "") + q).replace(/^[dt]/, /[fstkçşhp]$/.test(a) ? "t" : "d").replace(/[aeıiuü]/g, h => v = /[ae]/.test(h) ? /[aıou]/.test(v) ? "a" : "e" : { a: "ı", o: "u", ö: "ü", e: "i" }[v] ?? v);
+}
+function geriAc(cevap, kayit) {
+ let son = 0, P = [];
+ for (const x of sade(cevap).matchAll(/(?:([[{<])[ *_]*)?(kisi|tckn|vkn|iban|kart|telefon|e-?posta|plaka|adres|dogum|bilgi|(?<=\[)[^\s\d\]]+(?=.\d\d?]))[ _‐-―:#-]*(\d+)([ *_]*[\]}]|>)?(\**)(?:(['’`´]?)([a-z]{1,7})(?![a-z]))?/g)) {
+  const b = x.index, ham = cevap.slice(b, b + x[0].length);
+  if (/[\p{L}\d]/u.test(cevap[b - 1] ?? " ") || !(x[1] || x[4] || /^\p{Lu}|[a-z][-_]\d/u.test(ham))) continue;
+  const k = kayit.find(y => x[2].replace("-", "").startsWith(sade(y.tur).slice(0, 3)) && y.no == +x[3]), ek = x[7] ?? "", ekli = k && ek && (x[6] || x[4]), uz = x[0].length - (ekli ? 0 : ek.length + (x[6] ?? "").length);
+  P.push({ m: cevap.slice(son, b) }, k ? { m: k.ad, tur: "a" } : { m: cevap.slice(b, b + uz), tur: "h" });
+  if (k) P.push({ m: x[5] + (ekli ? "'" + ekUydur(k.ad, ham.slice(-ek.length)) : "") });
+  son = b + uz;
+ }
+ return [...P, { m: cevap.slice(son) }];
+}
+const oge = (tur, ek) => Object.assign(document.createElement(tur), ek),
+sabitle = () => kayit.forEach(k => k.sabit = 1);
+let karar = {}, ozel = [], kayit = [], hepsi;
+function ciz() {
+ const t = temizle(metin.value), acikta = new Set();
+ let son = 0, say = 0;
+ kayit = kayit.filter(k => k.sabit);
+ gizli.textContent = "";
+ for (const x of tara(t, { karar, hepsi, ozel, dogum: dogum.checked, eski: kayit.filter(k => k.p) })) {
+  let k = kayit.find(k => k.kim == x.kim), yazi = x.deger;
+  if (x.gizli) {
+   if (!k) kayit.push(k = { ad: yazi, ...x.kisi, kim: x.kim, tur: x.tur, kesin: 1, no: 1 + Math.max(0, ...kayit.map(k => k.tur === x.tur && k.no)) });
+   yazi = `[${k.tur}-${k.no}]`;
+   say++;
+  } else acikta.add(x.kim);
+  gizli.append(t.slice(son, x.b), oge("b", { textContent: yazi, className: x.gizli ? "g" : "o", onclick(e) { karar[x.kim] = e.detail > 1 || !x.gizli; ciz(); } }));
+  son = x.s;
+ }
+ gizli.append(t.slice(son));
+ ozet.textContent = t && `${say} yer gizlendi, ${acikta.size} öneri`;
+ ac();
+}
+function ac() {
+ const P = geriAc(cevap.value, kayit);
+ acik.replaceChildren(...P.map(x => x.tur ? oge("b", { textContent: x.m, className: x.tur }) : x.m));
+ durum.textContent = P.some(x => x.tur == "h") ? "Kırmızıların karşılığı yok" : "";
+}
+function kopyala(kutu) {
+ getSelection().selectAllChildren(kutu);
+ document.execCommand("copy");
+}
+function duzKopya(e) {
+ sabitle();
+ e.clipboardData.setData("text/plain", getSelection() + "");
+ e.preventDefault();
+}
+function sec() {
+ const s = getSelection(), m = (s + "").trim();
+ if (m && !m.includes("[") && gizli.contains(s.anchorNode)) { ozel.push(m); ciz(); }
+}
+function ornek() {
+ metin.value = `Ben Ayşe Yılmaz (TC ${1e10+146}), Gül Mah. Lale Sok. No: 12 Daire: 5 Kadıköy/İstanbul adresinde oturuyorum. Mehmet Bulut'un 34 ABC 123 plakalı aracı yerimi kapatıyor, Mehmet Bey'e söyledim. Umut da gördü.
+
+Aidatı TR33 0006 1005 1978 64${57} 8413 26 hesabına yatırdım.
+ayse@ornek.com, 0500 ${0}00 00 00`;
+ ciz();
+}
+const kaydet = () => { sabitle(); oge("a", { download: "esleme-paylasmayin.json", href: URL.createObjectURL(new Blob([JSON.stringify(kayit)])) }).click(); },
+yukle = () => oge("input", { type: "file", async onchange() { kayit = JSON.parse(await this.files[0].text()); ciz(); } }).click();
+ciz();
+</script>

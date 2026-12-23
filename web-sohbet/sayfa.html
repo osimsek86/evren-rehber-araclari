@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Örnek Kahve</title>
+<style>
+  body { max-width: 640px; margin: 32px auto; padding: 0 16px; font: 16px/1.5 system-ui; color: #1f2937; background: #faf7f2 }
+  p { width: fit-content; max-width: 85%; margin: 10px 0; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap }
+  .soru { margin-left: auto; background: #7c4a21; color: #fff }
+  .cevap { background: #fff; border: 1px solid #e7ded1 }
+  form { display: flex; gap: 8px; margin-top: 20px }
+  input, button { padding: 10px 14px; font: inherit; border: 1px solid #cbbfae; border-radius: 10px }
+  input { flex: 1; min-width: 0 }
+  button { border: 0; background: #7c4a21; color: #fff }
+  button:disabled { opacity: .5 }
+  small { color: #6b7280 }
+</style>
+<h1>Bize sorun</h1>
+<div id="akis" aria-live="polite"></div>
+<form id="form">
+  <input id="kutu" maxlength="300" required autocomplete="off" placeholder="Sorunuzu yazın">
+  <button id="dugme">Sor</button>
+</form>
+<small>Sorunuz cevap için bir dil modeline gönderilir, kişisel bilgi yazmayın.</small>
+<script>
+  function ekle(sinif, metin) {
+    const p = document.createElement("p")
+    p.className = sinif
+    p.textContent = metin
+    akis.append(p)
+    form.scrollIntoView({ block: "nearest" })
+    return p
+  }
+  form.addEventListener("submit", async (olay) => {
+    olay.preventDefault()
+    const soru = kutu.value.trim()
+    kutu.value = ""
+    dugme.disabled = true
+    ekle("soru", soru)
+    const cevap = ekle("cevap", "…")
+    try {
+      const r = await fetch("/sor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ soru })
+      })
+      const okuyucu = r.body.pipeThrough(new TextDecoderStream()).getReader()
+      let metin = ""
+      for (let p = await okuyucu.read(); !p.done; p = await okuyucu.read()) {
+        cevap.textContent = metin += p.value
+        form.scrollIntoView({ block: "nearest" })
+      }
+    } catch {
+      cevap.textContent = "Sunucuya ulaşamadım, biraz sonra tekrar deneyin."
+    }
+    dugme.disabled = false
+  })
+</script>
