@@ -18,14 +18,14 @@ EVREN, Savunma Sanayii Başkanlığı bünyesinde geliştirilen yerli yapay zek�
 | [Uzun belgeye soru sormak](https://osimsek86.github.io/evren-rehber-araclari/rehber/uzun-belge.html) | Sözleşme ya da kılavuz gibi uzun metinlerde hangi yolun daha doğru ve ucuz olacağını gösteriyor. | [`uzun-belge`](uzun-belge) |
 | [Videoya soru sormak](https://osimsek86.github.io/evren-rehber-araclari/rehber/videoya-soru.html) | Kayıtta hangi ana bakacağınızı gösteriyor. Tutanak yerine geçmiyor. | [`video_sor.py`](video_sor.py) |
 | [Yapay zekâyı web sayfanıza anahtarı göstermeden bağlamak](https://osimsek86.github.io/evren-rehber-araclari/rehber/web-sayfasi.html) | Sitenize soru kutusu koyuyorsunuz. API anahtarınız sunucuda kalıyor, ziyaretçi göremiyor. | [`web-sohbet`](web-sohbet) |
-| [Model dolunca yedeğe geçen küçük bir ajan](https://osimsek86.github.io/evren-rehber-araclari/rehber/arac-cagiran-ajan.html) | Hesap yapan, veri setlerinizi okuyan, model dolunca yedeğe geçen bir yardımcı için başlangıç kodu. | [`ajan.py`](ajan.py) |
+| [Model dolunca yedeğe geçen küçük bir ajan](https://osimsek86.github.io/evren-rehber-araclari/rehber/arac-cagiran-ajan.html) | Hesap yapan, veri setlerinizi sayan, model dolunca yedeğe geçen bir yardımcı için başlangıç kodu. | [`ajan.py`](ajan.py) |
 
 ## Görüntü modelleri
 
 | Rehber | Ne işe yarıyor | Dosya |
 |---|---|---|
 | [Sıfırdan ilk proje: fotoğraftan modele](https://osimsek86.github.io/evren-rehber-araclari/rehber/ilk-proje.html) | Kod bilmeden ilk modelini eğitmek isteyenlere adımları ekrandaki düğmeleriyle gösteriyor. |  |
-| [Görüntü Eğitimi'nde ilk model](https://osimsek86.github.io/evren-rehber-araclari/rehber/goruntu-egitimi.html) | Eğitim penceresindeki seçimlerin ne anlama geldiğini, ne kadar bekleyeceğinizi ve kaç kredi gideceğini anlatıyor. |  |
+| [Görüntü Eğitimi'nde ilk model](https://osimsek86.github.io/evren-rehber-araclari/rehber/goruntu-egitimi.html) | Eğitim penceresindeki seçimlerin ne anlama geldiğini, bizim eğitimlerin sırada ne kadar beklediğini ve kaç kredi tuttuğunu anlatıyor. |  |
 | [Model eğitmek için kaç fotoğraf yeter](https://osimsek86.github.io/evren-rehber-araclari/rehber/kac-gorsel.html) | Yeni fotoğraf toplamaya değip değmeyeceğini üç küçük eğitimle görmenizi sağlıyor. | [`egri.py`](egri.py) |
 | [Veri artırma ayarları: hangisini seçmeli](https://osimsek86.github.io/evren-rehber-araclari/rehber/veri-artirma.html) | Eğitim penceresindeki Kapalı, Hafif, Orta ve Agresif düğmelerinden hangisini seçeceğinizi gösteriyor. |  |
 | [Hangi YOLO, hangi boyut](https://osimsek86.github.io/evren-rehber-araclari/rehber/yolo-secimi.html) | İlk modelini eğitecek birine hangi YOLO ailesiyle ve hangi boyla başlayacağını söylüyor. |  |
@@ -33,13 +33,13 @@ EVREN, Savunma Sanayii Başkanlığı bünyesinde geliştirilen yerli yapay zek�
 | [Beyaz duvarı duman sanan model](https://osimsek86.github.io/evren-rehber-araclari/rehber/yanlis-alarm.html) | Kendi modelinizi boş fotoğraflarla sınamanızı ve alarm eşiğini buna göre seçmenizi sağlıyor. | [`yanlis_alarm.py`](yanlis_alarm.py) |
 | [Eğittiğiniz modeli kullanmak](https://osimsek86.github.io/evren-rehber-araclari/rehber/modeli-kullanmak.html) | Eğitim bitince modeli bir fotoğrafta nasıl deneyeceğinizi ve kendi programınıza nasıl bağlayacağınızı gösteriyor. |  |
 | [Drone fotoğrafında koyun saymak](https://osimsek86.github.io/evren-rehber-araclari/rehber/nesne-sayma.html) | Fotoğrafta bir şey saydırmak için model eğitmeye gerek olup olmadığını anlamanızı sağlıyor. | [`say.py`](say.py) |
-| [Tıbbi görüntüyle EVREN'de başlamak](https://osimsek86.github.io/evren-rehber-araclari/rehber/tibbi-goruntu.html) | Hasta verisine dokunmadan nasıl başlanacağını ve DICOM dosyasında nelerin gizlenmesi gerektiğini anlatıyor. |  |
+| [Tıbbi görüntüyle EVREN'de başlamak](https://osimsek86.github.io/evren-rehber-araclari/rehber/tibbi-goruntu.html) | Hastaneden veri almadan nasıl başlanacağını anlatıyor, DICOM dosyasında temizlenecek kimlik alanlarının bir kısmını gösteriyor. Hazır bir teşhis aracı değil. |  |
 
 ## Veri seti hazırlamak
 
 | Rehber | Ne işe yarıyor | Dosya |
 |---|---|---|
-| [Etiketli veri setini EVREN'e aktarmak](https://osimsek86.github.io/evren-rehber-araclari/rehber/etiketli-veri-aktarma.html) | YOLO, COCO, Pascal VOC ya da sınıf klasörlü setinizi hangi ZIP düzeniyle yükleyeceğinizi, 30 GB sınırına takılınca ne yapacağınızı anlatıyor. |  |
+| [Etiketli veri setini EVREN'e aktarmak](https://osimsek86.github.io/evren-rehber-araclari/rehber/etiketli-veri-aktarma.html) | YOLO, COCO ya da sınıf klasörlü setinizi hangi ZIP düzeniyle yükleyeceğinizi, 30 GB sınırına takılınca ne yapacağınızı anlatıyor. |  |
 | [EVREN'de otomatik etiketleme](https://osimsek86.github.io/evren-rehber-araclari/rehber/otomatik-etiketleme.html) | Etiketlemeye hangi yardımcıyla başlayacağınızı ve hangisinin kredi düştüğünü gösteriyor. |  |
 | [Açık veri setini taşırken lisans ve atıf](https://osimsek86.github.io/evren-rehber-araclari/rehber/lisans-ve-atif.html) | Hazır bir seti paylaşmadan önce neye izin olduğunu ve atfın nasıl yazılacağını gösteriyor. Hukuki görüş değil. |  |
 
