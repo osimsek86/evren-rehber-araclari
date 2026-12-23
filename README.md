@@ -4,7 +4,7 @@
 
 EVREN, Savunma Sanayii Başkanlığı bünyesinde geliştirilen yerli yapay zekâ platformu. Orada denediklerimizi burada topluyoruz. Her rehber için ne yaptığımız, ne işe yaradığı ve ne gördüğümüz [sitede](https://osimsek86.github.io/evren-rehber-araclari/) duruyor, dosyaların son hali bu depoda.
 
-**Kurulum istemeyen sayfa:** [gizle.html](https://osimsek86.github.io/evren-rehber-araclari/gizle.html) metindeki ad, TCKN, IBAN, telefon ve adresi yer tutucuya çeviriyor, modelin cevabını yapıştırınca geri getiriyor. [İndirip](https://github.com/osimsek86/evren-rehber-araclari/releases/latest/download/gizle.html) internetsiz de kullanabilirsiniz, [videosu burada](https://youtu.be/TDu4UgYrC_U). Hiçbir araç bütün bilgileri yakalamaz, göndermeden önce gizlenmiş metni okuyun.
+**Kurulum istemeyen sayfa:** [gizle.html](https://osimsek86.github.io/evren-rehber-araclari/gizle.html) metindeki ad, TCKN, IBAN, telefon ve adresi yer tutucuya çeviriyor, modelin cevabını yapıştırınca geri getiriyor. [İndirip](https://github.com/osimsek86/evren-rehber-araclari/releases/latest/download/gizle.html) internetsiz de kullanabilirsiniz, [videosu burada](https://youtu.be/TDu4UgYrC_U), [Hugging Face'te](https://huggingface.co/spaces/adalberts/gondermeden-once-gizle) de açık. Hiçbir araç bütün bilgileri yakalamaz, göndermeden önce gizlenmiş metni okuyun.
 
 ## Dil modelleri ve API
 
