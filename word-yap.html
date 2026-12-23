@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="Yapay zekânın cevabını başlıkları, listeleri ve tablolarıyla Word belgesine çevirir.">
+<meta property="og:title" content="Yapay zekânın cevabını Word dosyasına çevirin">
+<meta property="og:description" content="Ücretsiz, kurulum yok, metniniz bilgisayarınızda kalıyor.">
+<meta property="og:url" content="https://osimsek86.github.io/evren-rehber-araclari/word-yap.html">
+<meta property="og:image" content="https://osimsek86.github.io/evren-rehber-araclari/gorsel/word-excel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Cevaptan Word dosyası</title>
+<style>
+body { margin: 0; padding: 14px 24px; font: 15px/1.45 "Segoe UI", Arial; color: #1c2733; background: #eef2f7 }
+h1, h2, h3, h4, h5, h6 { margin: 10px 0 4px; font-size: 18px; color: #1f3864 }
+p { margin: 5px 0 }
+main { display: grid; grid: auto 74vh / auto-flow 1fr; gap: 8px 18px }
+div { display: flex; align-items: center; justify-content: space-between }
+button { padding: 8px 18px; font: inherit; color: #fff; background: #1d4f91; border: 0; border-radius: 8px }
+button:disabled { opacity: .4 }
+textarea, article { padding: 12px 16px; border: 1px solid #b9c5d3; border-radius: 10px; background: #fff; overflow: auto; min-height: 5em }
+table { border-collapse: collapse; margin: 8px 0 }
+td { border: 1px solid #9fb0c3; padding: 3px 8px }
+tr:first-child { background: #d9e2f3; font-weight: 600 }
+[data-no]::before { content: attr(data-no) " " }
+.yok { text-decoration: line-through; cursor: pointer }
+@media (max-width: 800px) { main { grid: auto / 1fr } }
+</style>
+<h1>Cevabı Word dosyasına çevir</h1>
+<p>Sayfa internetsiz çalışır, yazdıklarınız bilgisayarınızdan çıkmaz.</p>
+<main>
+<div><b>Cevap</b></div>
+<textarea id="giris" spellcheck="false" placeholder="Kopyala düğmesiyle aldığınız cevabı yapıştırın ya da .md, .txt dosyası bırakın"></textarea>
+<div><b>Önizleme</b><button id="word">Word indir</button></div>
+<article id="on" contenteditable="plaintext-only" spellcheck="false"></article>
+</main>
+<p id="durum"></p>
+<p><a target="_blank" rel="noopener" href="https://osimsek86.github.io/evren-rehber-araclari/excel-yap.html">Tablo için Excel sayfası</a>, <a target="_blank" rel="noopener" href="https://osimsek86.github.io/evren-rehber-araclari/">rehberi ve öteki ücretsiz araçlar</a></p>
+<script>
+const kac = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
+const cok = (l, f) => [...l].map(f).join("");
+const SAKLI = [];
+const sakla = (h) => `\x01${SAKLI.push(h) - 1}\x02`;
+const coz = (s) => s.replace(/\x01(\d+)\x02/g, (_, i) => SAKLI[i]);
+
+const SIMGE = { quad: "\u2003", ",": "\u2009" };
+for (const s of "times× cdot· div÷ pm± leq≤ le≤ geq≥ ge≥ neq≠ ne≠ approx≈ equiv≡ cong≅ sim∼ propto∝ ll≪ gg≫ rightarrow→ to→ leftarrow← uparrow↑ downarrow↓ leftrightarrow↔ rightleftharpoons⇌ Rightarrow⇒ implies⇒ iff⇔ infty∞ sum∑ prod∏ int∫ partial∂ nabla∇ in∈ notin∉ subset⊂ subseteq⊆ cup∪ cap∩ emptyset∅ forall∀ exists∃ neg¬ land∧ lor∨ wedge∧ vee∨ veebar⊻ Leftrightarrow⇔ therefore∴ setminus∖ supset⊃ oplus⊕ Box□ checkmark✓ bullet• star⋆ ast∗ circ° degree° dots… ldots… cdots⋯ square□ triangle△ angle∠ perp⊥ parallel∥ mid| alphaα betaβ gammaγ deltaδ epsilonε varepsilonε etaη thetaθ kappaκ lambdaλ muμ nuν xiξ piπ rhoρ sigmaσ tauτ phiφ varphiφ chiχ psiψ omegaω GammaΓ DeltaΔ ThetaΘ LambdaΛ PiΠ SigmaΣ PhiΦ PsiΨ OmegaΩ".split(" ")) SIMGE[s.slice(0, -1)] = s.at(-1);
+
+function tekDenklem(s) {
+ const P = s.replace(/\^\{?\\circ\}?/g, "°").replace(/-/g, "−").match(/\\(text|math|oper)\w*\{[^{}_^]*\}|\\[a-zA-Z]+|\\.|\d[\d.,]*(?<=\d)|\S/g) || [];
+ let i = 0;
+ const simge = (t) => SIMGE[t.slice(1)] ?? (/^\\(left|right|boxed|ce|math\w+|text\w*|bold\w+|underline|displaystyle|limits|hline|cancel|underbrace|[bB]igg?|[ ;:!\\])$/.test(t) ? "" : t.replace(/^\\/, ""));
+ const dizi = (son) => {
+  let x = "";
+  while (i < P.length && P[i] != son) x += birim(true);
+  i++;
+  return `<mrow>${x}</mrow>`;
+ };
+ const birim = (us) => {
+  const t = P[i++] || "", y = simge(t);
+  let x = "";
+  if (t == "{") x = dizi("}");
+  else if (/frac$/.test(t)) x = `<mfrac>${birim()}${birim()}</mfrac>`;
+  else if (t == "\\sqrt") x = `<msqrt>${birim()}</msqrt>`;
+  else if (/^\\(over|bar|vec|\w*hat)/.test(t)) x = `<mover>${birim()}<mo>${/hat/.test(t) ? "^" : /vec|row/.test(t) ? "→" : "‾"}</mo></mover>`;
+  else if (t[2] && t.endsWith("}")) x = `<mtext>${kac(t.replace(/^.*?\{|\}$|\\/g, ""))}</mtext>`;
+  else if (/^\d/.test(t)) x = `<mn>${t}</mn>`;
+  else if (/^[\p{L}\s]/u.test(y)) x = `<mi>${y}</mi>`;
+  else if (y) x = `<mo stretchy="false">${kac(y)}</mo>`;
+  while (us && /^[_^]$/.test(P[i])) {
+   const e = P[i++] == "^" ? "msup" : "msub";
+   x = `<${e}>${x || "<mrow></mrow>"}${birim()}</${e}>`;
+  }
+  return x || "<mrow></mrow>";
+ };
+ return sakla(`<math>${dizi()}</math>`);
+}
+const denklem = (s) => s.replace(/\\(underline|boxed)\{(\\[hv]?(space|phantom)\*?\{[^{}]*\}|\\[ ,;:!]|\\q?quad|~|\s)*\}/g, (_, a) => a == "boxed" ? "\\square " : "\\_\\_\\_\\_").replace(/\\[hv]?(space|phantom)\*?\{[^{}]*\}/g, "\\quad ")
+ .replace(/\\xrightarrow\{((?:[^{}]|\{[^{}]*\})*)\}/g, "\\rightarrow^{$1}").replace(/(frac|binom) ?(\d) ?(\d)/g, "$1{$2}{$3}").replace(/\\[dt]?binom\{(.*?)\}\{(.*?)\}/g, "C($1, $2)").replace(/\\sqrt\[(\w+)\]/g, "\\,^{$1}\\sqrt")
+ .replace(/\\(begin|end)\{\w+\*?\}(\{[lcr| ]+\})?|&(?=\s*=)/g, "").replace(/&/g, "\\quad ").split("\\\\").filter((x) => x.trim()).map(tekDenklem).join("<br>");
+
+function satirIci(s) {
+ s = s.replace(/\\(newpage|$)/gm, "").replace(/\\([$*_`#|~[\]().!-])/g, (_, c) => sakla(c))
+  .replace(/(`+)(.+?)\1/g, (_, a, k) => sakla(`<code>${coz(kac(k))}</code>`))
+  .replace(/!?\[([^\]\n]*)\]\(([^\s()]+(?:\([^\s()]*\)[^\s()]*)*)[^()]*\)|<?(https?:\/\/[^\s<>|)\]*]*[\w\/])>?/g, (_, a, h, u) => sakla(`<a href="${kac(h || u)}">${kac((a || h || u).replace(/\*\*/g, ""))}</a>`))
+  .replace(/\*{4,}/g, sakla)
+  .replace(/<br *\/?>\n?/gi, "\n");
+ return coz(kac(s).replace(/\*\*([^]+?)\*\*/g, "<b>$1</b>").replace(/\*\*/g, "")
+  .replace(/(?<![\p{L}\d*])\*(?=\S)([^*\n]*\S)\*/gu, "<i>$1</i>").replace(/(?<![\p{L}\d_])_(?=[^\s_])([^_\n]*[^\s_])_(?![\p{L}\d_])/gu, "<i>$1</i>")
+  .replace(/\n/g, "<br>"));
+}
+
+const LISTE = /^(\s*)([-*+•] +[☐☑]|[-*+•]|\d{1,3}[.)])(\s+\S.*|)$/;
+const AYRAC = /^(?=.*\|)[\s|:-]*-[\s|:-]*$/;
+const BORU = /^\s*\|.*\|.*\|$/;
+const CIZGI = /^\s*(([-*] ?){3,}|={3,})$/;
+const hucreler = (s) => s.trim().replace(/^\||(?<!\\)\|$/g, "").split(/(?<!\\)\|/).map((h) => h.trim().replace(/\\\|/g, "|"));
+const SAYI = /^[*\s]*([-−+₺$€%]? ?\d[\d.,]*( ?(TL|₺|%|\$|€))?|[-–—]|=.+)[*\s]*$/;
+const harfli = (l) => l[1] && l.every((h, i) => h.replace(/\*/g, "") == String.fromCharCode(65 + i));
+function tabloYaz({ r, y }) {
+ if (r[1] && harfli(r[0]) && (r[1].every((h) => /^\*\*.*\*\*$/.test(h)) || !String(r[1]).includes("=") && String(r).includes("="))) r = r.slice(1);
+ else if (r[1] && !r[0][0] && harfli(r[0].slice(1)) && parseInt(r[1][0].replace(/\*/g, ""))) [r, y] = [r.slice(1).map((s) => s.slice(s.length > 1)), y.slice(1)];
+ const yon = r[0].map((_, i) => {
+  const l = r.slice(1).map((s) => s[i]).filter(Boolean);
+  return y[i] || (l[0] && l.every((h) => SAYI.test(h)) ? "right" : "");
+ });
+ return `<table>${cok(r, (s) => `<tr>${cok(s, (h, i) => `<td style="text-align:${yon[i] || ""}">${satirIci(h)}</td>`)}</tr>`)}</table>`;
+}
+
+function bloklar(metin) {
+ const S = metin.split("\n").map((s) => s.trimEnd()), B = [], G = [], son = [];
+ let i = 0, bos = true;
+ const al = (f) => {
+  const l = [];
+  while (++i < S.length && f(S[i])) l.push(S[i]);
+  return l;
+ };
+ const yeni = (s) => /^\s*(`{3}|~{3}|#{1,6}\s)/.test(s) || CIZGI.test(s) || BORU.test(s) || LISTE.test(s) && (G[0] >= 0 || [1, ...son.map((x) => x.n + 1)].includes(parseInt(s) || 1));
+ const yazi = (ilk) => satirIci([ilk, ...al((x) => x && !yeni(x)).map((x) => x.trim())].join("\n"));
+ while (i < S.length) {
+  const s = S[i], ayracli = s.includes("|") && AYRAC.test(S[i + 1]);
+  let m = s.match(LISTE);
+  const no = parseInt(m?.[2]);
+  if (no && !son.some((x) => x.n == no - 1 || x.no == no) && !(parseInt(S.slice(i + 1).find((x) => LISTE.test(x) && parseInt(x))) - no in [1, 1, 1])) m = null;
+  if (!s || CIZGI.test(s) || AYRAC.test(s)) {
+   bos = true;
+   i++;
+   continue;
+  }
+  if (!m && /^\S/.test(s)) G.length = 0;
+  if (m && (bos || yeni(s))) {
+   const g = m[1].length;
+   while (G[1] >= 0 && g < G.at(-1) - 1) G.pop();
+   if (!G.length || g > G.at(-1) + 1) G.push(g);
+   const d = Math.min(G.length - 1, 8), once = son[d];
+   son.length = d;
+   if (no) son[d] = { no, n: no == 1 && once?.no == 1 ? once.n + 1 : no };
+   B.push(`<p data-d="${d}" data-no="${no ? son[d].n + "." : /[☐☑]/.test(m[2]) ? m[2].at(-1) : "•"}" style="margin-left:${d * 24 + 12}px">${yazi(m[3].trim())}</p>`);
+  } else if (m = s.match(/^\s*(`{3,}|~{3,})\s*(\w*)/)) {
+   const k = al((x) => !x.trim().startsWith(m[1])).join("\n");
+   i++;
+   B.push(/^m/.test(m[2]) || /^\s*\|.*\|$/m.test(k) ? bloklar(k) : `<pre>${coz(kac(k))}</pre>`);
+  } else if (m = s.match(/^\s*(#{1,6})\s+(.*?)\s*#*$/)) {
+   i++;
+   son.length = 0;
+   B.push(`<h${m[1].length}>${satirIci(m[2])}</h${m[1].length}>`);
+  } else if (ayracli || BORU.test(s)) {
+   const y = ayracli ? hucreler(S[++i]).map((h) => h.endsWith(":") ? h[0] == ":" ? "center" : "right" : "") : [];
+   const r = [s, ...al((x) => x.includes("|"))].filter((x) => !AYRAC.test(x) || !x.includes("--")).map(hucreler), once = B.at(-1);
+   if (!ayracli && once?.r?.[0].length == r[0].length) once.r.push(...r);
+   else B.push({ r, y });
+  } else B.push(`<p${G[0] >= 0 ? ` data-d="${G.length - 1}" style="margin-left:${G.length * 24}px"` : ""}>${yazi(s.trim())}</p>`);
+  bos = !/^<p/.test(B.at(-1));
+ }
+ return cok(B, (b) => b.r ? tabloYaz(b) : b);
+}
+
+function zip(parca) {
+ const kod = new TextEncoder(), govde = [], dizin = [], iki = (v) => [v, v >>> 16];
+ const yaz16 = (...l) => Uint16Array.from([0x4b50, ...l]);
+ let yer = 0, boy = 0;
+ for (const ad in parca) {
+  const a = kod.encode(ad), v = kod.encode('<?xml version="1.0"?>' + parca[ad].replace(/[^\t\n -\ufffd]/g, ""));
+  let c = -1;
+  for (const x of v) {
+   c ^= x;
+   for (let k = 8; k--;) c = c >>> 1 ^ (c & 1 && 0xEDB88320);
+  }
+  const o = [20, 2048, 0, 0, 33, ...iki(~c), ...iki(v.length), ...iki(v.length), a.length, 0];
+  govde.push(yaz16(0x403, ...o), a, v);
+  dizin.push(yaz16(0x201, 20, ...o, 0, 0, 0, 0, 0, ...iki(yer)), a);
+  yer += 30 + a.length + v.length;
+  boy += 46 + a.length;
+ }
+ const n = dizin.length / 2;
+ return new Blob([...govde, ...dizin, yaz16(0x605, 0, 0, n, n, ...iki(boy), ...iki(yer), 0)]);
+}
+
+function xml(s) {
+ const acik = [];
+ return s.replace(/<(\w+)=([^>]*)>/g, '<$1 val="$2"/>').replace(/<(\/?)([\w:]*)([^>]*?)(\/?)>/g, (_, kapa, ad, o, tek) => {
+  ad = kapa ? acik.pop() : (ad.includes(":") ? "" : "w:") + ad;
+  if (!kapa && !tek) acik.push(ad);
+  return `<${kapa}${ad}${o.replace(/ (?=\w+=)/g, " w:")}${tek}>`;
+ });
+}
+
+const OX = "http://schemas.openxmlformats.org/", ILISKI = OX + "officeDocument/2006/relationships", TUR = "application/vnd.openxmlformats-";
+const iliski = (l) => `<Relationships xmlns="${OX}package/2006/relationships">${cok(l, ([id, tur, hedef, dis]) => `<Relationship Id="${id}" Type="${ILISKI}/${tur}" Target="${kac(hedef)}"${dis ? ' TargetMode="External"' : ""}/>`)}</Relationships>`;
+const BICIM = { "code, pre": '<rFonts ascii="Consolas" hAnsi="Consolas"/>', "b, tr:first-child td": "<b/>", i: "<i/>", a: "<color=0563C1><u=single>" };
+const OMML = { mfrac: ["f", "num", "den"], msup: ["sSup", "e", "sup"], msub: ["sSub", "e", "sub"], msqrt: ["rad", "e"], mover: ["acc", "e"] };
+
+function docx() {
+ const num = [], bag = [], son = [], genis = [...on.querySelectorAll("tr")].some((r) => r.cells.length > 7);
+ const denk = (n) => {
+  if (n.nodeType == 3) return `<m:r>${n.data[1] || n.parentNode.nodeName != "mi" ? '<m:rPr><m:sty m:val="p"/></>' : ""}<m:t>${kac(n.data)}</></>`;
+  const [a, ...l] = OMML[n.nodeName] || [];
+  if (!a) return cok(n.childNodes, denk);
+  const pr = a == "rad" ? '<m:radPr><m:degHide m:val="1"/></><m:deg/>' : a == "acc" ? `<m:accPr><m:chr m:val="${{ "→": "\u20d7", "^": "\u0302" }[n.lastChild.textContent] || "\u0305"}"/></>` : "";
+  return `<m:${a}>${pr}${cok(l, (x, i) => `<m:${x}>${denk(n.children[i])}</>`)}</>`;
+ };
+ const kos = (n) => {
+  if (n.nodeName == "BR") return "<r><br/></>";
+  if (n.nodeName == "math") return `<m:oMath>${denk(n)}</>`;
+  if (n.nodeType == 3) {
+   const u = n.parentElement, bicim = cok(Object.keys(BICIM), (k) => u.closest(k) ? BICIM[k] : "");
+   return cok(n.data.split("\n"), (s, i) => `<r><rPr>${bicim}</>${i ? "<br/>" : ""}<t xml:space="preserve">${kac(s)}</></>`);
+  }
+  const x = cok(n.childNodes, kos);
+  return /^(https?|mailto):/.test(n.href) ? `<hyperlink r:id="b${bag.push(["b" + bag.length, "hyperlink", n.href, 1]) - 1}">${x}</>` : x;
+ };
+ const tablo = (t) => {
+  const en = t.rows[0].cells.length;
+  const satir = (s, i) => `<tr><trPr><cantSplit/>${i ? "" : "<tblHeader/>"}</>${cok(s.cells, (h) => `<tc><tcPr>${i ? "" : '<shd val="clear" fill="D9E2F3"/>'}</><p><pPr><pStyle=${genis ? "DarHucre" : "Hucre"}>${h.style.textAlign && `<jc=${h.style.textAlign}>`}</>${kos(h)}</></>`)}</>`;
+  return `<tbl><tblPr><tblStyle=TableGrid><tblW w="5000" type="pct"/></><tblGrid>${`<gridCol w="${(genis ? 14570 : 9638) / en | 0}"/>`.repeat(en)}</>${cok(t.rows, satir)}</><p/>`;
+ };
+ const blok = (e) => {
+  const { d, no } = e.dataset || {}, n = parseInt(no);
+  if (e.className == "yok" || !no && !e.textContent.trim()) return "";
+  if (e.nodeName == "TABLE") return tablo(e);
+  let pr = /^H\d/.test(e.nodeName) ? `<pStyle=Heading${e.nodeName[1]}>` : d ? `<ind left="${d * 360 + 360}"/>` : "";
+  if (no) {
+   if (n && son[d]?.n != n - 1) son[d] = { kim: num.push([d, n]) + 3 };
+   if (n) son[d].n = n;
+   son.length = +d + 1;
+   pr = `<pStyle=ListParagraph><numPr><ilvl=${d}><numId=${n ? son[d].kim : "•☐☑".indexOf(no) + 1}></>`;
+  }
+  return `<p><pPr>${pr}</>${kos(e)}</>`;
+ };
+ const ozellik = `xmlns:w="${OX}wordprocessingml/2006/main" xmlns:r="${ILISKI}" xmlns:m="${OX}officeDocument/2006/math"`;
+ const stil = (id, ad, p, r = "") => `<style type="paragraph" styleId="${id}"><name=${ad}><pPr>${p}</><rPr>${r}</></>`;
+ const kagit = genis ? 'w="16838" h="11906" orient="landscape"' : 'w="11906" h="16838"';
+ const parca = {
+  document: `<document ${ozellik}><body>${cok(on.childNodes, blok)}<sectPr><footerReference type="default" r:id="footer"/><pgSz ${kagit}/><pgMar top="1134" right="1134" bottom="1134" left="1134" header="567" footer="567" gutter="0"/></></></>`,
+  styles: `<styles ${ozellik}><docDefaults><rPrDefault><rPr><rFonts ascii="Calibri" hAnsi="Calibri"/><sz=22><lang=tr-TR></></><pPrDefault><pPr><spacing after="120" line="264"/></></></>
+   <style type="paragraph" default="1" styleId="Normal"><name=Normal></>
+   ${cok([32, 27, 24, 22, 22, 22], (z, i) => stil("Heading" + (i + 1), "heading " + (i + 1), `<keepNext/><spacing before="240" after="80"/><outlineLvl=${i}>`, `<b/><color=1F3864><sz=${z}>`))}
+   ${stil("ListParagraph", "List Paragraph", '<spacing after="60"/>')}
+   ${stil("Hucre", "Hucre", '<spacing before="20" after="20" line="240"/>')}
+   ${stil("DarHucre", "DarHucre", '<spacing after="0" line="240"/>', "<sz=17>")}
+   <style type="table" styleId="TableGrid"><name=Table Grid><tblPr><tblBorders>${cok(["top", "left", "bottom", "right", "insideH", "insideV"], (k) => `<${k} val="single" sz="4" color="7F8FA3"/>`)}</><tblCellMar><left w="85" type="dxa"/><right w="85" type="dxa"/></></></></>`,
+  numbering: `<numbering ${ozellik}>
+   ${cok("•☐☑%", (t, a) => `<abstractNum abstractNumId="${a}"><multiLevelType=multilevel>${cok("012345678", (k) => `<lvl ilvl="${k}"><start=1><numFmt=${a > 2 ? "decimal" : "bullet"}><lvlText=${a > 2 ? `%${+k + 1}.` : t}><pPr><ind left="${k * 360 + 360}" hanging="360"/></></>`)}</>`)}
+   ${cok("123", (i) => `<num numId="${i}"><abstractNumId=${i - 1}></>`)}
+   ${cok(num, ([d, n], i) => `<num numId="${i + 4}"><abstractNumId=3><lvlOverride ilvl="${d}"><startOverride=${n}></></>`)}</>`,
+  settings: `<settings ${ozellik}><compat><compatSetting name="compatibilityMode" uri="http://schemas.microsoft.com/office/word" val="15"/></></>`,
+  footer: `<ftr ${ozellik}><p><pPr><jc=center></><fldSimple instr="PAGE"><r><t>1</></></></></>`,
+ };
+ const ad = Object.keys(parca), dosya = {
+  "[Content_Types].xml": `<Types xmlns="${OX}package/2006/content-types"><Default Extension="rels" ContentType="${TUR}package.relationships+xml"/>${cok(ad, (y, i) => `<Override PartName="/word/${y}.xml" ContentType="${TUR}officedocument.wordprocessingml.${y}${i ? "" : ".main"}+xml"/>`)}</Types>`,
+  "_rels/.rels": iliski([["r", "officeDocument", "word/document.xml"]]),
+  "word/_rels/document.xml.rels": iliski([...ad.slice(1).map((y) => [y, y, y + ".xml"]), ...bag]),
+ };
+ for (const y of ad) dosya[`word/${y}.xml`] = xml(parca[y]);
+ return zip(dosya);
+}
+
+function say() {
+ const n = (s) => on.querySelectorAll(s).length, yabanci = on.innerText.match(/[\u0400-\u04ff\u3040-\u9fff]+/);
+ durum.textContent = `${n("h1, h2, h3, h4, h5, h6")} başlık, ${n("[data-no]")} madde, ${n("table")} tablo. `
+  + (n(".yok") ? "Üstü çizili cümle dosyaya girmez, tıklayınca geri gelir. " : "") + "Önizlemede düzeltme yapabilirsiniz."
+  + (yabanci ? ` Metne yabancı harf karışmış: ${yabanci}` : "")
+  + (/^=\s*[^\s=]/m.test([...on.querySelectorAll("td")].map((h) => h.innerText).join("\n")) ? " Formüllü tablo için Excel sayfasını kullanın." : "");
+ word.disabled = !on.innerText.trim();
+}
+
+const GIRIS = /^(elbette|tabii|harika|[iİ]şte|aşağıda,)(?!\p{L})|aşağıdadır|hazırladı[mğ]|kopyala|(bulabilir|bulacak)s/iu;
+const KAPANIS = /^(?![^]*([_.]{4}|@|gönderin|başvur))[^]*([iİ]sterse|dilerse|umarım|yardımcı ol(?!acak)|kopyala|[ae]bilirim(?!\p{L})|rs[ae]n([iı]z)?(?!\p{L}).*[ae]bilir)/iu;
+function yenile() {
+ const s = giris.value.replace(/[\u200b\ufeff\0-\x08\x0b-\x1f]/g, "").replace(/&nbsp;/g, " ")
+  .replace(/<\/?(b|strong)>/gi, "**").replace(/<\/?(i|em)>/gi, "*").replace(/<\/?(div|p|span|center|u|sup|sub)\b[^>]*>/gi, "")
+  .replace(/\[ \]|\$\\square\$/g, "☐").replace(/^(\s*[-*+] )\[x\] /gim, "$1☑ ").replace(/^[ \t]*>+ ?/gm, "")
+  .replace(/^(?!\s*([-*+•]|\d+[.)])\t[^\t\n]*$)[^|\n]*\S\t[^|\n]*$/gm, (s) => `| ${s.replace(/\t/g, " | ")} |`)
+  .replace(/^[^]*^\*\*Asistan:\*\*$([^]*?)(?:^\*\*Kullanıcı:\*\*$[^]*)?(?![^])/m, "$1")
+  .replace(/\\\[([^]+?)\\\]|\\\(([^]+?)\\\)|\$\$((?:(?!\n\s*\n)[^])+?)\$\$|(?<!\\)\$([^\s$,\/)](?:[^$\n]*[^\s$\\])?)\$(?!(?<!\\[^$\n]*\$)[\p{L}\d])|\$ ([^$\n]*\\[^$\n]*) \$/gu, (t, a, b, c, d, e, i, s) => d && !/[\\^_]/.test(d) && (/[\p{L}\d]/u.test(s[i - 1] || "") || /\p{L}{4}|[₺€]/u.test(d) || d.split("|").length % 2 < 1) ? t : denklem(a || b || c || d || e));
+ on.innerHTML = bloklar(s);
+ const duz = (e) => e?.nodeName == "P" && !e.dataset.no && !e.className;
+ const ciz = (e, sonraki) => {
+  e.className = "yok";
+  return sonraki;
+ };
+ let e = on.firstElementChild;
+ if (duz(e) && duz(e.nextElementSibling) && /(tasla|örne).*hazırladım/i.test(e.nextElementSibling.innerText)) e = ciz(e, e.nextElementSibling);
+ while (duz(e) && e.nextElementSibling && (GIRIS.test(e.innerText) || !duz(e.nextElementSibling) && /^merhaba|aşağıda(?! imza)/i.test(e.innerText))) e = ciz(e, e.nextElementSibling);
+ e = on.lastElementChild;
+ while (duz(e) && e.previousElementSibling && KAPANIS.test(e.innerText)) e = ciz(e, e.previousElementSibling);
+ say();
+}
+
+giris.oninput = yenile;
+on.oninput = say;
+on.onclick = (e) => {
+ const p = e.target.closest(".yok");
+ if (p) p.className = "";
+ say();
+};
+word.onclick = () => {
+ const a = document.createElement("a"), b = on.querySelector("h1, h2, h3, h4") || on.querySelector("p:not(.yok)");
+ a.href = URL.createObjectURL(docx());
+ a.download = (b?.innerText.replace(/[\\\/:*?"<>|\s]+/g, " ").trim().slice(0, 60).replace(/[. ]+$/, "") || "cevap") + ".docx";
+ a.click();
+};
+ondragover = (e) => e.preventDefault();
+ondrop = async (e) => {
+ const [f] = e.dataTransfer.files;
+ if (!f) return;
+ e.preventDefault();
+ giris.value = await f.text();
+ yenile();
+};
+onerror = (m) => durum.textContent = "Dosya üretilemedi. " + m;
+yenile();
+</script>
