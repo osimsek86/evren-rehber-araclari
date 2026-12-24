@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="Yorumları, şikâyetleri, talepleri sınıflara ayırın. Eğitim yok, kod yok, sohbete yapıştırıp cevabı geri alıyorsunuz.">
+<meta property="og:title" content="Metinleri sınıflara ayırma sayfası">
+<meta property="og:description" content="Eğitim yok, kod yok. Sohbete yapıştırın, cevabı geri yapıştırın, listeyi Excel'e alın.">
+<meta property="og:url" content="https://osimsek86.github.io/evren-rehber-araclari/etiketle.html">
+<meta property="og:image" content="https://osimsek86.github.io/evren-rehber-araclari/gorsel/egitmeden.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Metinleri sınıflara ayırın</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1180px; padding: 16px 24px 48px; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #1c2733; background: #eef2f7 }
+h1 { margin: 4px 0; font-size: 26px; color: #1f3864 }
+h2 { margin: 0 0 4px; font-size: 18px; color: #1f3864 }
+p { margin: 4px 0 }
+.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px }
+section, .paket { background: #fff; border: 1px solid #c5d0dd; border-radius: 12px; padding: 14px 16px }
+textarea { width: 100%; min-height: 190px; margin-top: 6px; padding: 10px 12px; font: 15px/1.45 Consolas, monospace; color: inherit; border: 1px solid #b9c5d3; border-radius: 10px; background: #fff; resize: vertical }
+.paket { display: grid; grid-template-columns: 170px 1fr; gap: 14px; margin-top: 12px; align-items: start }
+.paket textarea { min-height: 74px; margin: 0 }
+.paket span { display: block; margin-top: 8px; font-size: 14px; color: #55677a }
+.paket.tamam { border-color: #1e7a46 }
+.paket.eksik { border-color: #b3541e }
+button { padding: 7px 16px; font: inherit; color: #fff; background: #1d4f91; border: 0; border-radius: 8px; cursor: pointer }
+button.oldu { background: #1e7a46 }
+button:disabled { background: #9aa8b8; cursor: default }
+:focus-visible { outline: 3px solid #f0a400; outline-offset: 1px }
+table { width: 100%; margin-top: 10px; border-collapse: collapse; background: #fff }
+td, th { padding: 5px 10px; text-align: left; vertical-align: top; border: 1px solid #d5dde7 }
+th { background: #eaf1fb }
+a { color: #1d4f91 }
+@media (max-width: 820px) { .iki, .paket { grid-template-columns: 1fr } body { padding: 12px } }
+</style>
+<h1>Metinleri sınıflara ayırın</h1>
+<p>Sınıflarınızı ve metinlerinizi yazın. Sayfa yirmişerlik paketler hazırlar, siz her paketi EVREN'de "LLM Sohbet"e yapıştırıp dönen cevabı yanındaki kutuya koyarsınız.</p>
+<p>Sayfa internetsiz çalışır, yazdıklarınızı bir yere göndermez. Metinlerde ad ya da telefon varsa önce <a target="_blank" rel="noopener" href="gizle.html">gizleyin</a>.</p>
+<div class="iki">
+<section><h2>Sınıflar</h2><p>Her satıra bir sınıf: ad, iki nokta, kısa tarif.</p>
+<textarea id="siniflar" aria-label="Sınıflar" spellcheck="false">kargo: gelmeyen, geciken ya da yanlış yere giden paket
+iade: ürünü geri göndermek, parasını geri almak
+arıza: ürün bozuk ya da çalışmıyor
+bilgi: ürün ya da sipariş hakkında soru</textarea></section>
+<section><h2>Metinler</h2><p>Her satıra bir metin, Excel sütunu da olur. Yenileri sona ekleyin.</p>
+<textarea id="metinler" aria-label="Metinler" spellcheck="false" placeholder="Siparişim hâlâ gelmedi, nerede kaldı?"></textarea></section>
+</div>
+<div id="paketler"></div>
+<section style="margin-top:14px"><h2>Sonuç</h2><p id="ozet">Metinlerinizi yapıştırınca paketler burada görünür.</p>
+<button id="kopya" type="button" disabled>Excel için kopyala</button> <button id="indir" type="button" disabled>CSV indir</button>
+<table id="tablo" hidden><thead><tr><th>No</th><th>Metin</th><th>Sınıf</th></tr></thead><tbody></tbody></table></section>
+<p style="margin-top:18px"><a target="_blank" rel="noopener" href="https://osimsek86.github.io/evren-rehber-araclari/">Rehberi ve öteki ücretsiz araçlar</a></p>
+<script>
+const $ = (i) => document.getElementById(i), BOY = 20;
+const el = (t, o = {}) => Object.assign(document.createElement(t), o);
+const sade = (s) => s.toLocaleLowerCase("tr").replace(/[`*"'.]/g, "").trim();
+let metin = [], sonuc = [], cevap = {};
+const siniflar = () => $("siniflar").value.split("\n").map((s) => s.trim()).filter(Boolean).map((s) => {
+  const i = s.indexOf(":");
+  return i < 0 ? [s, ""] : [s.slice(0, i).trim(), s.slice(i + 1).trim()];
+});
+function satirlar(t) {
+  const r = [], hucre = /"((?:[^"]|"")*)"(?=\n|$)/y;
+  for (let i = 0; i <= t.length;) {
+    hucre.lastIndex = i;
+    const m = t[i] === '"' && hucre.exec(t);
+    if (m && /\n|""/.test(m[1])) { r.push(m[1].replace(/""/g, '"')); i += m[0].length + 1; continue; }
+    const s = t.indexOf("\n", i), son = s < 0 ? t.length : s;
+    r.push(t.slice(i, son));
+    i = son + 1;
+  }
+  return r;
+}
+const mesaj = (p) => "Aşağıdaki metinlerin her birini şu sınıflardan yalnız birine koy.\n\nSınıflar:\n" + siniflar().map(([a, t]) => "- " + a + (t ? ": " + t : "")).join("\n") + "\n\nCevabı iki sütunlu tablo olarak ver: No, Sınıf. Başka bir şey yazma.\n\nMetinler:\n" + metin.slice(p * BOY, p * BOY + BOY).map((m, i) => p * BOY + i + 1 + ". " + m).join("\n");
+async function kopyala(m, d) {
+  let ok = true;
+  try { await navigator.clipboard.writeText(m); } catch {
+    const t = el("textarea", { value: m });
+    document.body.append(t);
+    t.select();
+    ok = document.execCommand("copy");
+    t.remove();
+  }
+  const eski = d.dataset.ad;
+  d.textContent = ok ? "Kopyalandı" : "Kopyalanamadı";
+  d.className = ok ? "oldu" : "";
+  setTimeout(() => { d.textContent = eski; d.className = ""; }, 1800);
+}
+function oku(p) {
+  const S = new Map(siniflar().map(([a]) => [sade(a), a])), bas = p * BOY, son = Math.min(metin.length, bas + BOY);
+  const bul = new Map(), yabanci = [];
+  for (const s of (cevap[p] || "").split("\n")) {
+    const m = s.match(/^[\s|*-]*(\d+)\s*[|.:)\t-]+\s*(.+?)[\s|]*$/);
+    if (!m || +m[1] <= bas || +m[1] > son) continue;
+    const ad = S.get(sade(m[2].split("|")[0]));
+    if (ad) bul.set(+m[1], ad); else yabanci.push(m[1]);
+  }
+  for (let i = bas; i < son; i++) sonuc[i] = bul.get(i + 1) || "";
+  return [bul.size, son - bas, yabanci];
+}
+function metinleriOku() {
+  metin = satirlar($("metinler").value.replace(/\r/g, "")).map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+function yenile() {
+  metinleriOku();
+  sonuc = metin.map(() => "");
+  const k = $("paketler");
+  k.replaceChildren();
+  for (let p = 0; p * BOY < metin.length; p++) {
+    const d = el("div", { className: "paket" }), b = el("button", { type: "button" }), sol = el("div"), not = el("span"), y = el("textarea", { placeholder: "Sohbetin cevabını buraya yapıştırın", value: cevap[p] || "", ariaLabel: "Paket " + (p + 1) + " cevabı", spellcheck: false });
+    b.textContent = b.dataset.ad = "Paket " + (p + 1) + ": kopyala";
+    b.onclick = () => kopyala(mesaj(p), b);
+    const bak = () => {
+      const [n, t, yab] = oku(p), dolu = (cevap[p] || "").trim();
+      d.className = "paket" + (n === t ? " tamam" : dolu ? " eksik" : "");
+      not.textContent = !dolu ? t + " metin" : n === t ? t + " metnin hepsi okundu" : t + " metnin " + n + " tanesi okundu" + (yab.length ? ", listede olmayan sınıf: " + yab.join(", ") : "") + ". Paketi yeniden sorun.";
+    };
+    y.oninput = () => { cevap[p] = y.value; bak(); goster(); };
+    sol.append(b, not);
+    d.append(sol, y);
+    k.append(d);
+    bak();
+  }
+  goster();
+}
+function goster() {
+  const n = sonuc.filter(Boolean).length, say = {};
+  sonuc.filter(Boolean).forEach((s) => { say[s] = (say[s] || 0) + 1; });
+  $("ozet").textContent = metin.length ? metin.length + " metnin " + n + " tanesi sınıflandı. " + Object.entries(say).sort((a, b) => b[1] - a[1]).map(([a, b]) => a + " " + b).join(", ") : "Metinlerinizi yapıştırınca paketler burada görünür.";
+  $("kopya").disabled = $("indir").disabled = !n;
+  $("tablo").hidden = !n;
+  $("tablo").tBodies[0].replaceChildren(...metin.map((m, i) => {
+    const r = el("tr");
+    [i + 1, m, sonuc[i]].forEach((x) => r.append(el("td", { textContent: x })));
+    return r;
+  }));
+}
+$("kopya").dataset.ad = "Excel için kopyala";
+$("kopya").onclick = () => kopyala("Metin\tSınıf\n" + metin.map((m, i) => m.replace(/\t/g, " ") + "\t" + sonuc[i]).join("\n"), $("kopya"));
+$("indir").onclick = () => {
+  const q = (s) => '"' + (/^[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g, '""') + '"';
+  const a = el("a", { download: "siniflar.csv", href: URL.createObjectURL(new Blob(["\ufeffMetin;Sınıf\r\n" + metin.map((m, i) => q(m) + ";" + q(sonuc[i])).join("\r\n")], { type: "text/csv" })) });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+$("metinler").oninput = () => {
+  const eski = metin, c = cevap;
+  cevap = {};
+  metinleriOku();
+  for (const p in c) if (eski.slice(p * BOY, p * BOY + BOY).every((m, i) => metin[p * BOY + i] === m)) cevap[p] = c[p];
+  yenile();
+};
+window.onbeforeunload = (e) => { if (Object.values(cevap).some((x) => x.trim())) e.preventDefault(); };
+$("siniflar").oninput = yenile;
+</script>
+</html>
