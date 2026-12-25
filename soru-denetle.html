@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="Yapay zekâya soracağınız soruyu yapıştırın, iki anlama gelen yasakları ve eksik bilgiyi göstersin, düzeltilmiş halini versin.">
+<meta property="og:title" content="Yapay zekâya soracağınız soruyu denetleyin">
+<meta property="og:description" content="&quot;Tarih ekleme&quot; yazınca tarih ekleyen modele karşı. İki anlama gelen yasakları ve eksik bilgiyi gösterir.">
+<meta property="og:url" content="https://osimsek86.github.io/evren-rehber-araclari/soru-denetle.html">
+<meta property="og:image" content="https://osimsek86.github.io/evren-rehber-araclari/gorsel/soru-yazma.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Soru denetleyici</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1180px; padding: 16px 24px 48px; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #1c2733; background: #eef2f7 }
+h1 { margin: 4px 0; font-size: 26px; color: #1f3864 }
+h2 { margin: 0 0 8px; font-size: 18px; color: #1f3864 }
+p { margin: 4px 0 }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px }
+section { background: #fff; border: 1px solid #c5d0dd; border-radius: 12px; padding: 14px 16px }
+.genis { grid-column: 1 / -1 }
+textarea { width: 100%; min-height: 150px; padding: 10px 12px; font: inherit; color: inherit; border: 1px solid #b9c5d3; border-radius: 10px; background: #fff; resize: vertical }
+#sonuc { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 150px; padding: 10px 12px; border: 1px solid #b9c5d3; border-radius: 10px }
+mark { background: #ffe3a3; border-radius: 4px; padding: 0 3px }
+ul { list-style: none; margin: 0; padding: 0 }
+li { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid #e3e9f0 }
+li:first-child { border-top: 0 }
+b.tur { flex: none; width: 108px; text-align: center; border-radius: 99px; font-size: 14px; padding: 2px 0 3px; background: #dbe9fb; color: #1d4f91 }
+.iki b.tur, .nokta b.tur { background: #ffe9b8; color: #7a4a00 }
+.bos b.tur { background: #e6eaef; color: #45566a }
+.yer { flex: none; width: 13px }
+input[type=text] { font: inherit; color: #1d4f91; padding: 1px 6px; border: 0; border-bottom: 2px solid #1d4f91; background: #eaf1fb; border-radius: 4px 4px 0 0; max-width: 100% }
+button { margin: 10px 8px 0 0; padding: 7px 16px; font: inherit; color: #fff; background: #1d4f91; border: 0; border-radius: 8px; cursor: pointer }
+button.oldu { background: #1e7a46 }
+button.acik { background: #fff; color: #1d4f91; border: 1px solid #1d4f91 }
+:focus-visible { outline: 3px solid #f0a400; outline-offset: 1px }
+a { color: #1d4f91 }
+@media (max-width: 820px) { main { grid-template-columns: 1fr } body { padding: 12px } }
+</style>
+<h1>Soru denetleyici</h1>
+<p>Sohbete yazacağınız soruyu yapıştırın. İki anlama gelen yasakları ve modelin bilemeyeceği eksikleri gösterir, düzeltilmiş halini verir.</p>
+<p>EVREN'de "LLM Sohbet"i açın, mesaj kutusunun altındaki listeden <b>deepseek-v4.1-flash</b>'ı seçip yapıştırın. Sayfa internetsiz çalışır, yazdıklarınızı bir yere göndermez.</p>
+<main>
+<section><h2><label for="soru">Sorunuz</label></h2><textarea id="soru" placeholder="Örneğin: bu teklifleri karşılaştır, hangisi ucuz"></textarea><button type="button" class="acik" id="ornek">Örnek göster</button></section>
+<section><h2>Düzeltilmiş hali</h2><div id="sonuc" aria-live="polite"></div><button type="button" id="kopya">Kopyala</button></section>
+<section class="genis"><h2>Bulunanlar</h2><ul id="liste"></ul></section>
+</main>
+<p style="margin-top:18px"><a target="_blank" rel="noopener" href="https://osimsek86.github.io/evren-rehber-araclari/">Rehberi ve öteki ücretsiz araçlar</a></p>
+<script>
+const H = "(?<![\\p{L}\\p{N}])", N = "(?![\\p{L}\\p{N}])";
+const re = (k, f = "u") => new RegExp(k, f), kucuk = (t) => t.toLocaleLowerCase("tr");
+const EMIR = "yaz|hazırla|yap|karşılaştır|özetle|çevir|düzelt|anlat|açıkla|listele|bul|hesapla|öner|ver|çıkar|söyle|oluştur|düzenle|cevapla|yanıtla|sırala|kısalt|ekle|topla|böl|seç|say|göster|çöz|tasarla|kur|planla|sınıflandır|etiketle|ayır|birleştir|değiştir|tamamla|et|sor|geçir|dök|incele|yorumla|değerlendir|tekrarla|ilerle|düşün|uyarla|geliştir|paylaş|öğret|belirt|koy|kullan|bırak|at|al|gönder|kıyasla|ayarla|toparla|say";
+const ISTEK = re(`${H}(?:${EMIR})(?:y?[ıiuü]n(?:[ıiuü]z)?|[aeıiuü]?r m[ıiuü]s[ıiuü]n(?:[ıiuü]z)?|sene|sana|iver|ıver)?${N}|${H}(?:kaç|hangi|hangisi|nasıl|neden|niye|niçin|nedir|nerede|kim|ne kadar|ne zaman|m[ıiuü]|m[ıiuü]y[ıiuü]m|istiyorum|lazım|gerek|gerekiyor|olsun)${N}|\\?`);
+const YASAK = "yap|yaz|kullan|ekle|koy|yuvarla|kısalt|uzat|özetle|çevir|değiştir|düzelt|uydur|atla|tekrarla|sırala|listele|hesapla|açıkla|sor|ver|gir|geç|oluştur|söyle|anlat|belirt|göster|çıkar|sil|bırak|boz|karıştır|abart|böl|birleştir|numarala|yorumla|cevapla|kur|çiz|et|aş|sun|varsay|dokun|kes|at|başla|bitir|öner|paylaş|bahset|değin|boya|kalınlaştır";
+const TEK = "yuvarla|kısalt|özetle|uzat|çevir|açıkla|değiştir|tekrarla|abart|yorumla|numarala|sırala|uydur|atla";
+const NESNE = "tablo|emoji|etiket|hashtag|başlık|başlığ|tarih|açıklama|yorum|kod|madde|liste|link|bağlantı|kaynak|kaynağ|örnek|örneğ|giriş|selam|selamlama|imza|soru|tahmin|konu|not|özet|dipnot|parantez|tire|sembol|simge|resim|görsel|grafik|grafiğ|kısaltma|ingilizce|argo|küfür|reklam|uyarı|ünlem|büyük harf|ürün|marka|isim|ad|sayı|rakam|önsöz|sonuç cümlesi|giriş cümlesi|kapanış|teşekkür|yabancı kelime|yabancı sözcük|kod bloğu|birim|madde işareti|işaret|işareti|şey|bilgi|veri";
+const HAL = "lafı|sözü|konuyu|konuları|konudan|detaya|detaylara|ayrıntıya|ayrıntılara|anlam(?:ı|ını)|metni|cümle(?:yi|leri)|kelime(?:yi|leri|sini)|sözcü(?:ğü|ğünü|kleri)|ifade(?:yi|leri|sini)|harfi(?:ni)?|isimleri|adları|sayıları?|sayılara|rakamları|tarihleri|sonucu|sonuçları|soruyu|yazıyı|sırayı|sırasını|biçimi(?:ni)?|formatı|üslubu|tarzı|kodu|noktalamayı|diye|kelimesine|(?:\\d+|yüz|elli|iki yüz|bir) (?:kelimeyi|cümleyi|satırı|sayfayı|karakteri|maddeyi|paragrafı)|fazla(?:sını)?";
+const BAG = "ve|veya|ya da|ama|fakat|ancak|yalnız|yalnızca|sadece|çünkü|lütfen";
+const YASAKRE = re(`${H}(${YASAK})(m[ae])(?=\\s*(?:[.,;!?)]|$|\\n)|\\s+(?:${BAG})${N})`, "gu");
+const EKSIK = [
+  { satir: `${H}(?:karşılaştır|hangi|ucuz|uygun|hesaplı|toplam|kaç|hesapla|ne kadar)`, metin: `(?:artı|\\+)\\s*kdv|kdv\\S*\\s+(?:hariç|ayrı|ekle|eklen|dahil değil)`, yok: "%\\s*\\d|\\d\\s*%|yüzde\\s*\\d", neden: "KDV oranını yazın. Yazmazsanız model eski oranla hesaplayabilir.", cumle: ["KDV yüzde ", "20", "."] },
+  { satir: `${H}excel`, metin: `^(?=[^]*${H}(?:formül|fonksiyon|işlev))(?=[^]*${H}(?:toplam|en (?:yüksek|büyük|çok)))`, yok: `${H}(?:ingilizce|etopla|topla,)`, neden: "İşlevlerin adını yazın. Yazmazsanız model olmayan bir ad uydurabiliyor.", cumle: ["Excel'im Türkçe, ", "TOPLA, MAK ve ETOPLA", " kullan, bütün sütunu al."] },
+  { satir: `${H}(?:özetle(?:${N}|yi[nv]|r m)|özetini (?:çıkar|yaz|ver)|özet (?:çıkar|yaz|hazırla|yap|geç)(?:${N}|[ıiuüae]?r m)|kısalt(?:${N}|ın|ır m))`, metin: "", yok: "(?:\\d|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|yüz|bin|tek|yarım|birkaç)\\s*(?:cümle|kelime|madde|satır|paragraf|sayfa|karakter)", neden: "Ne kadar uzun olacağını yazın.", cumle: ["En çok ", "5 cümle", " olsun."] },
+  { satir: `${H}(?:çoktan seçmeli|şıklı|test sorusu|test soruları|\\d+ soruluk (?:bir )?test|test (?:hazırla|yap|çıkar|oluştur))`, metin: "", yok: "a, ?b", neden: "Doğru şıkların dağıtılmasını isteyin, yoksa çoğu aynı harfe düşebilir.", cumle: ["Doğru şıkları ", "A, B, C ve D", "'ye dağıt."] },
+];
+const NOT = [
+  { ara: `^\\s*sen (?:[\\p{L}\\p{N}]+ ){0,6}(?:uzman|öğretmen|avukat|doktor|mühendis|muhasebeci|yazar|danışman|editör|asistan)\\p{L}*s[ıiuü]n${N}`, neden: "Rol vermek ölçümde fark etmedi, yazmasanız da olur." },
+  { ara: `${H}adım adım (?:düşün|ilerle)${N}`, neden: "\"Adım adım düşün\" demek ölçümde fark etmedi, yazmasanız da olur." },
+  { ara: `${H}bu (?:benim için )?çok önemli(?=\\s*[.,!]|\\s*$|\\n)`, neden: "Önemini söylemek ölçümde fark etmedi, yazmasanız da olur." },
+];
+const $ = (i) => document.getElementById(i);
+const el = (t, o = {}, ...c) => { const e = Object.assign(document.createElement(t), o); e.append(...c); return e; };
+const deger = {}, kapali = new Set();
+function bolgeler(k) {
+  const b = [...k.matchAll(/[^\n](?:[^\n]|\n(?!\s*\n))*/g)].map((a) => [a.index, a.index + a[0].length]).filter(([x, y]) => k.slice(x, y).trim());
+  if (!b.length) return [];
+  const [x, y] = b[0], [z, w] = b.at(-1);
+  if (b.length === 1) return y - x <= 1200 ? [[x, y]] : [[x, x + 400], [y - 400, y]];
+  return [[x, Math.min(y, x + 700)], [Math.max(z, w - 700), w]];
+}
+const NES = re(`(?:^|\\s|["“”'])(?:${NESNE})(?:y?[ıiuü]|l[ae]r[ıi]?)?$`), HALRE = re(`(?:^|\\s|["“”'])(?:${HAL})$`), TEKRE = re(`^(?:${TEK})$`);
+const temiz = (t) => { let x = t.trim(), y; do { y = x; x = x.replace(/(?:^|\s)(?:hiç|asla|kesinlikle|artık|fazla|çok|bir daha|gereksiz|yeniden|tekrar|sen|siz)$/u, "").trim(); } while (x !== y && x); return x || y; };
+function yasaklar(k) {
+  const L = [], AYRAC = re(`[.,;!?\\n:(]|${H}(?:${BAG})${N}`, "gu");
+  for (const [x, y] of bolgeler(k)) {
+    const b = k.slice(x, y);
+    for (const a of b.matchAll(YASAKRE)) {
+      const once = b.slice(0, a.index), sonra = b.slice(a.index + a[0].length), S = [...once.matchAll(AYRAC)], bas = S.length ? S.at(-1).index + S.at(-1)[0].length : 0;
+      const oge = temiz(once.slice(bas)), onceki = once.slice(0, bas).replace(re(`[\\s.,;:(]*(?:${BAG})?\\s*$`), "");
+      if (/(?<!\p{L})sakın(?!\p{L})/u.test(oge) || /[ıiuü]p$/.test(oge)) continue;
+      const nesne = NES.test(oge) || HALRE.test(oge), b1 = Math.max(...[".", "!", "?", "\n", ":"].map((c) => once.lastIndexOf(c))) + 1, son = sonra.search(/[.!?\n]/);
+      const ogeler = (once.slice(b1) + a[0] + (son < 0 ? sonra : sonra.slice(0, son))).split(re(`[,;:]|${H}(?:${BAG})${N}`)).map((t) => t.trim()).filter(Boolean);
+      const isimMi = (t) => { const q = /^(.*?)\s*(\p{L}+)m[ae]$/u.exec(t); if (!q || /^(?:keli|cu|el|te|fir|şe|dra|kre|sine|da|or)$/.test(q[2])) return false; const o = temiz(q[1]); return o ? !(NES.test(o) || HALRE.test(o)) && !ISTEK.test(o) && !/sakın/.test(o) : !TEKRE.test(q[2]); };
+      const yeri = ogeler.findIndex((t) => t.endsWith(a[0]) && (!oge || t.includes(oge))), isim = ogeler.slice(0, yeri < 0 ? undefined : yeri).some(isimMi) || ogeler.some((t) => /m[ae] (?:gibi|vb|vs|falan)/.test(t)) || (once[b1 - 1] === ":" || !ISTEK.test(onceki)) && ogeler.some(isimMi);
+      const devam = re(`^\\s*(?:,|(?:${BAG})${N})(?:\\s*\\p{L}+){0,4}?\\s+\\p{L}+m[ae]\\s+(?!(?:${BAG})${N})\\p{L}`).test(sonra);
+      const tamam = nesne ? !isim && (ISTEK.test(onceki) || !devam && (ISTEK.test(sonra) || oge.split(/\s+/).length <= 2 && (/^(?:yap|kullan|ekle|koy|yaz)$/.test(a[1]) || ogeler.length > 1))) : !oge && TEKRE.test(a[1]) && !isim && re(`${H}(?:${EMIR})(?:y?[ıiuü]n(?:[ıiuü]z)?)?$|m[ae]$|\\?$`).test(onceki) && (ISTEK.test(onceki) || once[bas - 1] === "?") || !oge && TEKRE.test(a[1]) && /\?\s*$/.test(once);
+      if (tamam) L.push([x + a.index, x + a.index + a[1].length + a[2].length]);
+    }
+  }
+  return L.filter((a, i) => L.findIndex((c) => c[0] === a[0]) === i);
+}
+function noktalar(k) {
+  const L = [];
+  for (const [x, y] of bolgeler(k)) {
+    let s = x;
+    for (const c of k.slice(x, y).split("\n")) {
+      if (c.length < 400 && ISTEK.test(c) && !/dolar|euro|avro|sterlin|altın|gram|kwh|litre|kilo|birim|kontör|dakika|(?<!\p{L})(?:kur|kg|m2)(?!\p{L})/u.test(c)) for (const a of c.matchAll(/(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?=(?:,\d{1,2})?\s*(?:lira|tl|₺))/gu)) L.push([s + a.index, s + a.index + a[0].length]);
+      s += c.length + 1;
+    }
+  }
+  return L.filter((a, i) => L.findIndex((c) => c[0] === a[0]) === i);
+}
+function satirBul(k, ara) {
+  for (const [x, y] of bolgeler(k)) {
+    const a = re(ara).exec(k.slice(x, y));
+    if (a) { const s = k.indexOf("\n", x + a.index), u = s < 0 ? k.length : s, b = k.lastIndexOf("\n", x + a.index) + 1; return u - b > 400 ? k.trimEnd().length : b + k.slice(b, u).trimEnd().length; }
+  }
+  return -1;
+}
+const ek = (w) => { const u = w === w.toLocaleUpperCase("tr") && w.length > 2; return /a$/i.test(w) ? (u ? "YIN" : "yın") : (u ? "YİN" : "yin"); };
+function bul(m) {
+  const k = kucuk(m), L = [], G = new Map();
+  for (const [x, y] of yasaklar(k)) { const w = m.slice(x, y), n = kucuk(w); if (!G.has(n)) G.set(n, []); G.get(n).push([x, y]); }
+  for (const [n, yer] of G) L.push({ tur: "iki", ad: "İki anlamlı", no: "i" + n, yer, neden: `"${n}" hem yasak hem iş adı demek. "${n + ek(n)}" yazın, ya da başına "sakın" koyun.` });
+  const T = noktalar(k);
+  if (T.length) { const a = m.slice(...T[0]); L.push({ tur: "nokta", ad: "Binlik nokta", no: "n", yer: T, neden: `"${a}" virgüllü sayı sanılabiliyor. "${a.replaceAll(".", "")}" yazın.` }); }
+  EKSIK.forEach((q, i) => { if (!re(q.metin).test(k) || re(q.yok).test(k)) return; const yer = satirBul(k, q.satir); if (yer >= 0) L.push({ tur: "eksik", ad: "Eksik bilgi", no: "e" + i, neden: q.neden, cumle: q.cumle, yer }); });
+  const [ilk] = bolgeler(k);
+  if (ilk) for (const q of NOT) if (re(q.ara).test(k.slice(...ilk))) L.push({ tur: "bos", ad: "Gereksiz", neden: q.neden });
+  return L;
+}
+function parcala(m, L) {
+  const D = [];
+  for (const x of L) {
+    if (kapali.has(x.no)) continue;
+    if (x.tur === "iki") for (const [, y] of x.yer) D.push([y, x, ek(m.slice(x.yer[0][0], x.yer[0][1]))]);
+    if (x.tur === "nokta") for (const [, y] of x.yer) D.push([y, x, ""]);
+    if (x.tur === "eksik") D.push([x.yer, x, x.cumle[0] + (deger[x.no] ?? x.cumle[1]) + x.cumle[2]]);
+  }
+  D.sort((a, b) => a[0] - b[0] || (a[1].tur === "iki" ? -1 : 1));
+  const P = [];
+  let s = 0;
+  for (const [y, x, t] of D) {
+    if (x.tur !== "eksik") { const b = x.yer.find((q) => q[1] === y)[0], w = m.slice(b, y); P.push([m.slice(s, b), 0], [x.tur === "iki" ? w + ek(w) : w.replaceAll(".", ""), 1]); s = y; continue; }
+    P.push([m.slice(s, y), 0]);
+    const once = P.map((q) => q[0]).join("").trimEnd();
+    P.push([/[.!?:;,)…]$/.test(once) || !once ? " " : ". ", 0], [t, 1]);
+    s = y;
+  }
+  P.push([m.slice(s), 0]);
+  return P.filter((x) => x[0]);
+}
+let eski = "";
+function goster() {
+  const m = $("soru").value;
+  if (eski && m.slice(0, 12) !== eski.slice(0, 12)) { kapali.clear(); for (const n in deger) delete deger[n]; }
+  eski = m;
+  const L = bul(m);
+  yaz(m, L);
+  $("liste").replaceChildren(...(L.length ? L.map((x) => {
+    const s = el("span", {}, x.neden);
+    if (x.tur === "bos") return el("li", { className: "bos" }, el("span", { className: "yer" }), el("b", { className: "tur" }, x.ad), s);
+    const c = el("input", { type: "checkbox", checked: !kapali.has(x.no), ariaLabel: "Bu öneriyi uygula" });
+    c.onchange = () => { c.checked ? kapali.delete(x.no) : kapali.add(x.no); yaz(m, L); };
+    if (x.cumle) {
+      const g = el("input", { type: "text", value: deger[x.no] ?? x.cumle[1], ariaLabel: "Eklenecek bilgi" }), boy = () => { g.size = Math.max(3, g.value.length); };
+      g.oninput = () => { deger[x.no] = g.value; boy(); yaz(m, L); };
+      boy();
+      s.append(" ", el("span", {}, x.cumle[0], g, x.cumle[2]));
+    }
+    return el("li", { className: x.tur }, c, el("b", { className: "tur" }, x.ad), s);
+  }) : [el("li", {}, m.trim() ? "İki anlamlı bir yasak ya da bildiğimiz bir eksik bulunmadı. Bir de siz bakın, bunları hiç tanımayan biri ne sorardı?" : "Soruyu yapıştırınca burada görünecek.")]));
+}
+const yaz = (m, L) => $("sonuc").replaceChildren(...parcala(m, L).map(([t, y]) => y ? el("mark", {}, t) : t));
+async function kopyala(m) {
+  try { await navigator.clipboard.writeText(m); return true; } catch {}
+  const t = el("textarea", { value: m });
+  document.body.append(t);
+  t.select();
+  const ok = document.execCommand("copy");
+  t.remove();
+  return ok;
+}
+$("soru").oninput = goster;
+$("ornek").onclick = () => { $("soru").value = "Bu teklifleri karşılaştır, hangisi ucuz? Tablo yapma, tarih ekleme.\n\nAhmet Usta: 24.250 TL artı KDV, 5 günde biter.\nFırça Tasarım: 30.250 TL KDV içinde, 6 günde teslim."; goster(); };
+$("kopya").onclick = async () => {
+  const d = $("kopya"), ok = await kopyala($("sonuc").textContent);
+  d.textContent = ok ? "Kopyalandı" : "Kopyalanamadı, elle seçin";
+  d.className = ok ? "oldu" : "";
+  setTimeout(() => { d.textContent = "Kopyala"; d.className = ""; }, 2200);
+};
+goster();
+</script>
+</html>
