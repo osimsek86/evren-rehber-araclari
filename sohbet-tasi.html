@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="Uzayan sohbette tek mesaj kaç token götürüyor, görün. Sonra sohbeti kısa bir notla yenisine taşıyın.">
+<meta property="og:title" content="Uzayan sohbeti yenisine taşıyın">
+<meta property="og:description" content="Tek mesajın kaç token götürdüğünü gösterir, sohbeti yenisine taşıyacak iki mesajı hazırlar.">
+<meta property="og:url" content="https://osimsek86.github.io/evren-rehber-araclari/sohbet-tasi.html">
+<meta property="og:image" content="https://osimsek86.github.io/evren-rehber-araclari/gorsel/uzayan-sohbet.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Uzayan sohbeti yenisine taşıyın</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1180px; padding: 16px 24px 48px; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #1c2733; background: #eef2f7 }
+h1 { margin: 4px 0; font-size: 26px; color: #1f3864 }
+h2 { margin: 0 0 6px; font-size: 18px; color: #1f3864 }
+p { margin: 4px 0 }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px }
+section { background: #fff; border: 1px solid #c5d0dd; border-radius: 12px; padding: 14px 16px }
+.genis { grid-column: 1 / -1 }
+.giris { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center }
+input { font: inherit; color: inherit; padding: 6px 10px; border: 1px solid #b9c5d3; border-radius: 8px }
+.giris input { width: 92px; text-align: right }
+#soru { width: 100%; margin-top: 8px }
+textarea { width: 100%; min-height: 170px; padding: 10px 12px; font: inherit; color: inherit; border: 1px solid #b9c5d3; border-radius: 10px; background: #fff; resize: vertical }
+textarea[readonly] { background: #f6f9fc }
+.olcu { display: grid; grid-template-columns: 190px 1fr 150px; gap: 8px 14px; align-items: center; margin-top: 12px }
+.olcu b { text-align: right; font-variant-numeric: tabular-nums }
+.olcu span { font-variant-numeric: tabular-nums }
+.cubuk { height: 18px; border-radius: 5px; background: #e6edf6; overflow: hidden }
+.cubuk i { display: block; height: 100%; min-width: 3px; border-radius: 5px; background: #1d4f91 }
+.cubuk.pahali i { background: #b3541e }
+.cubuk.yeni i { background: #1e7a46 }
+small { color: #45566a; font-size: 14px }
+button { margin-top: 8px; padding: 7px 16px; font: inherit; color: #fff; background: #1d4f91; border: 0; border-radius: 8px; cursor: pointer }
+button.oldu { background: #1e7a46 }
+button:disabled { background: #9aa8b8; cursor: default }
+#uyari { color: #8a3b0c }
+:focus-visible { outline: 3px solid #f0a400; outline-offset: 1px }
+a { color: #1d4f91 }
+@media (max-width: 820px) { main { grid-template-columns: 1fr } body { padding: 12px } .olcu { grid-template-columns: 1fr auto; grid-auto-flow: row dense; gap: 4px 14px } .olcu .cubuk { grid-column: 1 / -1; margin-bottom: 8px } }
+</style>
+<h1>Uzayan sohbeti yenisine taşıyın</h1>
+<p>EVREN'in LLM Sohbet'inde her mesajla birlikte son 20 sorunuz ve cevapları yeniden gidiyor, daha eskisi modele ulaşmıyor. 20 soruyu geçmeden sohbeti kısa bir notla yenisine taşıyın.</p>
+<p>Sayfa internetsiz çalışır, yazdıklarınızı bir yere göndermez.</p>
+<main>
+<section class="genis"><h2>Bir sonraki mesaj kaç token</h2>
+<div class="giris"><label>Mesaj kutusunun altındaki sayaçta yazan <input id="boy" inputmode="decimal" value="20"> bin token</label></div>
+<div class="olcu" aria-live="polite">
+<span>Önbellek tutarsa</span><div class="cubuk"><i id="c1"></i></div><b id="t1"></b>
+<span>Önbellek tutmazsa</span><div class="cubuk pahali"><i id="c2"></i></div><b id="t2"></b>
+<span>Notla yeni sohbette</span><div class="cubuk yeni"><i id="c3"></i></div><b id="t3"></b>
+</div>
+<p><small>EVREN az önceki sohbeti kısa süre önbellekte saklıyor. LLM Sohbet'te dakika değişince boşalıyor, 22. sorudan itibaren hiç tutmuyor. API'de birkaç dakika duruyor. Sayılar yaklaşık, cevabın kendisi hariç. Yeni sohbet de konuştukça büyür.</small></p></section>
+<section><h2>1. Eski sohbette bunu gönderin</h2><p>Önce mesaj kutusunun altındaki listeden <b>deepseek-v4.1-flash</b>'ı seçin.</p><textarea id="cumle" readonly aria-label="Devir notu cümlesi">Bu sohbeti yeni bir sohbete taşıyacağım, oraya yapıştıracağım bir devir notu yaz, en çok 300 kelime olsun. Önce benim bu mesajdan önce koyduğum kuralları aynen yaz, kural yoksa bu bölümü atla. Sonra kararlaştırdığımız her şeyi ad, yer, sayı ve numaralarıyla yaz, değişenlerin ve listelerin yalnız son halini ver. Arada sorduğum genel bilgi sorularını atla.</textarea><button type="button" id="k1">Kopyala</button></section>
+<section><h2>2. Gelen notu buraya yapıştırın</h2><p id="uyari"></p><textarea id="not" aria-label="Devir notu" placeholder="Cevabın altındaki kopyalama simgesine basıp buraya yapıştırın. Eksik satırı ekleyin, işinize yaramayanı silin."></textarea><input id="soru" aria-label="İlk sorunuz" placeholder="Yeni sohbette ilk sorunuz (boş kalabilir)"></section>
+<section class="genis"><h2>3. Yeni sohbet açıp bunu gönderin</h2><p>Yeni sohbette de önce <b>deepseek-v4.1-flash</b>'ı seçin.</p><textarea id="son" readonly aria-label="Yeni sohbetin ilk mesajı" placeholder="Notu yapıştırınca hazır mesaj burada görünür."></textarea><button type="button" id="k2" disabled>Kopyala</button> <small id="bilgi"></small></section>
+</main>
+<p style="margin-top:18px"><a target="_blank" rel="noopener" href="https://osimsek86.github.io/evren-rehber-araclari/">Rehberi ve öteki ücretsiz araçlar</a></p>
+<script>
+const $ = (i) => document.getElementById(i), YENI = 1200;
+const sayi = (t) => { const s = t.replace(/\s/g, "").replace(/[kK]$/, "").replace(",", "."); return /^\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+const yuvar = (n) => n < 100 ? Math.round(n / 10) * 10 : Math.round(n / 100) * 100;
+const yaz = (n) => n.toLocaleString("tr-TR", { useGrouping: "always" });
+function hesap() {
+  const s = sayi($("boy").value) * 1000;
+  const t = s > 0 ? [Math.min(s, s * 0.03 + 100), s, Math.min(s, YENI)] : [];
+  [1, 2, 3].forEach((i) => {
+    const v = t[i - 1];
+    $("c" + i).style.width = v ? Math.max(0.4, 100 * v / t[1]) + "%" : "0";
+    $("t" + i).textContent = v ? yaz(yuvar(v)) + " token" : "";
+  });
+}
+function mesaj() {
+  const n = $("not").value.trim(), q = $("soru").value.trim(), k = n.split(/\s+/).filter(Boolean).length;
+  $("son").value = n ? "Önceki sohbetimizin notunu yapıştırıyorum, buradan devam edeceğiz.\n\n" + n + (q ? "\n\n" + q : "") : "";
+  $("k2").disabled = !n;
+  $("uyari").textContent = n && k < 25 ? "Not çok kısa görünüyor. Birinci mesajı bir daha gönderin." : "";
+  $("bilgi").textContent = n ? k + " kelime, yaklaşık " + yaz(yuvar($("son").value.length / 2.6)) + " token" : "";
+}
+async function kopyala(m, d) {
+  let ok = true;
+  try { await navigator.clipboard.writeText(m); } catch {
+    const t = Object.assign(document.createElement("textarea"), { value: m });
+    document.body.append(t);
+    t.select();
+    ok = document.execCommand("copy");
+    t.remove();
+  }
+  d.textContent = ok ? "Kopyalandı" : "Kopyalanamadı";
+  d.className = ok ? "oldu" : "";
+  setTimeout(() => { d.textContent = "Kopyala"; d.className = ""; }, 1800);
+}
+$("k1").onclick = () => kopyala($("cumle").value, $("k1"));
+$("k2").onclick = () => kopyala($("son").value, $("k2"));
+$("boy").oninput = hesap;
+$("not").oninput = $("soru").oninput = mesaj;
+hesap();
+</script>
+</html>
