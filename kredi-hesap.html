@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="EVREN'de hangi iş kaç kredi tutuyor, ilk 100 CR kaç gün yetiyor, kendi listenizle hesaplayın.">
+<meta property="og:title" content="EVREN'de kredi hesabı">
+<meta property="og:description" content="İşlerinizin adedini yazın, kaç kredi tuttuğunu ve ilk 100 CR'nin kaç gün yettiğini görün.">
+<meta property="og:url" content="https://osimsek86.github.io/evren-rehber-araclari/kredi-hesap.html">
+<meta property="og:image" content="https://osimsek86.github.io/evren-rehber-araclari/gorsel/kredi-rehberi.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>EVREN'de kredi hesabı: 100 CR kaç gün yeter</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1180px; padding: 16px 24px 48px; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #1c2733; background: #eef2f7 }
+h1 { margin: 4px 0; font-size: 26px; color: #1f3864 }
+h2 { margin: 0 0 6px; font-size: 18px; color: #1f3864 }
+p { margin: 4px 0 }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px }
+section { background: #fff; border: 1px solid #c5d0dd; border-radius: 12px; padding: 14px 16px }
+.genis { grid-column: 1 / -1 }
+.sonuc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+.sonuc div { border-left: 4px solid #1d4f91; padding: 2px 0 2px 12px }
+.sonuc b { display: block; font-size: 25px; line-height: 1.25; color: #1f3864; font-variant-numeric: tabular-nums }
+.saat { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 2px 0 12px }
+.satir { display: grid; grid-template-columns: 1fr 84px 92px; gap: 2px 12px; align-items: center; padding: 7px 0; border-top: 1px solid #e3e9f0 }
+.satir:first-of-type { border-top: 0 }
+.satir input { width: 84px; font: inherit; color: inherit; text-align: right; padding: 5px 9px; border: 1px solid #b9c5d3; border-radius: 8px }
+.satir input.yanlis { border-color: #b3541e; background: #fdf3ee }
+.satir output { text-align: right; font-variant-numeric: tabular-nums }
+.cubuk { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: #e6edf6; overflow: hidden }
+.cubuk i { display: block; height: 100%; width: 0; border-radius: 3px; background: #1d4f91 }
+small { color: #45566a; font-size: 14px }
+label small { display: block; line-height: 1.35 }
+button { margin-top: 10px; padding: 7px 16px; font: inherit; color: #1d4f91; background: #fff; border: 1px solid #1d4f91; border-radius: 8px; cursor: pointer }
+:focus-visible { outline: 3px solid #f0a400; outline-offset: 1px }
+a { color: #1d4f91 }
+@media (max-width: 820px) { main { grid-template-columns: 1fr } body { padding: 12px } .sonuc { grid-template-columns: 1fr } }
+</style>
+<h1>EVREN'de kredi hesabı</h1>
+<p>Yapacağınız işlerin adedini yazın, kaç kredi tuttuğunu ve ilk girişte gelen 100 CR'nin kaç gün yettiğini görün.</p>
+<p>Sayfa internetsiz çalışır, yazdıklarınızı bir yere göndermez.</p>
+<main>
+<section class="genis" aria-live="polite">
+<div class="saat"><label><input type="radio" name="saat" value="1" checked> Akşam, gece, hafta sonu</label><label><input type="radio" name="saat" value="2"> Hafta içi 09.00-18.00</label></div>
+<div class="sonuc"><div><b id="gun"></b><span>her gün giden</span></div><div><b id="bir"></b><span>bir kerelik işler</span></div><div><b id="yeter"></b><span id="nasil"></span></div></div>
+</section>
+<section><h2>Her gün yaptıklarınız</h2><div id="her"></div></section>
+<section><h2>Bir kez yapacaklarınız</h2><div id="tek"></div></section>
+</main>
+<button type="button" id="sil">Hepsini sıfırla</button>
+<p style="margin-top:12px"><small>Tutarlar Kasım ve Aralık 2026'da hesaptan kesilen krediden, yuvarlanarak alındı. Yoğun kodlama günü, EVREN ekibinin anlattığı bir günün token sayılarından hesaplandı. Sizinki metnin uzunluğuna, seçtiğiniz modele ve verinin büyüklüğüne göre oynar. Dil modeli ve ses işleri hafta içi gündüz iki katı, eğitim, tahmin, etiketleme ve dışa aktarma her saatte aynı.</small></p>
+<p><small>Her günün ilk girişinde gelen 10 CR ilk günden hesaba katıldı. EVREN'in Kredi Sistemi sayfası bunun için yedi günlük hesap istiyor, size gelmiyorsa nedeni bu olabilir.</small></p>
+<p style="margin-top:12px"><a target="_blank" rel="noopener" href="https://osimsek86.github.io/evren-rehber-araclari/">Rehberi ve öteki ücretsiz araçlar</a></p>
+<script>
+const $ = (i) => document.getElementById(i);
+const ILK = 100, GIRIS = 10;
+const HER = [
+  ["LLM Sohbet'te 20 soruluk sohbet", "auto ile", 0.08, 2, 2],
+  ["Dilekçe, e-posta, özet", "tek mesajlık iş", 0.002, 2, 5],
+  ["On sayfalık belgeye soru", "", 0.005, 2, 0],
+  ["Fatura ya da fiş fotoğrafı okutmak", "", 0.004, 2, 0],
+  ["Ses kaydını yazıya çevirmek", "dakika", 0.012, 2, 0],
+  ["Kodlama aracına küçük bir özellik yazdırmak", "testiyle birlikte", 0.013, 2, 0],
+  ["Bütün gün süren yoğun kodlama", "deepseek-v4.1-flash ile, yapıyorsanız 1 yazın", 9, 2, 0]
+];
+const TEK = [
+  ["Küçük bir görüntü modeli eğitmek", "nano ya da small, birkaç yüz görsel", 0.5, 1, 1],
+  ["Daha büyük modelle eğitmek", "medium ya da large, birkaç yüz görsel", 1, 1, 0],
+  ["Veri setini dışa aktarmak", "her indirişte", 0.5, 1, 0],
+  ["Akıllı Seçim ile etiketlemek", "fotoğraf", 0.01, 1, 0],
+  ["Eğittiğiniz modeli çalıştırmak", "fotoğraf", 0.001, 1, 0],
+  ["Excel satırlarını sınıflandırmak", "bin satır", 0.02, 2, 0],
+  ["Metni seslendirmek", "dakika", 0.0023, 2, 0]
+];
+const sayi = (t) => { const s = t.replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."); return s === "" ? 0 : /^\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+const yaz = (n) => n.toLocaleString("tr-TR", { useGrouping: "always", maximumFractionDigits: n === 0 || n >= 10 ? 0 : n >= 1 ? 1 : n >= 0.1 ? 2 : n >= 0.01 ? 3 : 4 });
+const S = [];
+for (const [kutu, liste] of [["her", HER], ["tek", TEK]]) {
+  liste.forEach(([ad, alt, cr, kat, ilk], i) => {
+    const d = document.createElement("div"), l = document.createElement("label"), g = document.createElement("input"), o = document.createElement("output"), c = document.createElement("div"), b = document.createElement("i");
+    d.className = "satir";
+    c.className = "cubuk";
+    l.htmlFor = g.id = kutu + i;
+    l.textContent = ad;
+    if (alt) { const s = document.createElement("small"); s.textContent = alt; l.append(s); }
+    g.inputMode = "decimal";
+    g.value = ilk;
+    g.oninput = hesap;
+    c.append(b);
+    d.append(l, g, o, c);
+    $(kutu).append(d);
+    S.push({ kutu, cr, kat, g, o, b });
+  });
+}
+function hesap() {
+  const kat = +document.querySelector("[name=saat]:checked").value, t = { her: 0, tek: 0 };
+  for (const s of S) {
+    const n = sayi(s.g.value);
+    s.g.classList.toggle("yanlis", !(n >= 0));
+    s.v = n >= 0 ? n * s.cr * (s.kat === 2 ? kat : 1) : 0;
+    t[s.kutu] += s.v;
+  }
+  for (const s of S) {
+    s.o.textContent = yaz(s.v) + " CR";
+    s.b.style.width = t[s.kutu] ? 100 * s.v / t[s.kutu] + "%" : "0";
+  }
+  $("gun").textContent = yaz(t.her) + " CR";
+  $("bir").textContent = yaz(t.tek) + " CR";
+  const kalan = ILK - t.tek, gider = t.her - GIRIS;
+  if (kalan < 0) {
+    $("yeter").textContent = "Yetmiyor";
+    $("nasil").textContent = "bir kerelik işler 100 CR'yi geçiyor";
+  } else if (gider < 1e-9) {
+    $("yeter").textContent = "Bitmiyor";
+    $("nasil").textContent = "her günün ilk girişinde gelen 10 CR günlük işe yetiyor";
+  } else {
+    $("yeter").textContent = yaz(Math.floor(kalan / gider + 1e-9)) + " gün";
+    $("nasil").textContent = "ilk 100 CR'nin, günde bir gelen 10 CR ile yettiği süre";
+  }
+}
+document.querySelectorAll("[name=saat]").forEach((x) => { x.onchange = hesap; });
+$("sil").onclick = () => { S.forEach((s) => { s.g.value = 0; }); hesap(); };
+hesap();
+</script>
+</html>
