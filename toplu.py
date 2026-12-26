@@ -6,7 +6,7 @@ import requests
 URL = "https://evren-llmapi.ssyz.org.tr/v1/chat/completions"
 ANAHTAR = {"Authorization": "Bearer " + os.environ["EVREN_LLM_KEY"]}
 GIRDI, KAYIT, CIKTI = "talepler.xlsx", "sonuc.jsonl", "talepler-sonuc.xlsx"
-MODEL, GRUP, ISCI = "gemma-4-31b", 10, 4
+MODEL, GRUP, ISCI = "gemma-4-26b-moe", 10, 4
 KATEGORILER = dict(pd.read_excel(GIRDI, sheet_name="kategoriler").to_numpy())
 ISTEM = ("Her satırda bir numara ve bir sorun başlığı var. Her başlığı şu kategorilerden birine ayır:\n"
          + "\n".join(f"{ad}: {tanim}" for ad, tanim in KATEGORILER.items())

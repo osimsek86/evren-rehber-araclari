@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse, PlainTextResponse, StreamingResponse
 KLASOR = pathlib.Path(__file__).parent
 ADRES = "https://evren-llmapi.ssyz.org.tr/v1/chat/completions"
 BASLIK = {"Authorization": "Bearer " + os.environ["EVREN_LLM_KEY"]}
-MODELLER = ["gemma-4-31b", "deepseek-v4.1-flash"]
+MODELLER = ["gemma-4-26b-moe", "deepseek-v4.1-flash"]
 GUNLER = "pazartesi salı çarşamba perşembe cuma cumartesi pazar".split()
 DAKIKADA, EN_UZUN_SORU, EN_COK_JETON = 6, 300, 300
 DOLU = "Şu anda cevap veremiyorum, birkaç dakika sonra tekrar dener misiniz?"

@@ -3,8 +3,8 @@ function evren-denetle {
   if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { return 'Bu bilgisayarda PowerShell betikleri engelli, curl.exe ile deneyin.' }
   Set-StrictMode -Off
   $Sunucu = 'https://evren-llmapi.ssyz.org.tr'
-  $Emekli = 'deepseek-v4-flash', 'mimo-v2.6-pro'
-  $Yenisi = 'deepseek-v4.1-flash'
+  $Yenisi = @{ 'deepseek-v4-flash' = 'deepseek-v4.1-flash'; 'mimo-v2.6-pro' = 'deepseek-v4.1-flash'; 'glm-5.3' = 'deepseek-v4.1-flash'; 'gemma-4-31b' = 'gemma-4-26b-moe' }
+  $Emekli = @($Yenisi.Keys)
   $Adimlar = '', 'Anahtar', 'Adres', 'Anahtar geçerli mi', 'Kullanım şartları', 'Model adı', 'Kota', 'Yoğunluk', 'Küçük istek', 'Ayar dosyaları'
   $Durumlar = @{ T = 'TAMAM', 'Green'; H = 'HATA', 'Red'; D = 'DİKKAT', 'Yellow'; A = 'ATLANDI', 'DarkGray' }
   $Dosyalar = '.claude\settings.json', '.claude\settings.local.json', '.claude-evren\settings.json', '.config\opencode\opencode.json',
@@ -78,8 +78,8 @@ function evren-denetle {
   }
 
   function EmekliBak([string]$ad) {
-    if ($onayli -and (Sohbet $ad 1).Kod -eq 404) { 'H', "$ad emekli bir model adı, artık çalışmıyor.", "Yerine $Yenisi yazın." }
-    else { 'D', "$ad emekli bir model adı.", "1 Ocak 2027'de kapanacağı duyuruldu, yerine $Yenisi yazın." }
+    if ($onayli -and (Sohbet $ad 1).Kod -eq 404) { 'H', "$ad emekli bir model adı, artık çalışmıyor.", "Yerine $($Yenisi[$ad]) yazın." }
+    else { 'D', "$ad emekli bir model adı.", "1 Ocak 2027'de kapanacağı duyuruldu, yerine $($Yenisi[$ad]) yazın." }
   }
 
   function AnahtarBak([string]$ham) {
@@ -219,7 +219,7 @@ function evren-denetle {
     if (-not $sohbet) { Yaz 5 H "Listeyi alamadım, $($y.Hata)." $sonra }
     elseif (-not $m) { Yaz 5 T 'ad vermediniz, auto ile deneyeceğim' }
     elseif ($sohbet -ccontains $m) { $dene = $m; Yaz 5 T "$m listede" }
-    elseif ($Emekli -contains $m) { $dene = $Yenisi; $e = EmekliBak $m; Yaz 5 $e[0] $e[1] $e[2] }
+    elseif ($Emekli -contains $m) { $dene = $Yenisi[$m]; $e = EmekliBak $m; Yaz 5 $e[0] $e[1] $e[2] }
     else {
       $y = Sohbet $m 1
       $e = $y.Json.error

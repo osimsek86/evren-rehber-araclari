@@ -4,7 +4,7 @@ import requests
 
 LLM = "https://evren-llmapi.ssyz.org.tr/v1/chat/completions"
 PLATFORM = "https://api.ssyz.org.tr/api/v1"
-YEDEKLER = ["deepseek-v4.1-flash", "qwen3.8-flash-next", "gemma-4-31b"]
+YEDEKLER = ["deepseek-v4.1-flash", "qwen3.8-flash-next", "gemma-4-26b-moe"]
 DENEME, EN_COK_TUR = 3, 5
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 ISLEM = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,

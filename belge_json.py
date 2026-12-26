@@ -35,7 +35,7 @@ def sorunlar(j):
     return hata
 
 
-def oku(yol, model="gemma-4-31b"):
+def oku(yol, model="gemma-4-26b-moe"):
     resim = "data:image/png;base64," + base64.b64encode(open(yol, "rb").read()).decode()
     mesajlar = [{"role": "user", "content": [{"type": "text", "text": ISTEM}, {"type": "image_url", "image_url": {"url": resim}}]}]
     for deneme in (1, 2):

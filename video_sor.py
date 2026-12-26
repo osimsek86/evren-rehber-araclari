@@ -56,5 +56,5 @@ for kare in kareler():
         grup = grup[-1:]
 if len(grup) > 1 or not sonuc:
     sonuc.append(parcayi_sor(grup))
-ozet, kredi = sor("gemma-4-31b", BIRLESTIR.format(SORU, "\n".join(c for c, _ in sonuc)), max_tokens=16000, thinking=False)
+ozet, kredi = sor("gemma-4-26b-moe", BIRLESTIR.format(SORU, "\n".join(c for c, _ in sonuc)), max_tokens=16000, thinking=False)
 print(f"\n=== Özet\n{ozet}\n\n{len(sonuc)} parça, {kredi + sum(k for _, k in sonuc):.4f} CR")
