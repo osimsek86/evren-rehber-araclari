@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="Dilekçe, özet, tablo, fiş, sınav sorusu ve haftalık program için denenmiş hazır cümleler. Metninizi yapıştırın, tek tıkla kopyalayın.">
+<meta property="og:title" content="Sohbete yapıştıracağınız on hazır cümle">
+<meta property="og:description" content="Dilekçeden haftalık programa. Metninizi yapıştırın, tek tıkla kopyalayın.">
+<meta property="og:url" content="https://osimsek86.github.io/evren-rehber-araclari/cumleler.html">
+<meta property="og:image" content="https://osimsek86.github.io/evren-rehber-araclari/gorsel/on-is.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Hazır cümleler</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1180px; padding: 16px 24px 48px; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #1c2733; background: #eef2f7 }
+h1 { margin: 4px 0; font-size: 26px; color: #1f3864 }
+h2 { margin: 0 0 6px; font-size: 18px; color: #1f3864 }
+p { margin: 4px 0 }
+textarea { width: 100%; min-height: 110px; margin-top: 8px; padding: 10px 12px; font: inherit; color: inherit; border: 1px solid #b9c5d3; border-radius: 10px; background: #fff; resize: vertical }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px }
+section { display: flex; flex-direction: column; background: #fff; border: 1px solid #c5d0dd; border-radius: 12px; padding: 14px 16px }
+section p { flex: 1; color: #33475c }
+section p.ipucu { flex: none; font-size: 14px; color: #5a6b7d }
+input { font: inherit; color: #1d4f91; padding: 1px 6px; border: 0; border-bottom: 2px solid #1d4f91; background: #eaf1fb; border-radius: 4px 4px 0 0; max-width: 100% }
+button { align-self: flex-start; margin-top: 10px; padding: 7px 16px; font: inherit; color: #fff; background: #1d4f91; border: 0; border-radius: 8px; cursor: pointer }
+button.oldu { background: #1e7a46 }
+:focus-visible { outline: 3px solid #f0a400; outline-offset: 1px }
+a { color: #1d4f91 }
+@media (max-width: 820px) { main { grid-template-columns: 1fr } body { padding: 12px } }
+</style>
+<h1>Hazır cümleler</h1>
+<p>Metninizi yapıştırın, işinizin altındaki "Kopyala"ya basın. Cümle ile metniniz birlikte kopyalanır. EVREN'de "LLM Sohbet"i açın, mesaj kutusunun altındaki listeden <b>deepseek-v4.1-flash</b>'ı seçip yapıştırın.</p>
+<p>Mavi yerleri kendinize göre değiştirin. Sayfa internetsiz çalışır, yazdıklarınızı bir yere göndermez.</p>
+<textarea id="metin" aria-label="Metniniz" placeholder="Metniniz (isteğe bağlı): notunuz, duyuru, tablo, teklifler..."></textarea>
+<main id="kartlar"></main>
+<p style="margin-top:18px"><a target="_blank" rel="noopener" href="https://osimsek86.github.io/evren-rehber-araclari/">Rehberi ve öteki ücretsiz araçlar</a></p>
+<script>
+const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const b = new Date(), GUN = b.getDate() + " " + AY[b.getMonth()] + " " + b.getFullYear();
+const CUMLE = [
+  ["Dilekçe", `Bugün [${GUN}]. Aşağıdaki nottan resmî bir dilekçe yazın. Nottaki adları, tarihleri, tutarları ve numaraları olduğu gibi geçirin. Telefon ve adres dahil, notta olmayan hiçbir bilgiyi eklemeyin. Yalnız dilekçeyi yazın.`, "Notta adınızın önüne \"yazan\" koyun, örneğin: yazan nermin aktaş"],
+  ["E-posta", `Bugün [${GUN}]. Aşağıdaki nottan kibar ve resmî bir e-posta yazın. Nottaki adları, tarihleri, tutarları ve numaraları olduğu gibi geçirin. Telefon ve adres dahil, notta olmayan hiçbir bilgiyi eklemeyin. Yalnız e-postayı yazın.`, "Notta adınızın önüne \"yazan\" koyun, örneğin: yazan nermin aktaş"],
+  ["Özet", "Aşağıdaki yazıyı en çok [5] cümleyle özetleyin. Tarih, saat, yer, ücret ve son günü mutlaka yazın. Yazıda olmayan bir şey eklemeyin."],
+  ["Yazım düzeltme", "Aşağıdaki metnin yalnız yazım ve noktalama hatalarını düzeltin. Kelimeleri değiştirmeyin, cümleleri yeniden kurmayın. Yalnız düzeltilmiş metni yazın."],
+  ["Çeviri", "Aşağıdaki metni doğal bir Türkçeyle çevir. Bütün cümleleri çevir, sayıları ve özel adları olduğu gibi bırak. Yalnız çeviriyi yaz."],
+  ["Nottan tablo", "Aşağıdaki notu tabloya dök. Sütunlar: [Ad, Ürün, Adet, Tutar, Ödendi mi]. Sonradan düzeltilen bilginin son halini yaz, notta olmayan yere - koy."],
+  ["Toplam bulma", "Aşağıdaki tabloda üç şeyi bul: Tutar sütununun toplamı, en yüksek tutarlı satır, [Fatura] satırlarının toplamı. Toplarken her satırdan sonra ara toplamı yaz, en sonda üç sonucu alt alta ver."],
+  ["Excel formülü", "Bu tablo Excel'de, A1'den başlıyor. Excel'im Türkçe. Tutarların toplamını TOPLA, en yüksek tutarı MAK, [B] sütununda [Fatura] yazanların toplamını ETOPLA ile bulan üç formül yaz. D:D gibi bütün sütunu al, araya noktalı virgül koy. Yalnız üç formülü yaz."],
+  ["Fiş okuma", "Bu fişteki ürünleri ve fiyatlarını tabloya yaz. Altına mağaza adını, tarihi, toplam KDV'yi ve toplam tutarı ekle. Okuyamadığın yere okunmuyor yaz."],
+  ["Sınav sorusu", "Aşağıdaki nottan [5] test sorusu hazırla. Her soruda dört farklı şık olsun, doğru cevap notta geçsin. Doğru şıkları A, B, C ve D'ye dağıt, cevap anahtarını en sona yaz."],
+  ["Teklif karşılaştırma", "Aşağıdaki üç teklifi tabloda karşılaştır. Hepsini KDV dahil toplam fiyata çevir, KDV %[20]. Ek ücretleri de kat. En sona en ucuzunu ve en çabuk biteni yaz."],
+  ["Haftalık program", "Aşağıdaki isteklere göre haftalık program yap. Önce her günün boş saatlerini yaz, sonra işleri günlere dağıt. En sona tek bir tablo koy, sütunları Gün, Saat ve İş olsun."],
+];
+const el = (t, o = {}) => Object.assign(document.createElement(t), o);
+async function kopyala(m) {
+  try { await navigator.clipboard.writeText(m); return true; } catch {}
+  const t = el("textarea", { value: m });
+  document.body.append(t);
+  t.select();
+  const ok = document.execCommand("copy");
+  t.remove();
+  return ok;
+}
+for (const [ad, cumle, ipucu] of CUMLE) {
+  const k = el("section"), p = el("p"), P = [];
+  cumle.split(/\[(.*?)\]/).forEach((x, i) => {
+    if (i % 2) {
+      const g = el("input", { value: x, ariaLabel: ad + " için değişecek yer" }), boy = () => { g.size = Math.max(2, g.value.length); };
+      g.oninput = boy;
+      boy();
+      p.append(g);
+      P.push(() => g.value.trim() || x);
+    } else {
+      p.append(x);
+      P.push(() => x);
+    }
+  });
+  const d = el("button", { textContent: "Kopyala", type: "button" });
+  d.onclick = async () => {
+    const m = document.getElementById("metin").value.trim();
+    const ok = await kopyala(P.map((f) => f()).join("") + (m && ad !== "Fiş okuma" ? "\n\n" + m : ""));
+    d.textContent = ok ? "Kopyalandı" : "Kopyalanamadı, elle seçin";
+    d.className = ok ? "oldu" : "";
+    setTimeout(() => { d.textContent = "Kopyala"; d.className = ""; }, 2200);
+  };
+  k.append(el("h2", { textContent: ad }), p, ...(ipucu ? [el("p", { textContent: ipucu, className: "ipucu" })] : []), d);
+  document.getElementById("kartlar").append(k);
+}
+</script>
+</html>
