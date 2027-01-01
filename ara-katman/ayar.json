@@ -1,0 +1,57 @@
+{
+  "evren": "https://evren-llmapi.ssyz.org.tr/v1",
+  "sunucu": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "access_log": false,
+    "timeout_graceful_shutdown": 30
+  },
+  "kayit": "kayit",
+  "yedek": [
+    "deepseek-v4.1-flash",
+    "qwen3.8-flash-next",
+    "gemma-4-26b-moe"
+  ],
+  "es_zamanli": 8,
+  "toplu_yer": 5,
+  "pencere_token": 2500000,
+  "pencere_payi": {
+    "canli": 0.95,
+    "toplu": 0.7
+  },
+  "cikti_tahmini": 2048,
+  "gorsel_tahmini": 1000,
+  "kesici_esigi": 3,
+  "sureler": {
+    "bekleme_canli": 20,
+    "bekleme_toplu": 600,
+    "yukselme": 60,
+    "pencere": 300,
+    "pay": 60,
+    "pay_adimi": 10,
+    "kesici": 20,
+    "geri_cekilme": 1,
+    "kota_okuma": 15,
+    "cevap": 300,
+    "nabiz": 0.25,
+    "yavas_canli": 15,
+    "yoklama": 15,
+    "sn_token": 0.03
+  },
+  "uygulamalar": [
+    {
+      "ad": "sohbet",
+      "ozet": "12efe0bab391dc5e19f5c3a4e569396101863922d8aae979ceb160df79f91e91",
+      "oncelik": "canli",
+      "gunluk_token": 10000000,
+      "maske": true
+    },
+    {
+      "ad": "rapor",
+      "ozet": "e3e0862f5a25c78ce4c8d3c3a6421b1cfaac95b88cf344c67caf129ded7d28a0",
+      "oncelik": "toplu",
+      "gunluk_token": 15000000,
+      "maske": false
+    }
+  ]
+}

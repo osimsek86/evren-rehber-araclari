@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="Uygulamanızın trafiğini yazın, EVREN LLM API'nin eşzamanlılık ve token sınırına takılıp takılmayacağını görün.">
+<meta property="og:title" content="EVREN LLM API kapasite hesabı">
+<meta property="og:description" content="Trafiğinizi yazın, kaç isteğin sınıra takılacağını ve ara katmanla ne olacağını görün.">
+<meta property="og:url" content="https://osimsek86.github.io/evren-rehber-araclari/kapasite-hesap.html">
+<meta property="og:image" content="https://osimsek86.github.io/evren-rehber-araclari/gorsel/ara-katman.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>EVREN LLM API kapasite hesabı: uygulamanız sınıra takılır mı</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1240px; padding: 16px 24px 48px; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #1c2733; background: #eef2f7 }
+h1 { margin: 4px 0; font-size: 26px; color: #1f3864 }
+h2 { margin: 0 0 8px; font-size: 18px; color: #1f3864 }
+p { margin: 4px 0 }
+main { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 14px; margin-top: 14px; align-items: start }
+section { background: #fff; border: 1px solid #c5d0dd; border-radius: 12px; padding: 14px 16px }
+.sag { display: grid; gap: 14px }
+.ayar { display: grid; grid-template-columns: 1fr 96px; gap: 2px 12px; align-items: center; padding: 9px 0; border-top: 1px solid #e3e9f0 }
+.ayar:first-of-type { border-top: 0 }
+.ayar input[type=number] { width: 96px; font: inherit; color: inherit; text-align: right; padding: 4px 8px; border: 1px solid #b9c5d3; border-radius: 8px }
+.ayar input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #1d4f91; margin: 4px 0 0 }
+small { color: #45566a; font-size: 14px }
+label small { display: block; line-height: 1.35 }
+#karar { font-size: 18px; font-weight: 600; color: #1f3864; line-height: 1.4 }
+.yollar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px }
+.yol { border: 1px solid #c5d0dd; border-top: 5px solid #8595aa; border-radius: 9px; padding: 10px 12px }
+.yol.a { border-top-color: #1d4f91; background: #f6f9fd }
+.yol b { display: block; font-size: 27px; line-height: 1.25; color: #1f3864; font-variant-numeric: tabular-nums }
+.yol span { display: block; font-size: 14px; color: #45566a }
+.olcu { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 7px 0; font-variant-numeric: tabular-nums }
+.cubuk { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #e6edf6; overflow: hidden }
+.cubuk i { display: block; height: 100%; background: #1d4f91 }
+.cubuk.dolu i { background: #b3541e }
+.sec { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px }
+.sec button { font: inherit; font-size: 14px; color: #1d4f91; background: #fff; border: 1px solid #b9c5d3; border-radius: 999px; padding: 4px 12px; cursor: pointer }
+.sec button[aria-pressed=true] { color: #fff; background: #1d4f91; border-color: #1d4f91 }
+svg { display: block; width: 100%; height: auto }
+svg text { font: 13px "Segoe UI", Arial, sans-serif; fill: #45566a }
+.acik { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: #45566a }
+.acik i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 6px; vertical-align: -2px }
+:focus-visible { outline: 3px solid #f0a400; outline-offset: 1px }
+a { color: #1d4f91 }
+@media (max-width: 900px) { main, .yollar { grid-template-columns: 1fr } body { padding: 12px } }
+</style>
+<h1>EVREN LLM API'de uygulamanız sınıra takılır mı</h1>
+<p>Beklediğiniz trafiği yazın. Sayfa aynı trafiği üç yoldan geçirip kaç isteğin cevap aldığını, canlı kullanıcının ne kadar beklediğini hesaplar.</p>
+<p>Sayfa internetsiz çalışır, yazdıklarınızı bir yere göndermez.</p>
+<main>
+<section><h2>Trafiğiniz</h2><div id="ayarlar"></div></section>
+<div class="sag">
+<section aria-live="polite"><p id="karar"></p><div class="yollar" id="yollar"></div></section>
+<section><h2>Üç sınırın doluluğu</h2><div id="olculer"></div></section>
+<section><h2>İlk on dakika</h2><div class="sec" id="sec"></div><svg id="grafik" viewBox="0 0 800 250" role="img" aria-label="İlk on dakikada açık ve bekleyen istek sayısı"></svg><div class="acik"><span><i style="background:#1d4f91"></i>EVREN'de açık istek</span><span><i style="background:#d9822b"></i>yer bekleyen istek</span></div></section>
+</div>
+</main>
+<p style="margin-top:14px"><small>Hesap 1 Ocak 2027'de ölçtüğüm davranışa göre: hesap başına aynı anda 8 istek, fazlası 6 saniye bekletilip 429, beş dakikada 2,5 milyon ve günde 25 milyon token. Yineleyen istemci 15 saniye bekleyip en çok üç kez daha dener. İstekler gelişigüzel aralıklarla gelir, cevap süreleri ortalamanın çevresinde dağılır. EVREN yoğunken hesabınıza düşen pay 8'in altına inebilir, o zaman sonuç buradakinden kötü olur.</small></p>
+<p style="margin-top:8px"><a target="_blank" rel="noopener" href="https://osimsek86.github.io/evren-rehber-araclari/">Rehberi, ara katmanın kodu ve öteki ücretsiz araçlar</a></p>
+<script>
+function rastgele(t) {
+  return () => {
+    t = (t + 0x6d2b79f5) | 0;
+    let x = Math.imul(t ^ (t >>> 15), 1 | t);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function yuzdelik(d, p) {
+  if (!d.length) return null;
+  const s = [...d].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.floor(p * s.length))];
+}
+class Yigin {
+  constructor() { this.a = []; }
+  ekle(t, f) {
+    const a = this.a;
+    let i = a.push([t, a.length, f]) - 1;
+    while (i && a[(i - 1) >> 1][0] > a[i][0]) { const p = (i - 1) >> 1; [a[i], a[p]] = [a[p], a[i]]; i = p; }
+  }
+  al() {
+    const a = this.a, u = a[0], s = a.pop();
+    if (a.length) {
+      a[0] = s;
+      for (let i = 0; ;) {
+        let k = 2 * i + 1;
+        if (k >= a.length) break;
+        if (k + 1 < a.length && a[k + 1][0] < a[k][0]) k++;
+        if (a[k][0] >= a[i][0]) break;
+        [a[i], a[k]] = [a[k], a[i]];
+        i = k;
+      }
+    }
+    return u;
+  }
+}
+function trafik(g) {
+  const r = rastgele(g.tohum || 7), L = [], adim = 60 / g.dakikada;
+  const sapma = 0.5, orta = Math.log(g.sure) - sapma * sapma / 2;
+  for (let t = 0, i = 0; i < g.adet; i++) {
+    t += -Math.log(1 - r()) * adim;
+    const z = Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+    L.push({ no: i, t, sure: Math.max(0.3, Math.exp(orta + sapma * z)), canli: r() < g.canli, pay: r() });
+  }
+  return L;
+}
+function benzet(g, yol) {
+  const S = Object.assign({ yer: 8, tut: 6, tekrar: 15, pencere: 300, tavan: 2.5e6, topluYer: 5, canliBekle: 20, topluBekle: 600, yukselme: 30 }, g.sinir);
+  const L = trafik(g), Y = new Yigin(), token = g.girdi * (1 - 0.97 * g.onbellek) + g.cikti;
+  const gecit = yol === "gecit", deneme = yol === "yinelemeli" ? 4 : 1;
+  const bekleyen = [], yazilan = [];
+  let acik = 0, toplu = 0, ilk = 0, dolu = 0, ayrilan = 0, sonToplu = 0;
+  const iz = [];
+  const topla = (t) => { while (ilk < yazilan.length && yazilan[ilk][0] <= t - S.pencere) dolu -= yazilan[ilk++][1]; return dolu; };
+  const bitir = (q, t, kod) => { q.son = t; q.kod = kod; };
+  const basla = (q, t) => {
+    acik++;
+    if (!q.canli) { toplu++; sonToplu = t; }
+    q.verildi = true;
+    ayrilan += token;
+    Y.ekle(t + q.sure, (u) => {
+      acik--;
+      if (!q.canli) toplu--;
+      ayrilan -= token;
+      yazilan.push([u, token]);
+      dolu += token;
+      bitir(q, u, 200);
+      dagit(u);
+    });
+  };
+  const sigar = (q, t) => topla(t) + (gecit ? ayrilan + token : 0) <= S.tavan * (gecit ? (q.canli ? 0.95 : 0.7) : 1);
+  const dagit = (t) => {
+    while (acik < S.yer) {
+      let i = -1;
+      if (gecit) {
+        const top = bekleyen.findIndex((q) => !q.canli), uygun = top >= 0 && toplu < S.topluYer && sigar(bekleyen[top], t);
+        i = bekleyen.findIndex((q) => q.canli && sigar(q, t));
+        if (uygun && (i < 0 || t - Math.max(bekleyen[top].geldi, sonToplu) > S.yukselme)) i = top;
+      } else i = bekleyen.length ? 0 : -1;
+      if (i < 0) break;
+      basla(bekleyen.splice(i, 1)[0], t);
+    }
+  };
+  const geri = (q, t) => { if (q.kalan > 0) Y.ekle(t + S.tekrar * (1 + 0.2 * q.pay), (u) => gonder(q, u)); else bitir(q, t, 429); };
+  const gonder = (q, t) => {
+    q.kalan--;
+    q.verildi = false;
+    if (!gecit && !sigar(q, t)) return geri(q, t);
+    q.geldi = t;
+    bekleyen.push(q);
+    dagit(t);
+    if (q.verildi) return;
+    const no = (q.sira = (q.sira || 0) + 1);
+    Y.ekle(t + (gecit ? (q.canli ? S.canliBekle : S.topluBekle) : S.tut), (u) => {
+      if (q.verildi || q.sira !== no) return;
+      bekleyen.splice(bekleyen.indexOf(q), 1);
+      if (gecit) bitir(q, u, 503); else geri(q, u);
+    });
+  };
+  for (const q of L) { q.kalan = deneme; Y.ekle(q.t, (u) => gonder(q, u)); }
+  let olcum = 0;
+  while (Y.a.length) {
+    const [t, , f] = Y.al();
+    while (olcum <= t && olcum < 600) { iz.push([olcum, acik, bekleyen.length]); olcum += 2; }
+    f(t);
+    if (gecit && bekleyen.length && acik < S.yer) Y.ekle(t + 1, (u) => dagit(u));
+  }
+  const ozet = (f) => {
+    const K = L.filter(f), T = K.filter((q) => q.kod === 200), s = T.map((q) => q.son - q.t);
+    return { adet: K.length, tamam: T.length, oran: K.length ? T.length / K.length : 1, p50: yuzdelik(s, 0.5), p95: yuzdelik(s, 0.95) };
+  };
+  return { hepsi: ozet(() => true), canli: ozet((q) => q.canli), toplu: ozet((q) => !q.canli), iz };
+}
+const $ = (i) => document.getElementById(i);
+const yap = (t, s, m) => { const e = document.createElement(t); if (s) e.className = s; if (m != null) e.textContent = m; return e; };
+const say = (n, k = 0) => n.toLocaleString("tr-TR", { maximumFractionDigits: k, useGrouping: "always" });
+const A = [
+  ["dakikada", "Dakikada gelen istek", "yoğun saatteki ortalama", 1, 300, 80],
+  ["sure", "Bir cevabın süresi", "saniye", 1, 60, 6],
+  ["canli", "Canlı kullanıcının payı", "yüzde, kalanı toplu iş", 0, 100, 30],
+  ["girdi", "İstek başına girdi", "token", 50, 50000, 500],
+  ["cikti", "İstek başına çıktı", "token", 10, 8000, 250],
+  ["onbellek", "Girdinin önbellekten okunan kısmı", "yüzde", 0, 99, 0],
+  ["saat", "Bu trafik günde kaç saat sürüyor", "saat", 1, 24, 6]
+];
+const YOL = { duz: "Doğrudan, yinelemesiz", yinelemeli: "Doğrudan, üç yinelemeli", gecit: "Ara katmanla" };
+const G = {}, D = { yol: "gecit" };
+let R = {}, bekle;
+for (const [ad, baslik, alt, az, cok, ilk] of A) {
+  const d = yap("div", "ayar"), l = yap("label", "", baslik), n = yap("input"), r = yap("input");
+  G[ad] = ilk;
+  n.type = "number"; n.id = l.htmlFor = ad; n.min = az; n.max = cok; n.value = ilk;
+  r.type = "range"; r.min = 0; r.max = 1000; r.setAttribute("aria-label", baslik);
+  const us = cok / az > 100 && az > 0 ? 1 : 0, yer = (v) => us ? 1000 * Math.log(v / az) / Math.log(cok / az) : 1000 * (v - az) / (cok - az);
+  const deger = (x) => { const v = us ? az * (cok / az) ** (x / 1000) : az + (cok - az) * x / 1000; return v > 2000 ? Math.round(v / 100) * 100 : Math.round(v); };
+  r.value = yer(ilk);
+  const yaz = (v) => { G[ad] = Math.min(cok, Math.max(az, v)); clearTimeout(bekle); bekle = setTimeout(hesap, 60); };
+  n.oninput = () => { if (n.value !== "" && isFinite(+n.value)) { yaz(+n.value); r.value = yer(G[ad]); } };
+  n.onblur = () => { n.value = G[ad]; };
+  r.oninput = () => { yaz(deger(+r.value)); n.value = G[ad]; };
+  if (alt) l.append(yap("small", "", alt));
+  d.append(l, n, r);
+  $("ayarlar").append(d);
+}
+function hesap() {
+  const g = { dakikada: G.dakikada, sure: G.sure, adet: Math.round(Math.min(4000, Math.max(600, G.dakikada * 30))), canli: G.canli / 100, girdi: G.girdi, cikti: G.cikti, onbellek: G.onbellek / 100 };
+  R = Object.fromEntries(Object.keys(YOL).map((y) => [y, benzet(g, y)]));
+  const token = G.girdi * (1 - 0.97 * G.onbellek / 100) + G.cikti, ihtiyac = G.dakikada * G.sure / 60, bes = token * G.dakikada * 5, gunluk = token * G.dakikada * 60 * G.saat;
+  const yuz = (o) => o >= 0.9995 ? "%100" : "%" + say(Math.floor(1000 * o) / 10, 1);
+  const kacan = 1 - R.duz.hepsi.oran, dar = gunluk > 25e6 ? "gun" : bes > 2.5e6 ? "bes" : ihtiyac > 8 ? "yer" : "";
+  $("karar").textContent = dar === "gun" ? "Bu trafik günlük 25 milyon tokenı " + say(25e6 / (token * G.dakikada * 60), 1) + " saatte bitirir. Ara katman bunu çözmez, girdiyi kısaltın ya da önbellekten okunan kısmı artırın."
+    : dar === "bes" ? "Beş dakikalık token penceresi yetmiyor. Girdiyi kısaltın, sabit metni istemin başına koyup önbelleğe aldırın."
+    : dar === "yer" ? "Ortalamada bile 8'den çok yer gerekiyor. Ara katman canlı kullanıcıyı korur ama toplu iş birikir, cevap süresini kısaltın ya da işi geceye yayın."
+    : kacan > 0.002 ? "Ortalama sığıyor ama yoğun anlarda istekler sınıra takılıyor, cevap alamayan " + yuz(kacan) + ". Ara katman bunları sıraya alıp geçiriyor."
+    : "Bu trafik sınıra takılmıyor. Ara katmana şimdilik gerek yok.";
+  $("yollar").replaceChildren(...Object.entries(YOL).map(([y, ad]) => {
+    const d = yap("div", "yol" + (y === "gecit" ? " a" : "")), r = R[y], k = r.canli.adet ? r.canli : r.hepsi;
+    d.append(yap("span", "", ad), yap("b", "", yuz(r.hepsi.oran)), yap("span", "", "istek cevap aldı"));
+    if (r.canli.adet) d.append(yap("span", "", "canlıda " + yuz(r.canli.oran)));
+    d.append(yap("span", "", k.p95 == null ? "" : (r.canli.adet ? "canlı cevap " : "cevap ") + "ortanca " + say(k.p50, 1) + " sn, yirmide biri " + say(k.p95, 0) + " sn üstü"));
+    return d;
+  }));
+  $("olculer").replaceChildren(...[["Aynı anda açık istek, ortalama", ihtiyac, 8, 1, ""], ["Beş dakikada token", bes / 1e6, 2.5, 2, " milyon"], ["Günde token", gunluk / 1e6, 25, 1, " milyon"]].map(([ad, v, s, k, b]) => {
+    const d = yap("div", "olcu"), c = yap("div", "cubuk" + (v > s ? " dolu" : "")), i = yap("i");
+    i.style.width = Math.min(100, 100 * v / s) + "%";
+    c.append(i);
+    d.append(yap("span", "", ad), yap("span", "", say(v, k) + " / " + say(s, 1) + b), c);
+    return d;
+  }));
+  ciz();
+}
+function ciz() {
+  for (const b of $("sec").children) b.setAttribute("aria-pressed", b.value === D.yol);
+  const iz = R[D.yol].iz, ust = Math.max(10, ...Object.values(R).flatMap((r) => r.iz.map((x) => Math.max(x[1], x[2])))) * 1.08, X = (t) => 44 + t * 746 / 600, Y = (v) => 214 - v * 200 / ust;
+  const N = "http://www.w3.org/2000/svg", s = $("grafik"), el = (t, o, m) => { const e = document.createElementNS(N, t); for (const k in o) e.setAttribute(k, o[k]); if (m != null) e.textContent = m; s.append(e); return e; };
+  s.replaceChildren();
+  const adim = ust > 200 ? 100 : ust > 80 ? 40 : ust > 30 ? 10 : 4;
+  for (let v = 0; v <= ust; v += adim) { el("line", { x1: 44, x2: 790, y1: Y(v), y2: Y(v), stroke: "#e3e9f0" }); el("text", { x: 36, y: Y(v) + 4, "text-anchor": "end" }, v); }
+  for (let t = 0; t <= 600; t += 120) el("text", { x: X(t), y: 236, "text-anchor": t ? t === 600 ? "end" : "middle" : "start" }, t / 60 + ". dk");
+  el("line", { x1: 44, x2: 790, y1: Y(8), y2: Y(8), stroke: "#1f3864", "stroke-dasharray": "5 4" });
+  const yol = (k) => iz.map((x, i) => (i ? "L" : "M") + X(x[0]).toFixed(1) + " " + Y(x[k]).toFixed(1)).join("");
+  if (iz.length) el("path", { d: yol(1) + "L" + X(iz.at(-1)[0]) + " " + Y(0) + "L" + X(iz[0][0]) + " " + Y(0) + "Z", fill: "#1d4f91", "fill-opacity": 0.28 });
+  el("path", { d: yol(1), fill: "none", stroke: "#1d4f91", "stroke-width": 2 });
+  el("path", { d: yol(2), fill: "none", stroke: "#d9822b", "stroke-width": 2 });
+  el("text", { x: 786, y: Y(8) - 6, "text-anchor": "end" }, "sınır 8");
+}
+for (const [y, ad] of Object.entries(YOL)) { const b = yap("button", "", ad); b.type = "button"; b.value = y; b.onclick = () => { D.yol = y; ciz(); }; $("sec").append(b); }
+hesap();
+</script>
+</html>
