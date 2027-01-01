@@ -1,0 +1,12 @@
+İptal edilen faturalar (FTR_BSL.DRM_KD = 3), soruda açıkça istenmedikçe hiçbir sayıma ve toplama girmez.
+İptal edilen tahsilatlar (TAH_HRK.IPT_MI = 1), soruda açıkça istenmedikçe sayılmaz. Geçerli tahsilat IPT_MI = 0 olandır.
+Fatura tutarı KDV dahil tutardır: TTR_NET + TTR_KDV.
+Ciro, KDV hariç fatura toplamıdır: TTR_NET. Yıl ve ay, faturanın dönemine (DNM) bakılarak seçilir.
+Kalan borç, faturanın KDV dahil tutarından o faturaya yapılan geçerli tahsilatlar çıkarılarak bulunur. Açık (1) ve itirazlı (4) faturalar için hesaplanır.
+Geciken fatura, durumu açık (1) olup son ödeme tarihi bugünden önce olan faturadır.
+Tahsilat oranı, bir dönemin faturalarına yapılan geçerli tahsilatın o dönemin KDV dahil fatura toplamına yüzdesidir. Tahsilatın hangi tarihte yapıldığına bakılmaz.
+Yürürlükteki sözleşme, SZL_ANA.DRM_KD = 20 olandır.
+Açık talep, SRV_TLP.DRM_KD değeri 10, 20 ya da 30 olandır. 40 ve 50 kapanmış sayılır.
+Çözüm süresi, talebin açılışıyla kapanışı arasındaki gün sayısıdır. Yalnız kapanmış taleplerde hesaplanır.
+Talebin yılı ve ayı açılış tarihine, tahsilatın yılı ve ayı ödeme tarihine göredir.
+Bir kaydın ili ve bölgesi müşteri kartındaki ilden bulunur, adres kaydından değil.

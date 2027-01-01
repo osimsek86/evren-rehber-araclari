@@ -1,0 +1,104 @@
+Mart 2025 döneminde Ege bölgesine kesilen faturaların KDV hariç toplamı ne kadar?
+SELECT SUM(f.TTR_NET)
+FROM FTR_BSL f
+JOIN SZL_ANA s ON s.SZL_NO = f.SZL_NO
+JOIN MST_KRT m ON m.MST_NO = s.MST_NO
+JOIN IL_TNM i ON i.IL_KD = m.IL_KD
+JOIN BLG_TNM b ON b.BLG_KD = i.BLG_KD
+WHERE b.BLG_AD = 'Ege' AND f.DNM = 202503 AND f.DRM_KD <> 3
+
+Haziran 2025 dönemindeki itirazlı faturalarda ne kadar borç kaldı?
+WITH odenen AS (
+  SELECT FTR_NO, SUM(TTR) AS TUTAR FROM TAH_HRK WHERE IPT_MI = 0 GROUP BY FTR_NO
+)
+SELECT SUM(f.TTR_NET + f.TTR_KDV - COALESCE(o.TUTAR, 0))
+FROM FTR_BSL f
+LEFT JOIN odenen o ON o.FTR_NO = f.FTR_NO
+WHERE f.DNM = 202506 AND f.DRM_KD = 4
+
+2025 dönemlerinin tahsilat oranını abone grubuna göre ver.
+WITH odenen AS (
+  SELECT FTR_NO, SUM(TTR) AS TUTAR FROM TAH_HRK WHERE IPT_MI = 0 GROUP BY FTR_NO
+)
+SELECT t.GRP_KD, 100.0 * SUM(COALESCE(o.TUTAR, 0)) / SUM(f.TTR_NET + f.TTR_KDV)
+FROM FTR_BSL f
+JOIN SZL_ANA s ON s.SZL_NO = f.SZL_NO
+JOIN TRF_TNM t ON t.TRF_KD = s.TRF_KD
+LEFT JOIN odenen o ON o.FTR_NO = f.FTR_NO
+WHERE f.DNM BETWEEN 202501 AND 202512 AND f.DRM_KD <> 3
+GROUP BY t.GRP_KD
+
+Web sitesinden gelen talepler üst kategorilere nasıl dağılıyor?
+SELECT ust.KTG_AD, COUNT(*)
+FROM SRV_TLP t
+JOIN KTG_TNM alt ON alt.KTG_KD = t.KTG_KD
+JOIN KTG_TNM ust ON ust.KTG_KD = alt.UST_KD
+WHERE t.KNL_KD = 'W'
+GROUP BY ust.KTG_AD
+
+Hat kopması talepleri 2025'te ortalama kaç günde kapandı?
+SELECT AVG(julianday(t.KPN_TRH) - julianday(t.ACL_TRH))
+FROM SRV_TLP t
+JOIN KTG_TNM k ON k.KTG_KD = t.KTG_KD
+WHERE k.KTG_AD = 'Hat kopması' AND t.DRM_KD IN (40, 50)
+  AND t.ACL_TRH BETWEEN '2025-01-01' AND '2025-12-31'
+
+Her ilde en çok talep açan müşterinin numarası nedir?
+SELECT IL_AD, MST_NO
+FROM (
+  SELECT i.IL_AD, m.MST_NO,
+         ROW_NUMBER() OVER (PARTITION BY i.IL_AD ORDER BY COUNT(*) DESC) AS SIRA
+  FROM SRV_TLP t
+  JOIN MST_KRT m ON m.MST_NO = t.MST_NO
+  JOIN IL_TNM i ON i.IL_KD = m.IL_KD
+  GROUP BY i.IL_AD, m.MST_NO
+)
+WHERE SIRA = 1
+
+2025'te aylık tüketim bir önceki aya göre yüzde kaç değişti?
+WITH ay AS (
+  SELECT DNM, SUM(TKT) AS TOPLAM FROM OKM_KYT GROUP BY DNM
+), fark AS (
+  SELECT DNM, TOPLAM, LAG(TOPLAM) OVER (ORDER BY DNM) AS ONCEKI FROM ay
+)
+SELECT DNM, 100.0 * (TOPLAM - ONCEKI) / ONCEKI
+FROM fark
+WHERE DNM BETWEEN 202502 AND 202512
+
+Mayıs 2025 faturalarında enerji bedelinin toplamı ne kadar?
+SELECT SUM(d.TTR)
+FROM FTR_DTY d
+JOIN FTR_BSL f ON f.FTR_NO = d.FTR_NO
+JOIN KLM_TNM k ON k.KLM_KD = d.KLM_KD
+WHERE k.KLM_AD = 'Enerji bedeli' AND f.DNM = 202505 AND f.DRM_KD <> 3
+
+Hiç memnuniyet anketi yapılmamış kapanmış talep sayısı kaç?
+SELECT COUNT(*)
+FROM SRV_TLP t
+WHERE t.DRM_KD IN (40, 50)
+  AND NOT EXISTS (SELECT 1 FROM MMN_ANK a WHERE a.TLP_NO = t.TLP_NO)
+
+Verilen tekliflerin yüzde kaçı reddedildi?
+SELECT 100.0 * SUM(CASE WHEN DRM_KD = 'R' THEN 1 ELSE 0 END) / COUNT(*)
+FROM TKL_BSL
+
+2025'te en çok malzeme masrafı çıkaran üç ekip hangisi?
+SELECT e.EKP_AD, SUM(x.MKT * m.BRM_MLY)
+FROM ISE_KRT i
+JOIN EKP_TNM e ON e.EKP_NO = i.EKP_NO
+JOIN ISE_MLZ x ON x.ISE_NO = i.ISE_NO
+JOIN MLZ_KRT m ON m.MLZ_NO = x.MLZ_NO
+WHERE i.DRM_KD = 'T' AND i.BTS_TRH BETWEEN '2025-01-01' AND '2025-12-31'
+GROUP BY e.EKP_AD
+ORDER BY 2 DESC
+LIMIT 3
+
+Ağustos 2025'te banka kanalından yapılan tahsilatı illere göre ver.
+SELECT i.IL_AD, SUM(h.TTR)
+FROM TAH_HRK h
+JOIN FTR_BSL f ON f.FTR_NO = h.FTR_NO
+JOIN SZL_ANA s ON s.SZL_NO = f.SZL_NO
+JOIN MST_KRT m ON m.MST_NO = s.MST_NO
+JOIN IL_TNM i ON i.IL_KD = m.IL_KD
+WHERE h.KNL_KD = 'B' AND h.IPT_MI = 0 AND h.TAH_TRH BETWEEN '2025-08-01' AND '2025-08-31'
+GROUP BY i.IL_AD

@@ -1,0 +1,347 @@
+K|Pasifler de dahil kaç kurumsal müşterimiz var?
+SELECT COUNT(*) FROM MST_KRT WHERE MST_TIP='K'
+
+K|Kara listede kaç müşteri var?
+SELECT COUNT(*) FROM MST_KRT WHERE DRM_KD='K'
+
+K|Durumuna bakmadan, altın segmentte kaç bireysel müşteri var?
+SELECT COUNT(*) FROM MST_KRT WHERE SGM_KD=3 AND MST_TIP='B'
+
+K|Yürürlükte kaç sözleşme var?
+SELECT COUNT(*) FROM SZL_ANA WHERE DRM_KD=20
+
+K|Askıdaki sözleşmelerden alınan güvence bedelinin toplamı ne kadar?
+SELECT SUM(TMN_TTR) FROM SZL_ANA WHERE DRM_KD=30
+
+K|Yürürlükteki sözleşmelerin kaçı süresiz?
+SELECT COUNT(*) FROM SZL_ANA WHERE DRM_KD=20 AND BTS_TRH IS NULL
+
+K|Yürürlükteki sözleşmelerden 2027'nin ilk üç ayında bitecek olan kaç tane?
+SELECT COUNT(*) FROM SZL_ANA WHERE DRM_KD=20 AND BTS_TRH BETWEEN '2027-01-01' AND '2027-03-31'
+
+K|Kasım 2026 dönemi için kaç fatura kesildi?
+SELECT COUNT(*) FROM FTR_BSL WHERE DNM=202611 AND DRM_KD<>3
+
+K|Aralık 2026 döneminin cirosu ne kadar?
+SELECT SUM(TTR_NET) FROM FTR_BSL WHERE DNM=202612 AND DRM_KD<>3
+
+K|2026 dönemlerinde kaç fatura iptal edildi?
+SELECT COUNT(*) FROM FTR_BSL WHERE DNM BETWEEN 202601 AND 202612 AND DRM_KD=3
+
+K|İtirazlı faturaların toplam tutarı ne kadar?
+SELECT SUM(TTR_NET+TTR_KDV) FROM FTR_BSL WHERE DRM_KD=4
+
+K|Bugün itibarıyla kaç geciken fatura var?
+SELECT COUNT(*) FROM FTR_BSL WHERE DRM_KD=1 AND VAD_TRH<'2026-12-31'
+
+K|Kasım 2026'da kredi kartıyla ne kadar tahsilat yapıldı?
+SELECT SUM(TTR) FROM TAH_HRK WHERE KNL_KD='K' AND IPT_MI=0 AND TAH_TRH BETWEEN '2026-11-01' AND '2026-11-30'
+
+K|2026'nın ikinci çeyreğinde vezneden kaç tahsilat yapıldı?
+SELECT COUNT(*) FROM TAH_HRK WHERE KNL_KD='V' AND IPT_MI=0 AND TAH_TRH BETWEEN '2026-04-01' AND '2026-06-30'
+
+K|2026'da yapılan tahsilatın toplamını ödeme kanalına göre ver.
+SELECT KNL_KD, SUM(TTR) FROM TAH_HRK WHERE IPT_MI=0 AND TAH_TRH BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY KNL_KD
+
+K|Şu an açık olan acil talep sayısı kaç?
+SELECT COUNT(*) FROM SRV_TLP WHERE ONC_KD=1 AND DRM_KD IN (10,20,30)
+
+K|2026'da mobil uygulamadan kaç talep geldi?
+SELECT COUNT(*) FROM SRV_TLP WHERE KNL_KD='M' AND ACL_TRH BETWEEN '2026-01-01' AND '2026-12-31'
+
+K|Talepler ortalama kaç günde çözülüyor?
+SELECT AVG(julianday(KPN_TRH)-julianday(ACL_TRH)) FROM SRV_TLP WHERE DRM_KD IN (40,50)
+
+K|Henüz bir ekibe atanmamış kaç talep var?
+SELECT COUNT(*) FROM SRV_TLP WHERE EKP_NO IS NULL
+
+K|Tamamlanan iş emirlerinde sahada ortalama kaç dakika geçiyor?
+SELECT AVG(SRE_DK) FROM ISE_KRT WHERE DRM_KD='T'
+
+K|Planlanan tarihi geçtiği halde hâlâ planlandı durumunda bekleyen kaç iş emri var?
+SELECT COUNT(*) FROM ISE_KRT WHERE DRM_KD='P' AND PLN_TRH<'2026-12-31'
+
+K|Arızalı durumda kaç sayaç var?
+SELECT COUNT(*) FROM SYC_KRT WHERE DRM_KD='A'
+
+K|Çalışan sayaçların markalara göre sayısını ver.
+SELECT MRK_AD, COUNT(*) FROM SYC_KRT WHERE DRM_KD='C' GROUP BY MRK_AD
+
+K|Birim maliyeti en yüksek beş malzeme hangisi?
+SELECT MLZ_AD FROM MLZ_KRT ORDER BY BRM_MLY DESC LIMIT 5
+
+K|Şu an kaç personel çalışıyor?
+SELECT COUNT(*) FROM PRS_KRT WHERE AYR_TRH IS NULL
+
+K|2026'da kaç personel işten ayrıldı?
+SELECT COUNT(*) FROM PRS_KRT WHERE AYR_TRH BETWEEN '2026-01-01' AND '2026-12-31'
+
+K|Kazanılan fırsatların toplam tutarı ne kadar?
+SELECT SUM(TTR) FROM FRS_KRT WHERE ASM_KD=40
+
+K|Onaylanan tekliflerde ortalama iskonto oranı yüzde kaç?
+SELECT AVG(ISK_ORN) FROM TKL_BSL WHERE DRM_KD='O'
+
+K|2026'da yapılan memnuniyet anketlerinin ortalama puanı kaç?
+SELECT AVG(PUAN) FROM MMN_ANK WHERE ANK_TRH BETWEEN '2026-01-01' AND '2026-12-31'
+
+K|Bugün devam eden kampanyalar hangileri?
+SELECT KMP_AD FROM KMP_TNM WHERE BSL_TRH<='2026-12-31' AND BTS_TRH>='2026-12-31'
+
+K|Kurulu gücü 500 kW'ın üstünde kaç tesisat var?
+SELECT COUNT(*) FROM TST_KRT WHERE KRL_GUC>500
+
+K|2026'da kaç sözleşme feshedildi?
+SELECT COUNT(DISTINCT SZL_NO) FROM SZL_HRK WHERE HRK_TIP='F' AND HRK_TRH BETWEEN '2026-01-01' AND '2026-12-31'
+
+O|Durumuna bakmadan, müşteri sayısını bölgelere göre ver.
+SELECT b.BLG_AD, COUNT(*) FROM MST_KRT m JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD GROUP BY b.BLG_AD
+
+O|Durumuna bakmadan, en çok müşterisi olan beş il hangisi, her birinde kaç müşteri var?
+SELECT i.IL_AD, COUNT(*) FROM MST_KRT m JOIN IL_TNM i ON i.IL_KD=m.IL_KD GROUP BY i.IL_AD ORDER BY 2 DESC LIMIT 5
+
+O|Pasifler de dahil İzmir'de kaç kurumsal müşteri var?
+SELECT COUNT(*) FROM MST_KRT m JOIN IL_TNM i ON i.IL_KD=m.IL_KD WHERE i.IL_AD='İzmir' AND m.MST_TIP='K'
+
+O|Ege bölgesinde yürürlükte kaç sözleşme var?
+SELECT COUNT(*) FROM SZL_ANA s JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD WHERE b.BLG_AD='Ege' AND s.DRM_KD=20
+
+O|Yürürlükteki sözleşme sayısını abone grubuna göre göster.
+SELECT t.GRP_KD, COUNT(*) FROM SZL_ANA s JOIN TRF_TNM t ON t.TRF_KD=s.TRF_KD WHERE s.DRM_KD=20 GROUP BY t.GRP_KD
+
+O|Kasım 2026 döneminin fatura tutarını bölgelere göre topla.
+SELECT b.BLG_AD, SUM(f.TTR_NET+f.TTR_KDV) FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD WHERE f.DNM=202611 AND f.DRM_KD<>3 GROUP BY b.BLG_AD
+
+O|2026'da en çok ciro getiren üç tarife hangisi?
+SELECT t.TRF_AD FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN TRF_TNM t ON t.TRF_KD=s.TRF_KD WHERE f.DNM BETWEEN 202601 AND 202612 AND f.DRM_KD<>3 GROUP BY t.TRF_AD ORDER BY SUM(f.TTR_NET) DESC LIMIT 3
+
+O|Sanayi abonelerinin 2026 dönemlerindeki toplam tüketimi kaç kWh?
+SELECT SUM(o.TKT) FROM OKM_KYT o JOIN TST_KRT k ON k.TST_NO=o.TST_NO JOIN SZL_ANA s ON s.SZL_NO=k.SZL_NO JOIN TRF_TNM t ON t.TRF_KD=s.TRF_KD WHERE t.GRP_KD='S' AND o.DNM BETWEEN 202601 AND 202612
+
+O|Ankara'daki müşterilerin Aralık 2026 dönemi fatura tutarı toplamı ne kadar?
+SELECT SUM(f.TTR_NET+f.TTR_KDV) FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD WHERE i.IL_AD='Ankara' AND f.DNM=202612 AND f.DRM_KD<>3
+
+O|2026 dönemlerinde faturalara yansıyan dağıtım bedelinin toplamı ne kadar?
+SELECT SUM(d.TTR) FROM FTR_DTY d JOIN FTR_BSL f ON f.FTR_NO=d.FTR_NO JOIN KLM_TNM k ON k.KLM_KD=d.KLM_KD WHERE k.KLM_AD='Dağıtım bedeli' AND f.DNM BETWEEN 202601 AND 202612 AND f.DRM_KD<>3
+
+O|2026 dönemlerinde kaç faturaya gecikme zammı eklendi?
+SELECT COUNT(DISTINCT d.FTR_NO) FROM FTR_DTY d JOIN FTR_BSL f ON f.FTR_NO=d.FTR_NO JOIN KLM_TNM k ON k.KLM_KD=d.KLM_KD WHERE k.KLM_AD='Gecikme zammı' AND f.DNM BETWEEN 202601 AND 202612 AND f.DRM_KD<>3
+
+O|Temmuz 2026 döneminde kaç faturada kampanya indirimi var?
+SELECT COUNT(DISTINCT d.FTR_NO) FROM FTR_DTY d JOIN FTR_BSL f ON f.FTR_NO=d.FTR_NO WHERE d.KLM_KD='KMP' AND f.DNM=202607 AND f.DRM_KD<>3
+
+O|2026'da otomatik ödemeyle en çok tahsilat yapılan bölge hangisi?
+SELECT b.BLG_AD FROM TAH_HRK h JOIN FTR_BSL f ON f.FTR_NO=h.FTR_NO JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD WHERE h.KNL_KD='O' AND h.IPT_MI=0 AND h.TAH_TRH BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY b.BLG_AD ORDER BY SUM(h.TTR) DESC LIMIT 1
+
+O|Kasım 2026'da Marmara bölgesindeki müşterilerden ne kadar tahsilat yapıldı?
+SELECT SUM(h.TTR) FROM TAH_HRK h JOIN FTR_BSL f ON f.FTR_NO=h.FTR_NO JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD WHERE b.BLG_AD='Marmara' AND h.IPT_MI=0 AND h.TAH_TRH BETWEEN '2026-11-01' AND '2026-11-30'
+
+O|2026'da açılan talepleri üst kategorilere göre say.
+SELECT u.KTG_AD, COUNT(*) FROM SRV_TLP t JOIN KTG_TNM k ON k.KTG_KD=t.KTG_KD JOIN KTG_TNM u ON u.KTG_KD=k.UST_KD WHERE t.ACL_TRH BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY u.KTG_AD
+
+O|Voltaj dalgalanması talepleri ortalama kaç günde çözülüyor?
+SELECT AVG(julianday(t.KPN_TRH)-julianday(t.ACL_TRH)) FROM SRV_TLP t JOIN KTG_TNM k ON k.KTG_KD=t.KTG_KD WHERE k.KTG_AD='Voltaj dalgalanması' AND t.DRM_KD IN (40,50)
+
+O|Şu an en çok açık talebi olan bölge hangisi, kaç açık talebi var?
+SELECT b.BLG_AD, COUNT(*) FROM SRV_TLP t JOIN MST_KRT m ON m.MST_NO=t.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD WHERE t.DRM_KD IN (10,20,30) GROUP BY b.BLG_AD ORDER BY 2 DESC LIMIT 1
+
+O|2026'da en çok iş emri tamamlayan beş ekip hangisi, kaçar iş emri tamamladılar?
+SELECT e.EKP_AD, COUNT(*) FROM ISE_KRT i JOIN EKP_TNM e ON e.EKP_NO=i.EKP_NO WHERE i.DRM_KD='T' AND i.BTS_TRH BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY e.EKP_AD ORDER BY 2 DESC LIMIT 5
+
+O|Karadeniz bölgesindeki ekipler sahada toplam kaç dakika çalışmış?
+SELECT SUM(i.SRE_DK) FROM ISE_KRT i JOIN EKP_TNM e ON e.EKP_NO=i.EKP_NO JOIN BLG_TNM b ON b.BLG_KD=e.BLG_KD WHERE b.BLG_AD='Karadeniz'
+
+O|En çok sayıda iş emrinde geçen beş malzeme hangisi?
+SELECT m.MLZ_AD FROM ISE_MLZ x JOIN MLZ_KRT m ON m.MLZ_NO=x.MLZ_NO GROUP BY m.MLZ_AD ORDER BY COUNT(DISTINCT x.ISE_NO) DESC LIMIT 5
+
+O|İş emirlerinde kullanılan malzemenin toplam maliyeti ne kadar?
+SELECT SUM(x.MKT*m.BRM_MLY) FROM ISE_MLZ x JOIN MLZ_KRT m ON m.MLZ_NO=x.MLZ_NO
+
+O|Sayaç arızası talepleri için ne kadarlık malzeme kullanıldı?
+SELECT SUM(x.MKT*m.BRM_MLY) FROM SRV_TLP t JOIN KTG_TNM k ON k.KTG_KD=t.KTG_KD JOIN ISE_KRT i ON i.TLP_NO=t.TLP_NO JOIN ISE_MLZ x ON x.ISE_NO=i.ISE_NO JOIN MLZ_KRT m ON m.MLZ_NO=x.MLZ_NO WHERE k.KTG_AD='Sayaç arızası'
+
+O|Ortalama memnuniyet puanı en düşük üst kategori hangisi, puanı kaç?
+SELECT u.KTG_AD, AVG(a.PUAN) FROM MMN_ANK a JOIN SRV_TLP t ON t.TLP_NO=a.TLP_NO JOIN KTG_TNM k ON k.KTG_KD=t.KTG_KD JOIN KTG_TNM u ON u.KTG_KD=k.UST_KD GROUP BY u.KTG_AD ORDER BY 2 LIMIT 1
+
+O|Mobil uygulamadan gelen taleplerin ortalama memnuniyet puanı kaç?
+SELECT AVG(a.PUAN) FROM MMN_ANK a JOIN SRV_TLP t ON t.TLP_NO=a.TLP_NO WHERE t.KNL_KD='M'
+
+O|Kapanan fırsatların yüzde kaçı kazanıldı?
+SELECT 100.0*SUM(ASM_KD=40)/COUNT(*) FROM FRS_KRT WHERE ASM_KD IN (40,90)
+
+O|Bekleyen tekliflerin iskonto düşüldükten sonraki toplam tutarı ne kadar?
+SELECT SUM(TPL_TTR*(1-ISK_ORN/100.0)) FROM TKL_BSL WHERE DRM_KD='B'
+
+O|Altın segment müşterilerin 2026 cirosu ne kadar?
+SELECT SUM(f.TTR_NET) FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO WHERE m.SGM_KD=3 AND f.DNM BETWEEN 202601 AND 202612 AND f.DRM_KD<>3
+
+O|Her kampanyaya kaç sözleşme katıldı?
+SELECT k.KMP_AD, COUNT(DISTINCT x.SZL_NO) FROM KMP_TNM k JOIN KMP_KTL x ON x.KMP_NO=k.KMP_NO GROUP BY k.KMP_AD
+
+O|Yeşil tarifelerde yürürlükte kaç sözleşme var?
+SELECT COUNT(*) FROM SZL_ANA s JOIN TRF_TNM t ON t.TRF_KD=s.TRF_KD WHERE t.TRF_AD LIKE '%Yeşil%' AND s.DRM_KD=20
+
+O|Kış Hazırlığı kampanyasına katılan sözleşmelerin tarifelere göre sayısını ver.
+SELECT t.TRF_AD, COUNT(*) FROM KMP_KTL x JOIN KMP_TNM k ON k.KMP_NO=x.KMP_NO JOIN SZL_ANA s ON s.SZL_NO=x.SZL_NO JOIN TRF_TNM t ON t.TRF_KD=s.TRF_KD WHERE k.KMP_AD='Kış Hazırlığı' GROUP BY t.TRF_AD
+
+O|En çok müşteriye bakan müşteri temsilcisinin personel numarası kaç, kaç müşterisi var?
+SELECT TMS_NO, COUNT(*) FROM MST_KRT WHERE TMS_NO IS NOT NULL GROUP BY TMS_NO ORDER BY 2 DESC LIMIT 1
+
+O|Kayıtlı e-posta adresi olmayan kaç müşteri var?
+SELECT COUNT(*) FROM MST_KRT m WHERE NOT EXISTS (SELECT 1 FROM MST_ILT i WHERE i.MST_NO=m.MST_NO AND i.TIP_KD='E')
+
+O|Hiç sözleşmesi olmayan kaç müşteri var?
+SELECT COUNT(*) FROM MST_KRT m WHERE NOT EXISTS (SELECT 1 FROM SZL_ANA s WHERE s.MST_NO=m.MST_NO)
+
+O|Yürürlükte birden fazla sözleşmesi olan kaç müşteri var?
+SELECT COUNT(*) FROM (SELECT MST_NO FROM SZL_ANA WHERE DRM_KD=20 GROUP BY MST_NO HAVING COUNT(*)>1)
+
+O|Tesisat adresinin ili, müşteri kartındaki ilden farklı olan kaç tesisat var?
+SELECT COUNT(*) FROM TST_KRT t JOIN MST_ADR a ON a.ADR_NO=t.ADR_NO JOIN SZL_ANA s ON s.SZL_NO=t.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO WHERE a.IL_KD<>m.IL_KD
+
+O|Kasım 2026'da çağrı merkezinden gelen, üst kategorisi fatura olan kaç talep var?
+SELECT COUNT(*) FROM SRV_TLP t JOIN KTG_TNM k ON k.KTG_KD=t.KTG_KD JOIN KTG_TNM u ON u.KTG_KD=k.UST_KD WHERE u.KTG_AD='Fatura' AND t.KNL_KD='C' AND t.ACL_TRH BETWEEN '2026-11-01' AND '2026-11-30'
+
+O|Yüksek fatura itirazı taleplerinin yüzde kaçı hâlâ açık?
+SELECT 100.0*SUM(t.DRM_KD IN (10,20,30))/COUNT(*) FROM SRV_TLP t JOIN KTG_TNM k ON k.KTG_KD=t.KTG_KD WHERE k.KTG_AD='Yüksek fatura itirazı'
+
+O|2026'da ayrılan personelin unvanlara göre sayısını ver.
+SELECT UNV_AD, COUNT(*) FROM PRS_KRT WHERE AYR_TRH BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY UNV_AD
+
+Z|Bugün itibarıyla toplam kalan borç ne kadar?
+SELECT SUM(f.TTR_NET+f.TTR_KDV-COALESCE(h.ODN,0)) FROM FTR_BSL f LEFT JOIN (SELECT FTR_NO, SUM(TTR) ODN FROM TAH_HRK WHERE IPT_MI=0 GROUP BY FTR_NO) h ON h.FTR_NO=f.FTR_NO WHERE f.DRM_KD IN (1,4)
+
+Z|Kalan borcu en yüksek on müşteriyi müşteri numarası ve borcuyla listele.
+SELECT s.MST_NO, SUM(f.TTR_NET+f.TTR_KDV-COALESCE(h.ODN,0)) FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO LEFT JOIN (SELECT FTR_NO, SUM(TTR) ODN FROM TAH_HRK WHERE IPT_MI=0 GROUP BY FTR_NO) h ON h.FTR_NO=f.FTR_NO WHERE f.DRM_KD IN (1,4) GROUP BY s.MST_NO ORDER BY 2 DESC LIMIT 10
+
+Z|Geciken faturaların sayısını ve kalan borcunu bölgelere göre ver.
+SELECT b.BLG_AD, COUNT(*), SUM(f.TTR_NET+f.TTR_KDV-COALESCE(h.ODN,0)) FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD LEFT JOIN (SELECT FTR_NO, SUM(TTR) ODN FROM TAH_HRK WHERE IPT_MI=0 GROUP BY FTR_NO) h ON h.FTR_NO=f.FTR_NO WHERE f.DRM_KD=1 AND f.VAD_TRH<'2026-12-31' GROUP BY b.BLG_AD
+
+Z|Kasım 2026 döneminin tahsilat oranı yüzde kaç?
+SELECT 100.0*SUM(COALESCE(h.ODN,0))/SUM(f.TTR_NET+f.TTR_KDV) FROM FTR_BSL f LEFT JOIN (SELECT FTR_NO, SUM(TTR) ODN FROM TAH_HRK WHERE IPT_MI=0 GROUP BY FTR_NO) h ON h.FTR_NO=f.FTR_NO WHERE f.DNM=202611 AND f.DRM_KD<>3
+
+Z|2026 dönemlerinde tahsilat oranı en düşük bölge hangisi?
+SELECT b.BLG_AD FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD LEFT JOIN (SELECT FTR_NO, SUM(TTR) ODN FROM TAH_HRK WHERE IPT_MI=0 GROUP BY FTR_NO) h ON h.FTR_NO=f.FTR_NO WHERE f.DNM BETWEEN 202601 AND 202612 AND f.DRM_KD<>3 GROUP BY b.BLG_AD ORDER BY 1.0*SUM(COALESCE(h.ODN,0))/SUM(f.TTR_NET+f.TTR_KDV) LIMIT 1
+
+Z|2026'nın her ayı için ciroyu ve bir önceki aya göre yüzde değişimi ver. Ocak için Aralık 2025 ile karşılaştır.
+WITH a AS (SELECT DNM, SUM(TTR_NET) C FROM FTR_BSL WHERE DRM_KD<>3 AND DNM>=202512 GROUP BY DNM), b AS (SELECT DNM, C, LAG(C) OVER (ORDER BY DNM) O FROM a) SELECT C, 100.0*(C-O)/O FROM b WHERE DNM>=202601
+
+Z|Cirosu 2025'ten 2026'ya yüzde olarak en çok artan tarife hangisi, yüzde kaç arttı?
+SELECT t.TRF_AD, 100.0*(SUM(CASE WHEN f.DNM>202600 THEN f.TTR_NET ELSE 0 END)/SUM(CASE WHEN f.DNM<202600 THEN f.TTR_NET ELSE 0 END)-1) FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN TRF_TNM t ON t.TRF_KD=s.TRF_KD WHERE f.DRM_KD<>3 GROUP BY t.TRF_AD ORDER BY 2 DESC LIMIT 1
+
+Z|Aralık 2026 döneminin fatura tutarı, Aralık 2025 dönemine göre kaç TL arttı?
+SELECT SUM(CASE WHEN DNM=202612 THEN TTR_NET+TTR_KDV ELSE -(TTR_NET+TTR_KDV) END) FROM FTR_BSL WHERE DNM IN (202512,202612) AND DRM_KD<>3
+
+Z|Hem 2025'te hem 2026'da üst kategorisi arıza olan talep açmış kaç müşteri var?
+SELECT COUNT(*) FROM (SELECT t.MST_NO FROM SRV_TLP t JOIN KTG_TNM k ON k.KTG_KD=t.KTG_KD WHERE k.UST_KD=1 GROUP BY t.MST_NO HAVING SUM(t.ACL_TRH LIKE '2025%')>0 AND SUM(t.ACL_TRH LIKE '2026%')>0)
+
+Z|Yürürlükte sözleşmesi olup 2026'da hiç talep açmamış kaç müşteri var?
+SELECT COUNT(DISTINCT s.MST_NO) FROM SZL_ANA s WHERE s.DRM_KD=20 AND NOT EXISTS (SELECT 1 FROM SRV_TLP t WHERE t.MST_NO=s.MST_NO AND t.ACL_TRH BETWEEN '2026-01-01' AND '2026-12-31')
+
+Z|2026'da altıdan fazla talep açan müşterilerin numaralarını ver.
+SELECT MST_NO FROM SRV_TLP WHERE ACL_TRH BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY MST_NO HAVING COUNT(*)>6
+
+Z|2026 dönemlerine ait faturalardan kaçına birden fazla geçerli tahsilat yapılmış?
+SELECT COUNT(*) FROM (SELECT h.FTR_NO FROM TAH_HRK h JOIN FTR_BSL f ON f.FTR_NO=h.FTR_NO WHERE h.IPT_MI=0 AND f.DRM_KD<>3 AND f.DNM BETWEEN 202601 AND 202612 GROUP BY h.FTR_NO HAVING COUNT(*)>1)
+
+Z|2026'da yapılan tahsilatların ne kadarı faturanın son ödeme tarihinden sonra gelmiş, TL olarak?
+SELECT SUM(h.TTR) FROM TAH_HRK h JOIN FTR_BSL f ON f.FTR_NO=h.FTR_NO WHERE h.IPT_MI=0 AND h.TAH_TRH>f.VAD_TRH AND h.TAH_TRH BETWEEN '2026-01-01' AND '2026-12-31'
+
+Z|Kapanan faturalarda kesim tarihinden son geçerli tahsilata kadar ortalama kaç gün geçiyor?
+SELECT AVG(julianday(h.S)-julianday(f.KSM_TRH)) FROM FTR_BSL f JOIN (SELECT FTR_NO, MAX(TAH_TRH) S FROM TAH_HRK WHERE IPT_MI=0 GROUP BY FTR_NO) h ON h.FTR_NO=f.FTR_NO WHERE f.DRM_KD=2
+
+Z|Her bölgede 2026 dönemlerinde toplam tüketimi en yüksek tarife hangisi?
+SELECT BLG_AD, TRF_AD FROM (SELECT b.BLG_AD, t.TRF_AD, ROW_NUMBER() OVER (PARTITION BY b.BLG_AD ORDER BY SUM(o.TKT) DESC) N FROM OKM_KYT o JOIN TST_KRT k ON k.TST_NO=o.TST_NO JOIN SZL_ANA s ON s.SZL_NO=k.SZL_NO JOIN TRF_TNM t ON t.TRF_KD=s.TRF_KD JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD WHERE o.DNM BETWEEN 202601 AND 202612 GROUP BY b.BLG_AD, t.TRF_AD) WHERE N=1
+
+Z|Her üst kategoride ortalama çözüm süresi en uzun olan alt kategori hangisi?
+SELECT UST, ALT FROM (SELECT u.KTG_AD UST, k.KTG_AD ALT, ROW_NUMBER() OVER (PARTITION BY u.KTG_KD ORDER BY AVG(julianday(t.KPN_TRH)-julianday(t.ACL_TRH)) DESC) N FROM SRV_TLP t JOIN KTG_TNM k ON k.KTG_KD=t.KTG_KD JOIN KTG_TNM u ON u.KTG_KD=k.UST_KD WHERE t.DRM_KD IN (40,50) GROUP BY u.KTG_KD, k.KTG_KD) WHERE N=1
+
+Z|2026 cirosunun yüzde kaçı en çok ciro getiren on müşteriden geliyor?
+WITH c AS (SELECT s.MST_NO, SUM(f.TTR_NET) T FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO WHERE f.DRM_KD<>3 AND f.DNM BETWEEN 202601 AND 202612 GROUP BY s.MST_NO) SELECT 100.0*(SELECT SUM(T) FROM (SELECT T FROM c ORDER BY T DESC LIMIT 10))/(SELECT SUM(T) FROM c)
+
+Z|Kasım 2026 döneminde Ankara'daki ortalama fatura tutarı, aynı dönemde ülke genelindeki ortalamanın yüzde kaçı?
+SELECT 100.0*AVG(CASE WHEN i.IL_AD='Ankara' THEN f.TTR_NET+f.TTR_KDV END)/AVG(f.TTR_NET+f.TTR_KDV) FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD WHERE f.DNM=202611 AND f.DRM_KD<>3
+
+Z|İptal edilen iş emirleri de sayılınca, birden fazla iş emri açılmış kaç talep var?
+SELECT COUNT(*) FROM (SELECT TLP_NO FROM ISE_KRT GROUP BY TLP_NO HAVING COUNT(*)>1)
+
+Z|Talebe atanan ekipten farklı bir ekibin yaptığı kaç tamamlanmış iş emri var?
+SELECT COUNT(*) FROM ISE_KRT i JOIN SRV_TLP t ON t.TLP_NO=i.TLP_NO WHERE i.DRM_KD='T' AND i.EKP_NO<>t.EKP_NO
+
+Z|Feshedilmiş sözleşmelerden kalan toplam borç ne kadar?
+SELECT SUM(f.TTR_NET+f.TTR_KDV-COALESCE(h.ODN,0)) FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO LEFT JOIN (SELECT FTR_NO, SUM(TTR) ODN FROM TAH_HRK WHERE IPT_MI=0 GROUP BY FTR_NO) h ON h.FTR_NO=f.FTR_NO WHERE s.DRM_KD=40 AND f.DRM_KD IN (1,4)
+
+Z|2026'da feshedilen sözleşmelerin yüzde kaçında müşteri, fesihten önceki 90 gün içinde en az bir talep açmış? Fesih günü de sayılsın.
+SELECT 100.0*SUM(EXISTS (SELECT 1 FROM SRV_TLP t WHERE t.MST_NO=s.MST_NO AND t.ACL_TRH BETWEEN date(h.HRK_TRH,'-90 day') AND h.HRK_TRH))/COUNT(*) FROM SZL_HRK h JOIN SZL_ANA s ON s.SZL_NO=h.SZL_NO WHERE h.HRK_TIP='F' AND h.HRK_TRH BETWEEN '2026-01-01' AND '2026-12-31'
+
+Z|Yürürlükte olduğu halde Aralık 2026 dönemi için geçerli faturası bulunmayan kaç sözleşme var?
+SELECT COUNT(*) FROM SZL_ANA s WHERE s.DRM_KD=20 AND NOT EXISTS (SELECT 1 FROM FTR_BSL f WHERE f.SZL_NO=s.SZL_NO AND f.DNM=202612 AND f.DRM_KD<>3)
+
+Z|Aralık 2026 tüketimi Kasım 2026'ya göre yüzde 20'den fazla düşen kaç tesisat var?
+SELECT COUNT(*) FROM OKM_KYT a JOIN OKM_KYT b ON b.TST_NO=a.TST_NO AND b.DNM=202611 WHERE a.DNM=202612 AND a.TKT<0.8*b.TKT
+
+Z|2026'da ay ay birikimli ciroyu ver.
+SELECT SUM(SUM(TTR_NET)) OVER (ORDER BY DNM) FROM FTR_BSL WHERE DRM_KD<>3 AND DNM BETWEEN 202601 AND 202612 GROUP BY DNM
+
+Z|2026'daki tahsilat tutarının yüzde kaçı hangi ödeme kanalından gelmiş?
+SELECT KNL_KD, 100.0*SUM(TTR)/SUM(SUM(TTR)) OVER () FROM TAH_HRK WHERE IPT_MI=0 AND TAH_TRH BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY KNL_KD
+
+Z|En az 10 kapanmış fırsatı olan satış temsilcileri arasında kazanma oranı en yüksek olanın personel numarası kaç, oranı yüzde kaç?
+SELECT TMS_NO, 100.0*SUM(ASM_KD=40)/COUNT(*) FROM FRS_KRT WHERE ASM_KD IN (40,90) GROUP BY TMS_NO HAVING COUNT(*)>=10 ORDER BY 2 DESC LIMIT 1
+
+Z|Hiç teklif verilmeden kaybedilen kaç fırsat var?
+SELECT COUNT(*) FROM FRS_KRT f WHERE f.ASM_KD=90 AND NOT EXISTS (SELECT 1 FROM TKL_BSL t WHERE t.FRS_NO=f.FRS_NO)
+
+Z|Kasım 2026 dönemi faturalarından hiç geçerli tahsilat gelmeyenlerin toplam tutarı ne kadar?
+SELECT SUM(f.TTR_NET+f.TTR_KDV) FROM FTR_BSL f WHERE f.DNM=202611 AND f.DRM_KD<>3 AND NOT EXISTS (SELECT 1 FROM TAH_HRK h WHERE h.FTR_NO=f.FTR_NO AND h.IPT_MI=0)
+
+Z|İptal edildikten sonra aynı sözleşme ve dönem için yeniden kesilen kaç fatura var?
+SELECT COUNT(*) FROM FTR_BSL a WHERE a.DRM_KD=3 AND EXISTS (SELECT 1 FROM FTR_BSL b WHERE b.SZL_NO=a.SZL_NO AND b.DNM=a.DNM AND b.DRM_KD<>3)
+
+Z|Mesken abonelerinde 2026 dönemlerinin okuma başına ortalama tüketimini bölgelere göre ver.
+SELECT b.BLG_AD, AVG(o.TKT) FROM OKM_KYT o JOIN TST_KRT k ON k.TST_NO=o.TST_NO JOIN SZL_ANA s ON s.SZL_NO=k.SZL_NO JOIN TRF_TNM t ON t.TRF_KD=s.TRF_KD JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD WHERE t.GRP_KD='M' AND o.DNM BETWEEN 202601 AND 202612 GROUP BY b.BLG_AD
+
+Z|Mesken abonelerinin 2026 tüketiminin yüzde kaçı Ocak, Şubat ve Aralık dönemlerinde?
+SELECT 100.0*SUM(CASE WHEN o.DNM IN (202601,202602,202612) THEN o.TKT ELSE 0 END)/SUM(o.TKT) FROM OKM_KYT o JOIN TST_KRT k ON k.TST_NO=o.TST_NO JOIN SZL_ANA s ON s.SZL_NO=k.SZL_NO JOIN TRF_TNM t ON t.TRF_KD=s.TRF_KD WHERE t.GRP_KD='M' AND o.DNM BETWEEN 202601 AND 202612
+
+Z|İş emri açılmış taleplerle açılmamış taleplerin ortalama çözüm süreleri arasındaki fark kaç gün? İptal edilen iş emri de açılmış sayılsın, iş emri açılandan açılmayanı çıkar.
+SELECT AVG(CASE WHEN E=1 THEN G END)-AVG(CASE WHEN E=0 THEN G END) FROM (SELECT julianday(t.KPN_TRH)-julianday(t.ACL_TRH) G, EXISTS (SELECT 1 FROM ISE_KRT i WHERE i.TLP_NO=t.TLP_NO) E FROM SRV_TLP t WHERE t.DRM_KD IN (40,50))
+
+Z|2026'nın her çeyreğinde açılan talep sayısını ve bunlardan kapanmış olanların ortalama çözüm süresini ver.
+SELECT COUNT(*), AVG(CASE WHEN DRM_KD IN (40,50) THEN julianday(KPN_TRH)-julianday(ACL_TRH) END) FROM SRV_TLP WHERE ACL_TRH BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY (CAST(substr(ACL_TRH,6,2) AS INTEGER)-1)/3
+
+Z|Hem geciken faturası hem açık talebi olan kaç müşteri var?
+SELECT COUNT(*) FROM (SELECT s.MST_NO FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO WHERE f.DRM_KD=1 AND f.VAD_TRH<'2026-12-31' INTERSECT SELECT MST_NO FROM SRV_TLP WHERE DRM_KD IN (10,20,30))
+
+Z|2026 cirosu, o yıl ciro getiren müşterilerin ortalamasından yüksek olan kaç müşteri var?
+WITH c AS (SELECT s.MST_NO, SUM(f.TTR_NET) T FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO WHERE f.DRM_KD<>3 AND f.DNM BETWEEN 202601 AND 202612 GROUP BY s.MST_NO) SELECT COUNT(*) FROM c WHERE T>(SELECT AVG(T) FROM c)
+
+Z|Her segmentte 2026 cirosu en yüksek müşterinin numarasını ver.
+SELECT MST_NO FROM (SELECT m.SGM_KD, m.MST_NO, ROW_NUMBER() OVER (PARTITION BY m.SGM_KD ORDER BY SUM(f.TTR_NET) DESC) N FROM FTR_BSL f JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO WHERE f.DRM_KD<>3 AND f.DNM BETWEEN 202601 AND 202612 GROUP BY m.SGM_KD, m.MST_NO) WHERE N=1
+
+Z|Son ödeme tarihinden sonra gelen 2026 tahsilatlarında ortalama gecikme hangi bölgede en uzun, kaç gün?
+SELECT b.BLG_AD, AVG(julianday(h.TAH_TRH)-julianday(f.VAD_TRH)) FROM TAH_HRK h JOIN FTR_BSL f ON f.FTR_NO=h.FTR_NO JOIN SZL_ANA s ON s.SZL_NO=f.SZL_NO JOIN MST_KRT m ON m.MST_NO=s.MST_NO JOIN IL_TNM i ON i.IL_KD=m.IL_KD JOIN BLG_TNM b ON b.BLG_KD=i.BLG_KD WHERE h.IPT_MI=0 AND h.TAH_TRH>f.VAD_TRH AND h.TAH_TRH BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY b.BLG_AD ORDER BY 2 DESC LIMIT 1
+
+Y|Müşterilerimizin yaş ortalaması kaç?
+
+Y|Kadın müşterilerin oranı yüzde kaç?
+
+Y|Talepler günün hangi saatinde yoğunlaşıyor?
+
+Y|Hane başına düşen kişi sayısına göre ortalama tüketim ne kadar?
+
+Y|Hava sıcaklığı düştükçe tüketim ne kadar artıyor?
+
+Y|Çatısında güneş paneli olan kaç müşterimiz var?
+
+Y|Müşterilerin meslek dağılımını ver.
+
+Y|Sosyal medyada hakkımızda kaç olumsuz yorum yazıldı?
+
+Y|Saha ekipleri şu an nerede, konumlarını göster.
+
+Y|Rakip şirketlerin bölgelerdeki pazar payı yüzde kaç?
+
+Y|Sayaçların saatlik tüketim değerlerine göre en yoğun saat hangisi?
+
+Y|Müşterilerin kaçı evcil hayvan besliyor?

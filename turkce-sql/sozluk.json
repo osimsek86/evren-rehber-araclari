@@ -1,0 +1,4538 @@
+[
+ {
+  "ad": "MST_KRT",
+  "aciklama": "Müşteri kartı. Her müşteriye bir satır.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "müşteri numarası",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_TIP",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "müşteri tipi: B bireysel, K kurumsal",
+    "kisisel": false
+   },
+   {
+    "ad": "AD_UNV",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ad soyad ya da şirket unvanı",
+    "kisisel": true
+   },
+   {
+    "ad": "VKN_TCKN",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "vergi ya da kimlik numarası",
+    "kisisel": true
+   },
+   {
+    "ad": "IL_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "IL_TNM.IL_KD",
+    "aciklama": "müşterinin ili",
+    "kisisel": false
+   },
+   {
+    "ad": "SGM_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "segment: 1 standart, 2 gümüş, 3 altın",
+    "kisisel": false
+   },
+   {
+    "ad": "KYT_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kayıt tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum: A aktif, P pasif, K kara listede",
+    "kisisel": false
+   },
+   {
+    "ad": "TMS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "PRS_KRT.PRS_NO",
+    "aciklama": "müşteri temsilcisi, bireyselde boş",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MST_ILT",
+  "aciklama": "Müşterinin telefon ve e-posta kayıtları.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "ILT_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "MST_KRT.MST_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TIP_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tip: T telefon, E e-posta",
+    "kisisel": false
+   },
+   {
+    "ad": "DGR",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "numara ya da adres",
+    "kisisel": true
+   },
+   {
+    "ad": "ANA_MI",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ana iletişim kaydı mı: 1 evet, 0 hayır",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MST_ADR",
+  "aciklama": "Müşteri adresleri.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "ADR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "MST_KRT.MST_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "IL_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "IL_TNM.IL_KD",
+    "aciklama": "adresin ili",
+    "kisisel": false
+   },
+   {
+    "ad": "ILC_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ilçe adı",
+    "kisisel": false
+   },
+   {
+    "ad": "TIP_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tip: F fatura adresi, T tesisat adresi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "IL_TNM",
+  "aciklama": "İl tanımları.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "IL_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "il kodu",
+    "kisisel": false
+   },
+   {
+    "ad": "IL_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "il adı",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "BLG_TNM.BLG_KD",
+    "aciklama": "bağlı olduğu bölge",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "BLG_TNM",
+  "aciklama": "Bölge müdürlüğü tanımları.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "BLG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "bölge kodu",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bölge adı",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "FRS_KRT",
+  "aciklama": "Satış fırsatları.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "FRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "MST_KRT.MST_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ASM_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "aşama: 10 yeni, 20 görüşme, 30 teklif verildi, 40 kazanıldı, 90 kaybedildi",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "beklenen tutar, TL",
+    "kisisel": false
+   },
+   {
+    "ad": "ACL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "açılış tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "KPN_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kapanış tarihi, açıksa boş",
+    "kisisel": false
+   },
+   {
+    "ad": "TMS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "PRS_KRT.PRS_NO",
+    "aciklama": "satış temsilcisi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TKL_BSL",
+  "aciklama": "Teklif başlıkları. Bir fırsata birden çok teklif verilebilir.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "TKL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "FRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "FRS_KRT.FRS_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TKL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "teklif tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "GCR_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "geçerlilik sonu",
+    "kisisel": false
+   },
+   {
+    "ad": "TPL_TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "iskonto öncesi toplam tutar, TL",
+    "kisisel": false
+   },
+   {
+    "ad": "ISK_ORN",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "iskonto oranı, yüzde",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum: B bekliyor, O onaylandı, R reddedildi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SZL_ANA",
+  "aciklama": "Abonelik sözleşmeleri.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "SZL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "sözleşme numarası",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "MST_KRT.MST_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TRF_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": "TRF_TNM.TRF_KD",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BSL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "başlangıç tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "BTS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bitiş tarihi, süresizse boş",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum: 10 taslak, 20 yürürlükte, 30 askıda, 40 feshedildi",
+    "kisisel": false
+   },
+   {
+    "ad": "TMN_TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "alınan güvence bedeli, TL",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SZL_HRK",
+  "aciklama": "Sözleşme üzerinde yapılan işlemler.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "HRK_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SZL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "SZL_ANA.SZL_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "HRK_TIP",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "işlem: Y yenileme, F fesih, D tarife değişikliği, A askıya alma",
+    "kisisel": false
+   },
+   {
+    "ad": "HRK_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "işlem tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "ACK",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "açıklama",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TRF_TNM",
+  "aciklama": "Tarife tanımları.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "TRF_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "tarife kodu",
+    "kisisel": false
+   },
+   {
+    "ad": "TRF_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarife adı",
+    "kisisel": false
+   },
+   {
+    "ad": "GRP_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "abone grubu: M mesken, T ticarethane, S sanayi",
+    "kisisel": false
+   },
+   {
+    "ad": "BRM_FYT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "birim fiyat, TL/kWh",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TST_KRT",
+  "aciklama": "Tesisatlar. Sözleşmenin kullanım noktası.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "TST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "tesisat numarası",
+    "kisisel": false
+   },
+   {
+    "ad": "SZL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "SZL_ANA.SZL_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ADR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "MST_ADR.ADR_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SYC_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "SYC_KRT.SYC_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "KRL_GUC",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kurulu güç, kW",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SYC_KRT",
+  "aciklama": "Sayaçlar.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "SYC_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "sayaç numarası",
+    "kisisel": false
+   },
+   {
+    "ad": "MRK_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "marka",
+    "kisisel": false
+   },
+   {
+    "ad": "TKL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "takılma tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum: C çalışıyor, A arızalı, S söküldü",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "OKM_KYT",
+  "aciklama": "Aylık sayaç okumaları.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "OKM_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "TST_KRT.TST_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DNM",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "dönem, YYYYAA",
+    "kisisel": false
+   },
+   {
+    "ad": "TKT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tüketim, kWh",
+    "kisisel": false
+   },
+   {
+    "ad": "OKM_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "okuma tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "FTR_BSL",
+  "aciklama": "Fatura başlıkları. Sözleşmeye her dönem bir fatura kesilir, iptal edilen fatura aynı dönem için yeniden kesilebilir.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "FTR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "fatura numarası",
+    "kisisel": false
+   },
+   {
+    "ad": "SZL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "SZL_ANA.SZL_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DNM",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "dönem, YYYYAA",
+    "kisisel": false
+   },
+   {
+    "ad": "KSM_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kesim tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "VAD_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "son ödeme tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR_NET",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "KDV hariç tutar, TL",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR_KDV",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "KDV tutarı, TL",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum: 1 açık, 2 kapandı, 3 iptal edildi, 4 itirazlı",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "FTR_DTY",
+  "aciklama": "Fatura kalemleri.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "FTR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "FTR_BSL.FTR_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "satır sırası",
+    "kisisel": false
+   },
+   {
+    "ad": "KLM_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": "KLM_TNM.KLM_KD",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kalem tutarı, KDV hariç, TL",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "KLM_TNM",
+  "aciklama": "Fatura kalemi tanımları.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "KLM_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "kalem kodu",
+    "kisisel": false
+   },
+   {
+    "ad": "KLM_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kalem adı",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TAH_HRK",
+  "aciklama": "Tahsilatlar. Bir fatura birden çok parçada ödenebilir.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "TAH_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "FTR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "FTR_BSL.FTR_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TAH_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ödeme tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ödenen tutar, TL",
+    "kisisel": false
+   },
+   {
+    "ad": "KNL_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ödeme kanalı: B banka, K kredi kartı, V vezne, O otomatik ödeme",
+    "kisisel": false
+   },
+   {
+    "ad": "IPT_MI",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "iptal edildi mi: 1 evet, 0 hayır",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SRV_TLP",
+  "aciklama": "Servis talepleri, arıza ve şikâyet kayıtları.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "TLP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "talep numarası",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "MST_KRT.MST_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "KTG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "KTG_TNM.KTG_KD",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ONC_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "öncelik: 1 acil, 2 yüksek, 3 normal, 4 düşük",
+    "kisisel": false
+   },
+   {
+    "ad": "ACL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "açılış tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "KPN_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kapanış tarihi, açıksa boş",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum: 10 açık, 20 atandı, 30 beklemede, 40 çözüldü, 50 kapatıldı",
+    "kisisel": false
+   },
+   {
+    "ad": "EKP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "EKP_TNM.EKP_NO",
+    "aciklama": "atanan ekip, atanmadıysa boş",
+    "kisisel": false
+   },
+   {
+    "ad": "KNL_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "geliş kanalı: C çağrı merkezi, W web, M mobil uygulama",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "KTG_TNM",
+  "aciklama": "Servis talebi kategorileri, iki kademeli.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "KTG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "KTG_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kategori adı",
+    "kisisel": false
+   },
+   {
+    "ad": "UST_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "KTG_TNM.KTG_KD",
+    "aciklama": "üst kategori, en üstteyse boş",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "EKP_TNM",
+  "aciklama": "Saha ve destek ekipleri.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "EKP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "EKP_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ekip adı",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "BLG_TNM.BLG_KD",
+    "aciklama": "",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "ISE_KRT",
+  "aciklama": "Servis talebi için açılan iş emirleri.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "ISE_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "iş emri numarası",
+    "kisisel": false
+   },
+   {
+    "ad": "TLP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "SRV_TLP.TLP_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "EKP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "EKP_TNM.EKP_NO",
+    "aciklama": "işi yapan ekip",
+    "kisisel": false
+   },
+   {
+    "ad": "PLN_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "planlanan tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "BTS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tamamlanma tarihi, bitmediyse boş",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum: P planlandı, T tamamlandı, I iptal",
+    "kisisel": false
+   },
+   {
+    "ad": "SRE_DK",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "sahada geçen süre, dakika",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "PRS_KRT",
+  "aciklama": "Personel kartı.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "PRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "AD_SYD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ad soyad",
+    "kisisel": true
+   },
+   {
+    "ad": "EKP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "EKP_TNM.EKP_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "UNV_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "unvan",
+    "kisisel": false
+   },
+   {
+    "ad": "GRS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "işe giriş",
+    "kisisel": false
+   },
+   {
+    "ad": "AYR_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "işten ayrılış, çalışıyorsa boş",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MLZ_KRT",
+  "aciklama": "Malzeme kartı.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "MLZ_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MLZ_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "malzeme adı",
+    "kisisel": false
+   },
+   {
+    "ad": "BRM_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ölçü birimi",
+    "kisisel": false
+   },
+   {
+    "ad": "BRM_MLY",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "birim maliyet, TL",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "ISE_MLZ",
+  "aciklama": "İş emrinde kullanılan malzemeler.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "ISE_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "ISE_KRT.ISE_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MLZ_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "MLZ_KRT.MLZ_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MKT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "miktar",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MMN_ANK",
+  "aciklama": "Kapanan servis talebinden sonra yapılan memnuniyet anketi.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "ANK_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TLP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "SRV_TLP.TLP_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "PUAN",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "puan, 1 en kötü 5 en iyi",
+    "kisisel": false
+   },
+   {
+    "ad": "ANK_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "anket tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "KMP_TNM",
+  "aciklama": "Kampanyalar.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "KMP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "KMP_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kampanya adı",
+    "kisisel": false
+   },
+   {
+    "ad": "BSL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "başlangıç",
+    "kisisel": false
+   },
+   {
+    "ad": "BTS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bitiş",
+    "kisisel": false
+   },
+   {
+    "ad": "ISK_ORN",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "indirim oranı, yüzde",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "KMP_KTL",
+  "aciklama": "Kampanyaya katılan sözleşmeler.",
+  "cekirdek": true,
+  "kolonlar": [
+   {
+    "ad": "KMP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "KMP_TNM.KMP_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SZL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": "SZL_ANA.SZL_NO",
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "KTL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "katılım tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "FTR_BSL_ARS",
+  "aciklama": "Arşiv fatura başlıkları, 2024 ve öncesi.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "FTR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SZL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DNM",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "dönem",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR_NET",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   },
+   {
+    "ad": "ARS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "arşive alınma tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TAH_HRK_ARS",
+  "aciklama": "Arşiv tahsilatlar, 2024 ve öncesi.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TAH_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "FTR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TAH_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ödeme tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TMP_FTR_AKT",
+  "aciklama": "Fatura aktarımında kullanılan geçici tablo.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "STR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "FTR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   },
+   {
+    "ad": "HTA_ACK",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "hata açıklaması",
+    "kisisel": false
+   },
+   {
+    "ad": "AKT_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "aktarım tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "RPR_AYL_TAH",
+  "aciklama": "Gece üretilen aylık tahsilat raporu, yönetim özeti.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "DNM",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "dönem",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bölge",
+    "kisisel": false
+   },
+   {
+    "ad": "HDF_TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "hedef",
+    "kisisel": false
+   },
+   {
+    "ad": "GRC_TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "gerçekleşen",
+    "kisisel": false
+   },
+   {
+    "ad": "URT_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "üretim tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "RPR_MST_OZT",
+  "aciklama": "Müşteri başına haftalık özet, rapor için.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BORC",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "borç özeti",
+    "kisisel": false
+   },
+   {
+    "ad": "ALC",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "alacak özeti",
+    "kisisel": false
+   },
+   {
+    "ad": "OZT_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "özet tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MST_KRT_YDK",
+  "aciklama": "Müşteri kartı yedeği, göç öncesi.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "AD_UNV",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ad ya da unvan",
+    "kisisel": true
+   },
+   {
+    "ad": "IL_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "il",
+    "kisisel": false
+   },
+   {
+    "ad": "YDK_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "yedek tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MST_RSK",
+  "aciklama": "Müşteri risk puanları, dış kaynaktan.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "RSK_PN",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "risk puanı",
+    "kisisel": false
+   },
+   {
+    "ad": "KYN_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kaynak",
+    "kisisel": false
+   },
+   {
+    "ad": "GNC_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "güncelleme tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MST_IZN",
+  "aciklama": "Müşterinin ileti izinleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "IZN_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "KNL_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kanal",
+    "kisisel": false
+   },
+   {
+    "ad": "IZN_VR",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "izin var mı",
+    "kisisel": false
+   },
+   {
+    "ad": "IZN_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "izin tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MST_BLD",
+  "aciklama": "Müşteriye giden bildirimler.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "BLD_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BLD_TIP",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bildirim türü",
+    "kisisel": false
+   },
+   {
+    "ad": "GND_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "gönderim tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "OKN_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "okunma tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SZL_EKI",
+  "aciklama": "Sözleşme ek belgeleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "EK_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SZL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "belge adı",
+    "kisisel": false
+   },
+   {
+    "ad": "YKL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "yükleme tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SZL_TSL",
+  "aciklama": "Sözleşme taslak sürümleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TSL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SZL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SRM_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "sürüm",
+    "kisisel": false
+   },
+   {
+    "ad": "DGS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "değişiklik tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TKL_STR",
+  "aciklama": "Teklif satırları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TKL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "sıra",
+    "kisisel": false
+   },
+   {
+    "ad": "HZM_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "hizmet adı",
+    "kisisel": false
+   },
+   {
+    "ad": "MKT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "miktar",
+    "kisisel": false
+   },
+   {
+    "ad": "BRM_FYT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "birim fiyat",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "FRS_RKP",
+  "aciklama": "Fırsattaki rakip firmalar.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "FRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "RKP_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "rakip adı",
+    "kisisel": false
+   },
+   {
+    "ad": "RKP_FYT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tahmini fiyat",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SRV_NOT",
+  "aciklama": "Servis talebine yazılan notlar.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "NOT_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TLP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "NOT_MTN",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "not metni",
+    "kisisel": false
+   },
+   {
+    "ad": "YZN_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "yazan personel",
+    "kisisel": false
+   },
+   {
+    "ad": "NOT_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SRV_SLA",
+  "aciklama": "Öncelik ve kategoriye göre hedef çözüm süreleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "KTG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kategori",
+    "kisisel": false
+   },
+   {
+    "ad": "ONC_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "öncelik",
+    "kisisel": false
+   },
+   {
+    "ad": "HDF_ST",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "hedef saat",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SRV_TLP_ARS",
+  "aciklama": "Arşiv servis talepleri, 2024 ve öncesi.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TLP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ACL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "açılış",
+    "kisisel": false
+   },
+   {
+    "ad": "KPN_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kapanış",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "CGR_KYT",
+  "aciklama": "Çağrı merkezi arama kayıtları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "CGR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "CGR_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "arama tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "SRE_SN",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "süre, saniye",
+    "kisisel": false
+   },
+   {
+    "ad": "TMS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "temsilci",
+    "kisisel": false
+   },
+   {
+    "ad": "SNC_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "sonuç",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "CGR_KYR",
+  "aciklama": "Çağrı kuyruk istatistikleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "KYR_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kuyruk",
+    "kisisel": false
+   },
+   {
+    "ad": "SAAT",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "saat dilimi",
+    "kisisel": false
+   },
+   {
+    "ad": "BKL_SN",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ortalama bekleme",
+    "kisisel": false
+   },
+   {
+    "ad": "KCN_AD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kaçan arama",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "CGR_SSK",
+  "aciklama": "Çağrı ses kaydı dosyaları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "CGR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DSY_YL",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "dosya yolu",
+    "kisisel": false
+   },
+   {
+    "ad": "BYT",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "boyut",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "EKP_VRD",
+  "aciklama": "Ekip vardiya planı.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "VRD_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "EKP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "VRD_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "BSL_ST",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "başlangıç saati",
+    "kisisel": false
+   },
+   {
+    "ad": "BTS_ST",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bitiş saati",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "EKP_ARC",
+  "aciklama": "Ekibe zimmetli araçlar.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "ARC_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "EKP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "PLK",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "plaka",
+    "kisisel": false
+   },
+   {
+    "ad": "ZMT_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "zimmet tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SYC_KLB",
+  "aciklama": "Sayaç kalibrasyon kayıtları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "KLB_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SYC_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "KLB_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "SPM_ORN",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "sapma oranı",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SYC_DPO",
+  "aciklama": "Depodaki sayaçlar.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "SYC_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DPO_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "depo",
+    "kisisel": false
+   },
+   {
+    "ad": "GRS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "giriş tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "OKM_HTA",
+  "aciklama": "Hatalı okuma kayıtları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "HTA_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DNM",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "dönem",
+    "kisisel": false
+   },
+   {
+    "ad": "HTA_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "hata kodu",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "OKM_TMN",
+  "aciklama": "Okunamayan sayaçlar için tahmini tüketim.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DNM",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "dönem",
+    "kisisel": false
+   },
+   {
+    "ad": "TMN_TKT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tahmini tüketim",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MLZ_STK",
+  "aciklama": "Depo stok durumu.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "MLZ_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DPO_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MKT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "miktar",
+    "kisisel": false
+   },
+   {
+    "ad": "SYM_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "sayım tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MLZ_HRK",
+  "aciklama": "Stok hareketleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "HRK_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MLZ_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DPO_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "HRK_TIP",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "giriş ya da çıkış",
+    "kisisel": false
+   },
+   {
+    "ad": "MKT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "miktar",
+    "kisisel": false
+   },
+   {
+    "ad": "HRK_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "DPO_TNM",
+  "aciklama": "Depo tanımları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "DPO_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DPO_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "depo adı",
+    "kisisel": false
+   },
+   {
+    "ad": "IL_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "il",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SAT_SPR",
+  "aciklama": "Satın alma siparişleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "SPR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TDR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tedarikçi",
+    "kisisel": false
+   },
+   {
+    "ad": "SPR_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "TPL_TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "toplam",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SAT_SPR_STR",
+  "aciklama": "Satın alma sipariş satırları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "SPR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MLZ_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MKT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "miktar",
+    "kisisel": false
+   },
+   {
+    "ad": "BRM_FYT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "birim fiyat",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SAT_IRS",
+  "aciklama": "Tedarikçi irsaliyeleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "IRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SPR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "IRS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SAT_FTR",
+  "aciklama": "Tedarikçiden gelen faturalar.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "FTR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TDR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "FTR_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   },
+   {
+    "ad": "ODM_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ödeme tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TDR_KRT",
+  "aciklama": "Tedarikçi kartı.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TDR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TDR_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tedarikçi adı",
+    "kisisel": false
+   },
+   {
+    "ad": "IL_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "il",
+    "kisisel": false
+   },
+   {
+    "ad": "VKN",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "vergi no",
+    "kisisel": true
+   }
+  ]
+ },
+ {
+  "ad": "TDR_SZL",
+  "aciklama": "Tedarikçi sözleşmeleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "SZL_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TDR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BSL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "başlangıç",
+    "kisisel": false
+   },
+   {
+    "ad": "BTS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bitiş",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "IKB_IZN",
+  "aciklama": "Personel izinleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "IZN_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "PRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BSL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "başlangıç",
+    "kisisel": false
+   },
+   {
+    "ad": "BTS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bitiş",
+    "kisisel": false
+   },
+   {
+    "ad": "IZN_TIP",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "izin türü",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "IKB_BRD",
+  "aciklama": "Bordro özetleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "PRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DNM",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "dönem",
+    "kisisel": false
+   },
+   {
+    "ad": "BRT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "brüt",
+    "kisisel": true
+   },
+   {
+    "ad": "NET",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "net",
+    "kisisel": true
+   }
+  ]
+ },
+ {
+  "ad": "IKB_EGT",
+  "aciklama": "Personel eğitimleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "EGT_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "PRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "EGT_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "eğitim adı",
+    "kisisel": false
+   },
+   {
+    "ad": "EGT_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "PUAN",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "puan",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "IKB_PRF",
+  "aciklama": "Yıllık performans notları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "PRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "YIL",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "PUAN",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "puan",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "IKB_BSV",
+  "aciklama": "İş başvuruları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "BSV_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "AD_SYD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ad soyad",
+    "kisisel": true
+   },
+   {
+    "ad": "BSV_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MUH_HSP",
+  "aciklama": "Hesap planı.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "HSP_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "HSP_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "hesap adı",
+    "kisisel": false
+   },
+   {
+    "ad": "HSP_TIP",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tip",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MUH_YVM",
+  "aciklama": "Yevmiye fişleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "FIS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "FIS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "ACK",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "açıklama",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MUH_YVM_STR",
+  "aciklama": "Yevmiye fiş satırları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "FIS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SR_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "HSP_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "hesap",
+    "kisisel": false
+   },
+   {
+    "ad": "BRC",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "borç",
+    "kisisel": false
+   },
+   {
+    "ad": "ALC",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "alacak",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MUH_BTC",
+  "aciklama": "Yıllık bütçe kalemleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "YIL",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "HSP_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "hesap",
+    "kisisel": false
+   },
+   {
+    "ad": "BTC_TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bütçe",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MUH_KSA",
+  "aciklama": "Kasa hareketleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "HRK_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "HRK_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   },
+   {
+    "ad": "ACK",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "açıklama",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "BNK_HSP",
+  "aciklama": "Şirketin banka hesapları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "HSP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BNK_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "banka",
+    "kisisel": false
+   },
+   {
+    "ad": "IBAN",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "hesap numarası",
+    "kisisel": true
+   },
+   {
+    "ad": "BKY",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bakiye",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "BNK_HRK",
+  "aciklama": "Banka hesap hareketleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "HRK_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "HSP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "HRK_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "BNK_MTB",
+  "aciklama": "Banka tahsilat mutabakatı.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "MTB_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BNK_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "banka",
+    "kisisel": false
+   },
+   {
+    "ad": "MTB_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "BNK_TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "banka tutarı",
+    "kisisel": false
+   },
+   {
+    "ad": "SST_TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "sistem tutarı",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "FLO_ARC",
+  "aciklama": "Filo araçları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "ARC_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "PLK",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "plaka",
+    "kisisel": false
+   },
+   {
+    "ad": "MRK_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "marka",
+    "kisisel": false
+   },
+   {
+    "ad": "MDL_YIL",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "model yılı",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "FLO_YKT",
+  "aciklama": "Araç yakıt alımları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "YKT_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ARC_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ALM_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "LTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "litre",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "FLO_BKM",
+  "aciklama": "Araç bakımları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "BKM_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ARC_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BKM_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TRF_GCM",
+  "aciklama": "Tarife fiyat geçmişi.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TRF_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "GCR_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "geçerlilik başlangıcı",
+    "kisisel": false
+   },
+   {
+    "ad": "BRM_FYT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "fiyat",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "TRF_BLG",
+  "aciklama": "Tarifenin geçerli olduğu bölgeler.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TRF_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bölge",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "HKK_DVA",
+  "aciklama": "Davalar ve icra dosyaları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "DVA_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ACL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "açılış",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   },
+   {
+    "ad": "DRM_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "durum",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "HKK_AVK",
+  "aciklama": "Anlaşmalı avukatlar.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "AVK_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "AD_SYD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ad soyad",
+    "kisisel": true
+   },
+   {
+    "ad": "IL_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "il",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "ODM_PLN",
+  "aciklama": "Borç yapılandırma ödeme planları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "PLN_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TKS_SY",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "taksit sayısı",
+    "kisisel": false
+   },
+   {
+    "ad": "TPL_TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "toplam",
+    "kisisel": false
+   },
+   {
+    "ad": "ONY_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "onay tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "ODM_TKS",
+  "aciklama": "Yapılandırma taksitleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "PLN_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TKS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "VAD_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "vade",
+    "kisisel": false
+   },
+   {
+    "ad": "TTR",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tutar",
+    "kisisel": false
+   },
+   {
+    "ad": "ODN_MI",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ödendi mi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "ODM_TLM",
+  "aciklama": "Otomatik ödeme talimatları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TLM_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BNK_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "banka",
+    "kisisel": false
+   },
+   {
+    "ad": "BSL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "başlangıç",
+    "kisisel": false
+   },
+   {
+    "ad": "IPT_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "iptal tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "KSN_KYT",
+  "aciklama": "Borçtan kesme ve açma işlemleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "KSN_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "KSM_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kesme tarihi",
+    "kisisel": false
+   },
+   {
+    "ad": "ACM_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "açma tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SBK_ARZ",
+  "aciklama": "Şebeke arızaları, planlı ve plansız kesintiler.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "ARZ_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bölge",
+    "kisisel": false
+   },
+   {
+    "ad": "BSL_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "başlangıç",
+    "kisisel": false
+   },
+   {
+    "ad": "BTS_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bitiş",
+    "kisisel": false
+   },
+   {
+    "ad": "ETK_ABN",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "etkilenen abone",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SBK_TRF",
+  "aciklama": "Trafo merkezleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "TRF_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TRF_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ad",
+    "kisisel": false
+   },
+   {
+    "ad": "IL_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "il",
+    "kisisel": false
+   },
+   {
+    "ad": "GUC",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "güç",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SBK_HAT",
+  "aciklama": "Dağıtım hatları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "HAT_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "TRF_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "trafo",
+    "kisisel": false
+   },
+   {
+    "ad": "UZN_KM",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "uzunluk",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "WEB_KLN",
+  "aciklama": "Web sitesi kullanıcıları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "KLN_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SON_GRS",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "son giriş",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "WEB_LOG",
+  "aciklama": "Web sitesi sayfa görüntülemeleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "LOG_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "KLN_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "SYF",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "sayfa",
+    "kisisel": false
+   },
+   {
+    "ad": "ZMN",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "zaman",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "MBL_CHZ",
+  "aciklama": "Mobil uygulama cihazları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "CHZ_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "PLT",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "platform",
+    "kisisel": false
+   },
+   {
+    "ad": "KYT_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "kayıt",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SST_KLN",
+  "aciklama": "Sistem kullanıcıları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "KLN_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "PRS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ROL_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "rol",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SST_YTK",
+  "aciklama": "Rol yetkileri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "ROL_KD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "EKR_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "ekran",
+    "kisisel": false
+   },
+   {
+    "ad": "YTK",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "yetki",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SST_PRM",
+  "aciklama": "Sistem parametreleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "PRM_AD",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DGR",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "değer",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "SST_LOG",
+  "aciklama": "Uygulama hata kayıtları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "LOG_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "ZMN",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "zaman",
+    "kisisel": false
+   },
+   {
+    "ad": "MSJ",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "mesaj",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "ONY_AKS",
+  "aciklama": "Onay akışı adımları.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "AKS_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_TIP",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "belge türü",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "belge no",
+    "kisisel": false
+   },
+   {
+    "ad": "ONY_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "onaylayan",
+    "kisisel": false
+   },
+   {
+    "ad": "ONY_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarih",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "DOK_ARS",
+  "aciklama": "Taranmış evrak arşivi.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "DOK_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": true,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "DOK_TIP",
+    "tip": "TEXT",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tür",
+    "kisisel": false
+   },
+   {
+    "ad": "TRM_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tarama tarihi",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "IST_BLG",
+  "aciklama": "İstatistik kurumuna giden bölge verileri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "YIL",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "BLG_KD",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "bölge",
+    "kisisel": false
+   },
+   {
+    "ad": "ABN_SY",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "abone sayısı",
+    "kisisel": false
+   },
+   {
+    "ad": "TKT",
+    "tip": "REAL",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "tüketim",
+    "kisisel": false
+   }
+  ]
+ },
+ {
+  "ad": "KMP_HDF",
+  "aciklama": "Kampanya hedef kitle listeleri.",
+  "cekirdek": false,
+  "kolonlar": [
+   {
+    "ad": "KMP_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "MST_NO",
+    "tip": "INTEGER",
+    "tarih": false,
+    "pk": false,
+    "bag": null,
+    "aciklama": "",
+    "kisisel": false
+   },
+   {
+    "ad": "GND_TRH",
+    "tip": "TEXT",
+    "tarih": true,
+    "pk": false,
+    "bag": null,
+    "aciklama": "gönderim tarihi",
+    "kisisel": false
+   }
+  ]
+ }
+]
