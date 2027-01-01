@@ -11,6 +11,7 @@ EVREN, Savunma Sanayii Başkanlığı bünyesinde geliştirilen yerli yapay zek�
 | Rehber | Ne işe yarıyor | Dosya | Video |
 |---|---|---|---|
 | [Yapay zekâya yapıştırmadan önce kişisel bilgiyi gizleyin](https://osimsek86.github.io/evren-rehber-araclari/rehber/bilgi-gizleme.html) | Model asıl bilgiyi görmüyor. Cevabını sayfaya yapıştırınca bilgiler yerine geliyor. | [`gizle.html`](gizle.html) | [izle](https://youtu.be/oz935PYz7aU) |
+| [LLM API için ara katman](https://osimsek86.github.io/evren-rehber-araclari/rehber/ara-katman.html) | İstekleri sıraya alıyor, canlı kullanıcıyı öne geçiriyor, model dolunca ya da yavaşlayınca yedeğe geçiyor, kişisel numaraları maskeliyor. | [`ara-katman`](ara-katman) | [izle](https://youtu.be/TnQS9Z9Hrs0) |
 | [Türkçeden SQL'e](https://osimsek86.github.io/evren-rehber-araclari/rehber/turkce-sql.html) | Türkçe soruyu sorguya çeviriyor, salt okunur kapıdan geçirip çalıştırıyor, sonucu ikinci bir modelle denetliyor. | [`turkce-sql`](turkce-sql) | [izle](https://youtu.be/wEs4DfgCyg8) |
 | [100 CR neye yeter](https://osimsek86.github.io/evren-rehber-araclari/rehber/kredi-rehberi.html) | Hangi işin kaç kredi tuttuğunu tabloda gösteriyor, sayfası da kendi işinizi hesaplıyor. | [`kredi-hesap.html`](kredi-hesap.html) | [izle](https://youtu.be/VToDHsg3iPc) |
 | [Kod yazmadan yapılacak 10 iş](https://osimsek86.github.io/evren-rehber-araclari/rehber/on-is.html) | Yapıştırıp kullanacağınız hazır cümleleri veriyor, hangi modeli seçeceğinizi söylüyor. | [`cumleler.html`](cumleler.html) | [izle](https://youtu.be/CK11sCmo-UI) |
